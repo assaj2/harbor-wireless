@@ -1,0 +1,11 @@
+{
+  "title": "Agent 1 backlog triage 20261210003657",
+  "head_branch": "triage/agent1/20261210003657",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210003657_20261210T003727Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210003657_20261210T003727Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-10T00:37:27.834789+00:00",
+  "status": "OPEN_AWAITING_HUMAN"
+}

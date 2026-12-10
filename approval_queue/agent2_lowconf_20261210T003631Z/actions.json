@@ -1,0 +1,18 @@
+[
+  {
+    "ticket_id": "INC-LOWCONF-001",
+    "action": "human_review",
+    "segment": "other",
+    "confidence": 0.3385853171348572,
+    "requires_approval": true,
+    "proposed_text": "Ambiguous/low-confidence \u2014 queue human. LLM drafting allowed only for extraction notes on scrubbed text.",
+    "evidence": [
+      "route=human_low_confidence",
+      "backend=distilbert"
+    ],
+    "auto_close_eligible": false,
+    "autonomy": "batch_review",
+    "agent": "agent2",
+    "run_id": "lowconf"
+  }
+]

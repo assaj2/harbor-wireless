@@ -1,0 +1,248 @@
+{
+  "sensor": "other",
+  "ticket_count": 200,
+  "n_clusters": 10,
+  "policy": "weekly_review_sensor_never_auto_close",
+  "intents": [
+    {
+      "cluster_id": 2,
+      "size": 34,
+      "suggested_intent": "facilities_badge_issue",
+      "top_terms": [
+        "badge",
+        "cafeteria pos",
+        "pos",
+        "cafeteria",
+        "facilities",
+        "accepting card",
+        "badge issue",
+        "building door"
+      ],
+      "sample_ticket_ids": [
+        "INC100003",
+        "INC100005",
+        "INC100015",
+        "INC100017",
+        "INC100027"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 4,
+      "size": 33,
+      "suggested_intent": "hardware_refresh_request",
+      "top_terms": [
+        "laptop",
+        "hardware refresh",
+        "refresh",
+        "hardware",
+        "loaner",
+        "contractor",
+        "laptop eligible",
+        "refresh request"
+      ],
+      "sample_ticket_ids": [
+        "INC100001",
+        "INC100010",
+        "INC100013",
+        "INC100022",
+        "INC100025"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 1,
+      "size": 17,
+      "suggested_intent": "printer_toner_nonstd",
+      "top_terms": [
+        "toner",
+        "toner sku",
+        "toner nonstd",
+        "studio needs",
+        "sku",
+        "studio",
+        "needs nonstandard",
+        "plotter design"
+      ],
+      "sample_ticket_ids": [
+        "INC100007",
+        "INC100019",
+        "INC100031",
+        "INC100043",
+        "INC100055"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 3,
+      "size": 17,
+      "suggested_intent": "executive_travel_kit",
+      "top_terms": [
+        "travel",
+        "travel kit",
+        "kit",
+        "trip austin",
+        "trip",
+        "spare",
+        "vp",
+        "spare charger"
+      ],
+      "sample_ticket_ids": [
+        "INC100006",
+        "INC100018",
+        "INC100030",
+        "INC100042",
+        "INC100054"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 5,
+      "size": 17,
+      "suggested_intent": "vendor_invoice_question",
+      "top_terms": [
+        "invoice",
+        "vendor invoice",
+        "vendor",
+        "question ap",
+        "cisco",
+        "ap",
+        "ap asks",
+        "88421 cisco"
+      ],
+      "sample_ticket_ids": [
+        "INC100002",
+        "INC100014",
+        "INC100026",
+        "INC100038",
+        "INC100050"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 6,
+      "size": 17,
+      "suggested_intent": "conference_room_av",
+      "top_terms": [
+        "room",
+        "switch",
+        "switch does",
+        "room cr",
+        "room av",
+        "does",
+        "does detect",
+        "detect"
+      ],
+      "sample_ticket_ids": [
+        "INC100008",
+        "INC100020",
+        "INC100032",
+        "INC100044",
+        "INC100056"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 9,
+      "size": 17,
+      "suggested_intent": "parking_permit",
+      "top_terms": [
+        "parking permit",
+        "parking",
+        "permit",
+        "permit sticker",
+        "need replacement",
+        "replacement",
+        "permit need",
+        "replacement parking"
+      ],
+      "sample_ticket_ids": [
+        "INC100004",
+        "INC100016",
+        "INC100028",
+        "INC100040",
+        "INC100052"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 0,
+      "size": 16,
+      "suggested_intent": "mobile_mdm_exception",
+      "top_terms": [
+        "mdm exception",
+        "mdm",
+        "exception",
+        "mobile mdm",
+        "need mdm",
+        "test apk",
+        "mobile",
+        "field"
+      ],
+      "sample_ticket_ids": [
+        "INC100009",
+        "INC100021",
+        "INC100033",
+        "INC100045",
+        "INC100057"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 7,
+      "size": 16,
+      "suggested_intent": "legacy_fax_line",
+      "top_terms": [
+        "fax line",
+        "fax",
+        "line",
+        "need fax",
+        "line warehouse",
+        "line need",
+        "legacy",
+        "legacy fax"
+      ],
+      "sample_ticket_ids": [
+        "INC100012",
+        "INC100024",
+        "INC100036",
+        "INC100048",
+        "INC100060"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    },
+    {
+      "cluster_id": 8,
+      "size": 16,
+      "suggested_intent": "sharepoint_site_rename",
+      "top_terms": [
+        "sharepoint",
+        "sharepoint site",
+        "site",
+        "rename",
+        "old marketing",
+        "rename rename",
+        "rename sharepoint",
+        "old"
+      ],
+      "sample_ticket_ids": [
+        "INC100011",
+        "INC100023",
+        "INC100035",
+        "INC100047",
+        "INC100059"
+      ],
+      "weekly_review": true,
+      "auto_close": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "harbor-wireless-ticket-triage",
+  "install": "pip3 install -r requirements.txt",
+  "start": "python3 -m src.eval.harness --quick",
+  "terminals": [
+    {
+      "name": "triage-demo",
+      "command": "python3 scripts/run_demo.py"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{"ts": "2026-12-10T00:35:45.577960+00:00", "agent": "agent1", "event": "batch_start", "run_id": "20261210003545", "rows": 500}
+{"ts": "2026-12-10T00:36:17.110154+00:00", "agent": "agent1", "event": "duplicates", "clusters": 38, "actions": 99}
+{"ts": "2026-12-10T00:36:17.187019+00:00", "agent": "agent1", "event": "batch_complete", "run_id": "20261210003545", "actions": 511, "pr_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210003545_20261210T003617Z"}
+{"ts": "2026-12-10T00:36:17.203408+00:00", "agent": "agent2", "event": "webhook_received", "run_id": "20261210003617", "payload_keys": ["user", "channel", "ts", "text", "system", "error_code", "related_ticket"]}
+{"ts": "2026-12-10T00:36:17.392700+00:00", "agent": "agent2", "event": "proposed_action", "run_id": "20261210003617", "ticket_id": "INC-SLACK-F3EC2CB3", "actions": 15, "segment": "routine"}
+{"ts": "2026-12-10T00:36:17.396940+00:00", "agent": "agent2", "event": "poll_start", "duration_sec": 3.0, "interval_sec": 1.0}
+{"ts": "2026-12-10T00:36:18.397321+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:36:18.397163+00:00", "elapsed_sec": 1.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:36:19.398058+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:36:19.397899+00:00", "elapsed_sec": 2.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:36:20.398692+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:36:20.398537+00:00", "elapsed_sec": 3.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:36:20.398878+00:00", "agent": "agent2", "event": "poll_complete", "polled": true, "ticks": 3, "duration_sec": 3.0, "final_state": "IDLE"}
+{"ts": "2026-12-10T00:36:31.475784+00:00", "agent": "agent2", "event": "webhook_received", "run_id": "lowconf", "payload_keys": ["user", "channel", "text", "ticket_id"]}
+{"ts": "2026-12-10T00:36:31.661963+00:00", "agent": "agent2", "event": "proposed_action", "run_id": "lowconf", "ticket_id": "INC-LOWCONF-001", "actions": 1, "segment": "other"}
+{"ts": "2026-12-10T00:36:57.948094+00:00", "agent": "agent1", "event": "batch_start", "run_id": "20261210003657", "rows": 500}
+{"ts": "2026-12-10T00:37:27.768303+00:00", "agent": "agent1", "event": "duplicates", "clusters": 38, "actions": 99}
+{"ts": "2026-12-10T00:37:27.835018+00:00", "agent": "agent1", "event": "batch_complete", "run_id": "20261210003657", "actions": 511, "pr_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210003657_20261210T003727Z"}
+{"ts": "2026-12-10T00:37:27.836336+00:00", "agent": "agent2", "event": "webhook_received", "run_id": "20261210003727", "payload_keys": ["user", "channel", "ts", "text", "system", "error_code", "related_ticket"]}
+{"ts": "2026-12-10T00:37:28.022952+00:00", "agent": "agent2", "event": "proposed_action", "run_id": "20261210003727", "ticket_id": "INC-SLACK-4FA3111D", "actions": 15, "segment": "status"}
+{"ts": "2026-12-10T00:37:28.026366+00:00", "agent": "agent2", "event": "poll_start", "duration_sec": 3.0, "interval_sec": 1.0}
+{"ts": "2026-12-10T00:37:29.026846+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:37:29.026702+00:00", "elapsed_sec": 1.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:37:30.027239+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:37:30.027102+00:00", "elapsed_sec": 2.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:37:31.027601+00:00", "agent": "agent2", "event": "poll_tick", "t": "2026-12-10T00:37:31.027473+00:00", "elapsed_sec": 3.0, "queue_depth": 0, "state": "IDLE"}
+{"ts": "2026-12-10T00:37:31.027761+00:00", "agent": "agent2", "event": "poll_complete", "polled": true, "ticks": 3, "duration_sec": 3.0, "final_state": "IDLE"}
+{"ts": "2026-12-10T00:38:01.371067+00:00", "agent": "agent2", "event": "webhook_received", "run_id": "lowconf", "payload_keys": ["user", "channel", "text", "ticket_id"]}
+{"ts": "2026-12-10T00:38:01.556133+00:00", "agent": "agent2", "event": "proposed_action", "run_id": "lowconf", "ticket_id": "INC-LOWCONF-001", "actions": 1, "segment": "status"}

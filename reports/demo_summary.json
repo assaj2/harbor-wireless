@@ -1,0 +1,150 @@
+{
+  "truth_segment_counts": {
+    "routine": 110,
+    "other": 200,
+    "protected": 20,
+    "access": 40,
+    "status": 55,
+    "new": 40,
+    "complex": 35
+  },
+  "eval": {
+    "per_segment": {
+      "status": {
+        "precision": 0.9411764705882353,
+        "recall": 1.0,
+        "f1": 0.9696969696969697,
+        "support": 16,
+        "suggest_only_forever": false
+      },
+      "routine": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "support": 20,
+        "suggest_only_forever": false
+      },
+      "access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12,
+        "suggest_only_forever": true
+      },
+      "new": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12,
+        "suggest_only_forever": false
+      },
+      "complex": {
+        "precision": 0.7058823529411765,
+        "recall": 1.0,
+        "f1": 0.8275862068965517,
+        "support": 12,
+        "suggest_only_forever": false
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579,
+        "support": 24,
+        "suggest_only_forever": false
+      },
+      "protected": {
+        "precision": 0.6153846153846154,
+        "recall": 1.0,
+        "f1": 0.7619047619047619,
+        "support": 8,
+        "suggest_only_forever": true
+      }
+    },
+    "overturn": {
+      "reviewed": 97,
+      "overturned": 11,
+      "overturn_rate": 0.1134020618556701,
+      "per_segment": {
+        "routine": {
+          "reviewed": 19,
+          "overturned": 0,
+          "overturn_rate": 0.0
+        },
+        "status": {
+          "reviewed": 17,
+          "overturned": 1,
+          "overturn_rate": 0.058823529411764705
+        },
+        "complex": {
+          "reviewed": 17,
+          "overturned": 5,
+          "overturn_rate": 0.29411764705882354
+        },
+        "other": {
+          "reviewed": 14,
+          "overturned": 0,
+          "overturn_rate": 0.0
+        },
+        "protected": {
+          "reviewed": 6,
+          "overturned": 5,
+          "overturn_rate": 0.8333333333333334
+        },
+        "access": {
+          "reviewed": 12,
+          "overturned": 0,
+          "overturn_rate": 0.0
+        },
+        "new": {
+          "reviewed": 12,
+          "overturned": 0,
+          "overturn_rate": 0.0
+        }
+      }
+    },
+    "failed_gates": [
+      "status",
+      "access",
+      "complex",
+      "other",
+      "protected"
+    ],
+    "promotions": {
+      "status": {
+        "promote": false,
+        "reason": "failed gate precision=0.941 (need >0.95) segment_overturn=0.059 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
+      },
+      "routine": {
+        "promote": true,
+        "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
+      },
+      "access": {
+        "promote": false,
+        "reason": "suggest_only_forever"
+      },
+      "new": {
+        "promote": true,
+        "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
+      },
+      "complex": {
+        "promote": false,
+        "reason": "failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
+      },
+      "other": {
+        "promote": false,
+        "reason": "other_is_sensor_weekly_review"
+      },
+      "protected": {
+        "promote": false,
+        "reason": "suggest_only_forever"
+      }
+    }
+  },
+  "walkthroughs": {
+    "duplicate_parent": "INC100400",
+    "duplicate_reply": "INC100401",
+    "low_confidence_ticket": "INC-LOWCONF-001"
+  },
+  "backlog_reduction_range": "16000-24000",
+  "backlog_formula_path": "demos/backlog_reduction.md"
+}

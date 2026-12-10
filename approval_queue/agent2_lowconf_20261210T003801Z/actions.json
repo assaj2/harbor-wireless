@@ -1,0 +1,18 @@
+[
+  {
+    "ticket_id": "INC-LOWCONF-001",
+    "action": "human_review",
+    "segment": "status",
+    "confidence": 0.4,
+    "requires_approval": true,
+    "proposed_text": "Status check detected but no authoritative live status available. Do not invent status \u2014 escalate to human.",
+    "evidence": [
+      "missing_live_status",
+      "related_ticket=n/a"
+    ],
+    "auto_close_eligible": false,
+    "autonomy": "batch_review",
+    "agent": "agent2",
+    "run_id": "lowconf"
+  }
+]
