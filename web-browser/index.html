@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbor Triage — File Browser</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel2: #1d222b;
+      --stroke: #2a3140;
+      --text: #e8eaed;
+      --muted: #9aa3b2;
+      --accent: #6ea8fe;
+      --accent2: #3d7ea6;
+      --hover: #242a36;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--stroke);
+      background: var(--panel);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+    }
+    header p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .search {
+      width: min(320px, 42vw);
+      background: var(--panel2);
+      border: 1px solid var(--stroke);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 0;
+    }
+    aside {
+      border-right: 1px solid var(--stroke);
+      background: var(--panel);
+      overflow: auto;
+      padding: 10px;
+    }
+    .folder {
+      margin: 8px 0 4px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .file {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .file:hover { background: var(--hover); }
+    .file.active {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .file span.meta {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg);
+    }
+    .crumb {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--stroke);
+      color: var(--muted);
+      font-size: 12px;
+      background: var(--panel2);
+    }
+    .crumb strong { color: var(--text); font-weight: 600; }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      flex: 1;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty {
+      margin: auto;
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+    }
+    .hint {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 18px 12px;
+    }
+    .chip {
+      border: 1px solid var(--stroke);
+      background: var(--panel2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent2); }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      aside { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--stroke); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Harbor Triage — file browser</h1>
+      <p>Browse the synthetic triage repo in the browser (no Desktop Explorer needed)</p>
+    </div>
+    <input id="q" class="search" placeholder="Filter files… e.g. tickets.csv" />
+  </header>
+  <div class="hint" id="hints"></div>
+  <main>
+    <aside id="tree"></aside>
+    <section>
+      <div class="crumb" id="crumb">Select a file on the left</div>
+      <pre id="view"><div class="empty">Start with <b>data/tickets.csv</b>, <b>reports/eval_metrics.json</b>, or <b>scope.md</b>.</div></pre>
+    </section>
+  </main>
+  <script>
+    const HINTS = [
+      'data/tickets.csv',
+      'reports/eval_metrics.json',
+      'demos/slides/vp_cio_60min.md',
+      'approval_queue/agent1_20261210005019_20261210T005049Z/ACTION_REPORT.md',
+      'scope.md',
+    ];
+    let files = [];
+    let active = null;
+
+    function folderOf(path) {
+      const i = path.lastIndexOf('/');
+      return i === -1 ? '(root)' : path.slice(0, i);
+    }
+    function baseOf(path) {
+      const i = path.lastIndexOf('/');
+      return i === -1 ? path : path.slice(i + 1);
+    }
+    function fmtBytes(n) {
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function renderTree(filter = '') {
+      const tree = document.getElementById('tree');
+      const q = filter.trim().toLowerCase();
+      const filtered = files.filter(f => !q || f.path.toLowerCase().includes(q));
+      const groups = {};
+      for (const f of filtered) {
+        const folder = folderOf(f.path);
+        (groups[folder] ||= []).push(f);
+      }
+      tree.innerHTML = '';
+      Object.keys(groups).sort().forEach(folder => {
+        const title = document.createElement('div');
+        title.className = 'folder';
+        title.textContent = folder;
+        tree.appendChild(title);
+        groups[folder].forEach(f => {
+          const btn = document.createElement('button');
+          btn.className = 'file' + (active === f.path ? ' active' : '');
+          btn.innerHTML = `<span>${baseOf(f.path)}</span><span class="meta">${fmtBytes(f.bytes)}</span>`;
+          btn.onclick = () => openFile(f.path);
+          tree.appendChild(btn);
+        });
+      });
+      if (!filtered.length) {
+        tree.innerHTML = '<div class="empty">No matches</div>';
+      }
+    }
+
+    function openFile(path) {
+      const f = files.find(x => x.path === path);
+      if (!f) return;
+      active = path;
+      document.getElementById('crumb').innerHTML =
+        `<strong>${f.path}</strong> · ${f.lines} lines · ${fmtBytes(f.bytes)} · preview`;
+      document.getElementById('view').textContent = f.content;
+      renderTree(document.getElementById('q').value);
+    }
+
+    async function boot() {
+      const res = await fetch('files.json');
+      files = await res.json();
+      const hints = document.getElementById('hints');
+      HINTS.forEach(path => {
+        if (!files.some(f => f.path === path)) return;
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.textContent = path;
+        chip.onclick = () => openFile(path);
+        hints.appendChild(chip);
+      });
+      document.getElementById('q').addEventListener('input', (e) => renderTree(e.target.value));
+      renderTree();
+      openFile('data/tickets.csv');
+    }
+    boot();
+  </script>
+</body>
+</html>
