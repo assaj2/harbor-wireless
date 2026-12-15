@@ -1,0 +1,53 @@
+[
+  {
+    "ticket_id": "INC100261",
+    "action": "reply_with_status",
+    "segment": "status",
+    "confidence": 0.93,
+    "requires_approval": true,
+    "proposed_text": "Current authoritative status for INC900000: **Resolved**. (Read-only lookup; no write-back.)",
+    "evidence": [
+      "live_status=Resolved",
+      "source=readonly_cache"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DEMO-FRI18",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DEMO-FRI18"
+  },
+  {
+    "ticket_id": "INC-LOWCONF-DEMO",
+    "action": "human_review",
+    "segment": "new",
+    "confidence": 0.24608755111694336,
+    "requires_approval": true,
+    "proposed_text": "Low/borderline confidence or quarantine \u2014 human review.",
+    "evidence": [
+      "route=human_low_confidence",
+      "batch_id=BATCH-DEMO-FRI18"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DEMO-FRI18",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DEMO-FRI18"
+  },
+  {
+    "ticket_id": "INC100201",
+    "action": "suggest_only",
+    "segment": "protected",
+    "confidence": 0.9482228755950928,
+    "requires_approval": true,
+    "proposed_text": "Route to protected (confidence=0.95).",
+    "evidence": [
+      "router=distilbert",
+      "batch_id=BATCH-DEMO-FRI18"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DEMO-FRI18",
+    "autonomy": "suggest_only_forever",
+    "agent": "agent1",
+    "run_id": "BATCH-DEMO-FRI18"
+  }
+]

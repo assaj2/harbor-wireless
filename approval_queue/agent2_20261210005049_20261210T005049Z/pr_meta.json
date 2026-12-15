@@ -1,0 +1,11 @@
+{
+  "title": "Agent 2 new ticket INC-SLACK-CD1CD210",
+  "head_branch": "triage/agent2/20261210005049",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_20261210005049_20261210T005049Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_20261210005049_20261210T005049Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-10T00:50:49.542451+00:00",
+  "status": "OPEN_AWAITING_HUMAN"
+}

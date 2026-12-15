@@ -12,24 +12,24 @@
     "error_code": "",
     "related_ticket": "",
     "ticket_id": "INC-LOWCONF-001",
-    "created_at": "2026-12-10T00:38:01.371109+00:00",
+    "created_at": "2026-12-10T00:51:24.281470+00:00",
     "vault_id": "vault_3f8f557c0ba3e28a",
     "pred_segment": "status",
-    "confidence": 0.29185184836387634,
+    "confidence": 0.42299729585647583,
     "route": "human_low_confidence"
   },
   "prediction": {
     "pred_segment": "status",
-    "confidence": 0.29185184836387634,
+    "confidence": 0.42299729585647583,
     "route": "human_low_confidence",
     "proba": {
-      "status": 0.29185184836387634,
-      "routine": 0.1030111312866211,
-      "access": 0.13810792565345764,
-      "new": 0.11002521961927414,
-      "complex": 0.10805525630712509,
-      "other": 0.07749880105257034,
-      "protected": 0.17144976556301117
+      "status": 0.42299729585647583,
+      "routine": 0.10111936181783676,
+      "access": 0.10398387163877487,
+      "new": 0.11821974068880081,
+      "complex": 0.08877603709697723,
+      "other": 0.07947439700365067,
+      "protected": 0.08542922884225845
     },
     "backend": "distilbert"
   },
@@ -48,5 +48,5 @@
       "auto_close_eligible": false
     }
   ],
-  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_lowconf_20261210T003801Z"
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_lowconf_20261210T005124Z"
 }

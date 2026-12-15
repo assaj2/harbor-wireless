@@ -1,19 +1,19 @@
 {
   "truth_segment_counts": {
-    "routine": 110,
     "other": 200,
-    "protected": 20,
-    "access": 40,
+    "routine": 110,
     "status": 55,
+    "access": 40,
     "new": 40,
-    "complex": 35
+    "complex": 35,
+    "protected": 20
   },
   "eval": {
     "per_segment": {
       "status": {
-        "precision": 0.9411764705882353,
+        "precision": 0.8888888888888888,
         "recall": 1.0,
-        "f1": 0.9696969696969697,
+        "f1": 0.9411764705882353,
         "support": 16,
         "suggest_only_forever": false
       },
@@ -39,31 +39,31 @@
         "suggest_only_forever": false
       },
       "complex": {
-        "precision": 0.7058823529411765,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.8275862068965517,
+        "f1": 1.0,
         "support": 12,
         "suggest_only_forever": false
       },
       "other": {
         "precision": 1.0,
-        "recall": 0.5833333333333334,
-        "f1": 0.7368421052631579,
+        "recall": 0.9583333333333334,
+        "f1": 0.9787234042553191,
         "support": 24,
         "suggest_only_forever": false
       },
       "protected": {
-        "precision": 0.6153846153846154,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.7619047619047619,
+        "f1": 1.0,
         "support": 8,
         "suggest_only_forever": true
       }
     },
     "overturn": {
-      "reviewed": 97,
-      "overturned": 11,
-      "overturn_rate": 0.1134020618556701,
+      "reviewed": 104,
+      "overturned": 2,
+      "overturn_rate": 0.019230769230769232,
       "per_segment": {
         "routine": {
           "reviewed": 19,
@@ -71,24 +71,19 @@
           "overturn_rate": 0.0
         },
         "status": {
-          "reviewed": 17,
-          "overturned": 1,
-          "overturn_rate": 0.058823529411764705
-        },
-        "complex": {
-          "reviewed": 17,
-          "overturned": 5,
-          "overturn_rate": 0.29411764705882354
+          "reviewed": 18,
+          "overturned": 2,
+          "overturn_rate": 0.1111111111111111
         },
         "other": {
-          "reviewed": 14,
+          "reviewed": 23,
           "overturned": 0,
           "overturn_rate": 0.0
         },
         "protected": {
-          "reviewed": 6,
-          "overturned": 5,
-          "overturn_rate": 0.8333333333333334
+          "reviewed": 8,
+          "overturned": 0,
+          "overturn_rate": 0.0
         },
         "access": {
           "reviewed": 12,
@@ -99,52 +94,24 @@
           "reviewed": 12,
           "overturned": 0,
           "overturn_rate": 0.0
+        },
+        "complex": {
+          "reviewed": 12,
+          "overturned": 0,
+          "overturn_rate": 0.0
         }
       }
     },
     "failed_gates": [
       "status",
       "access",
-      "complex",
       "other",
       "protected"
-    ],
-    "promotions": {
-      "status": {
-        "promote": false,
-        "reason": "failed gate precision=0.941 (need >0.95) segment_overturn=0.059 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
-      },
-      "routine": {
-        "promote": true,
-        "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
-      },
-      "access": {
-        "promote": false,
-        "reason": "suggest_only_forever"
-      },
-      "new": {
-        "promote": true,
-        "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
-      },
-      "complex": {
-        "promote": false,
-        "reason": "failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
-      },
-      "other": {
-        "promote": false,
-        "reason": "other_is_sensor_weekly_review"
-      },
-      "protected": {
-        "promote": false,
-        "reason": "suggest_only_forever"
-      }
-    }
+    ]
   },
   "walkthroughs": {
     "duplicate_parent": "INC100400",
-    "duplicate_reply": "INC100401",
     "low_confidence_ticket": "INC-LOWCONF-001"
   },
-  "backlog_reduction_range": "16000-24000",
-  "backlog_formula_path": "demos/backlog_reduction.md"
+  "backlog_reduction_range": "16000-24000"
 }

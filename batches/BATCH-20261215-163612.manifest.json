@@ -1,0 +1,25 @@
+{
+  "batch_id": "BATCH-20261215-163612",
+  "agent": "agent1",
+  "status": "REVERSED",
+  "created_at": "2026-12-15T16:36:12.772756+00:00",
+  "ticket_ids": [
+    "INC100335",
+    "INC100256",
+    "INC100291",
+    "INC100021",
+    "INC100366"
+  ],
+  "ticket_count": 5,
+  "reversed": true,
+  "reversal": {
+    "at": "2026-12-15T16:36:19.827213+00:00",
+    "reason": "operator_reverse",
+    "ticket_count": 5
+  },
+  "finished_at": "2026-12-15T16:36:16.190235+00:00",
+  "actions_count": 5,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-20261215-163612_20261215T163616Z",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_BATCH-20261215-163612.csv",
+  "auto_merge": false
+}

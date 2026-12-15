@@ -1,0 +1,19 @@
+{
+  "batch_id": "BATCH-DEMO-FRI18",
+  "agent": "agent1",
+  "status": "FINISHED",
+  "created_at": "2026-12-15T16:36:29.935668+00:00",
+  "ticket_ids": [
+    "INC100261",
+    "INC-LOWCONF-DEMO",
+    "INC100201"
+  ],
+  "ticket_count": 3,
+  "reversed": false,
+  "reversal": null,
+  "finished_at": "2026-12-15T16:36:32.862066+00:00",
+  "actions_count": 3,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DEMO-FRI18_20261215T163632Z",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_BATCH-DEMO-FRI18.csv",
+  "auto_merge": false
+}

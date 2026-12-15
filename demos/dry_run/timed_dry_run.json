@@ -1,20 +1,20 @@
 {
   "label": "timed_dry_run",
-  "started_at": "2026-12-10T00:38:01.370889+00:00",
+  "started_at": "2026-12-10T00:51:24.281255+00:00",
   "synthetic_only": true,
   "write_back": false,
   "agent1": {
-    "run_id": "20261210003657",
+    "run_id": "20261210005019",
     "tickets": 500,
     "actions": 511,
     "clusters": 38,
-    "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210003657_20261210T003727Z",
+    "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210005019_20261210T005049Z",
     "router_backend": "distilbert"
   },
   "agent2": {
-    "ticket_id": "INC-SLACK-4FA3111D",
+    "ticket_id": "INC-SLACK-CD1CD210",
     "status": "FINISHED",
-    "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_20261210003727_20261210T003728Z",
+    "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_20261210005049_20261210T005049Z",
     "segment": "status"
   },
   "poll_after_finished": {
@@ -27,15 +27,14 @@
     "failed_gates": [
       "status",
       "access",
-      "complex",
       "other",
       "protected"
     ],
-    "overturn_rate": 0.1134020618556701,
+    "overturn_rate": 0.019230769230769232,
     "promotions": {
       "status": {
         "promote": false,
-        "reason": "failed gate precision=0.941 (need >0.95) segment_overturn=0.059 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
+        "reason": "failed gate precision=0.889 (need >0.95) segment_overturn=0.111 (need <0.02); global_overturn=0.019 \u2014 keep batch review"
       },
       "routine": {
         "promote": true,
@@ -50,8 +49,8 @@
         "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
       },
       "complex": {
-        "promote": false,
-        "reason": "failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.113 \u2014 keep batch review"
+        "promote": true,
+        "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
       },
       "other": {
         "promote": false,

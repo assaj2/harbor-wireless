@@ -1,0 +1,9 @@
+{
+  "user": "U100",
+  "channel": "C-IT-HELP",
+  "ticket_id": "INC100261",
+  "text": "STATUS CHECK: What is the status of ticket INC900000?",
+  "related_ticket": "INC900000",
+  "truth_segment": "status",
+  "truth_status_live": "Resolved"
+}

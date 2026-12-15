@@ -20,10 +20,31 @@
 | Rules | Exact duplicate merge (ticket ID / error code / system within 24h); status checks with real status only; stale 90-day warn/wait/close |
 | DistilBERT router | Primary classifier; low-confidence → human |
 | Other clustering | Top 8–12 intents from ~200 other tickets |
-| Agent 1 | Backlog batch triage + Markdown action report → PR |
+| Agent 1 | Scheduled fixed-size backlog batches + Markdown action report → PR (see proposal below) |
 | Agent 2 | Slack-style intake → structured ticket + proposed action + audit log |
 | Eval harness | Precision/recall per segment + overturn from simulated batch review; gate >95% precision and <2% overturn |
-| Demo pack | Backlog reduction RANGE 16k–24k (labelled estimate), 60-min slides, two walkthroughs, failure modes, timed dry-run |
+| Demo pack | Backlog math at **80,000** open (Pt. 1); reducible estimate in `reports/backlog_reduction.md`; 60-min slides; walkthroughs; dry-run |
+
+## PROPOSAL (awaiting Alex confirm) — Agent 1 batch default
+
+> **PROPOSAL — not locked until Alex confirms.**
+
+| Knob | Proposed default |
+|------|------------------|
+| Batch size | **500 tickets** per run |
+| Cadence | **Once nightly** |
+| Identity | Every run gets a `batch_id` (e.g. `BATCH-20261215-001`) |
+| Logging | Batch manifest: ticket IDs, start/end timestamps, action summary path |
+| Reversal | Reverse / reject **by `batch_id` only** — other batches untouched |
+| Approval | One PR per batch; **no auto-merge** |
+
+### Keeps pace with 4,000 new / week?
+
+**No — not if Agent 1 is expected to absorb live inflow.**  
+4,000 new/week ≈ 571/day. Agent 2 owns new tickets. Agent 1 at 500/night ≈ 3,500/week is **backlog burn-down**, roughly the same order as weekly inflow but does **not** by itself clear an 80k pile quickly. Say this plainly in the Friday demo.
+
+Authoritative ops facts + reducible math: `reports/backlog_reduction.md`.  
+Authoritative eval: `reports/eval_report.md`.
 
 ## Out of scope (v1)
 

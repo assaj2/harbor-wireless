@@ -1,0 +1,249 @@
+{
+  "status": "FINISHED",
+  "ticket_id": "INC-SLACK-CD1CD210",
+  "structured": {
+    "source": "slack_webhook",
+    "requester": "U123OPS",
+    "channel": "C-IT-HELP",
+    "slack_ts": "1710000000.0001",
+    "subject": "Cannot connect to corporate VPN. Error ERR-VPN-22 on VPN \u2014 same as INC100400? Co",
+    "body": "Cannot connect to corporate VPN. Error ERR-VPN-22 on VPN \u2014 same as INC100400? Contact Email_1",
+    "system": "VPN",
+    "error_code": "ERR-VPN-22",
+    "related_ticket": "INC100400",
+    "ticket_id": "INC-SLACK-CD1CD210",
+    "created_at": "2026-12-10T00:50:49.343824+00:00",
+    "vault_id": "vault_e0581b4d78971c2d",
+    "pred_segment": "status",
+    "confidence": 0.1956297755241394,
+    "route": "human_low_confidence"
+  },
+  "prediction": {
+    "pred_segment": "status",
+    "confidence": 0.1956297755241394,
+    "route": "human_low_confidence",
+    "proba": {
+      "status": 0.1956297755241394,
+      "routine": 0.13880936801433563,
+      "access": 0.11866579949855804,
+      "new": 0.16005314886569977,
+      "complex": 0.1460898220539093,
+      "other": 0.07418732345104218,
+      "protected": 0.1665647327899933
+    },
+    "backend": "distilbert"
+  },
+  "actions": [
+    {
+      "ticket_id": "INC100400",
+      "action": "keep_as_parent",
+      "segment": "duplicate",
+      "confidence": 0.99,
+      "requires_approval": true,
+      "proposed_text": "Keep INC100400 as parent of cluster REL-INC100400",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100401",
+      "action": "reply_and_link",
+      "segment": "duplicate",
+      "confidence": 0.97,
+      "requires_approval": true,
+      "proposed_text": "Linking to parent INC100400. Same ERR-VPN-22 on VPN. Tracking under parent.",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "parent=INC100400",
+        "reply_on=INC100401"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100402",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100403",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100404",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100405",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100406",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100407",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100408",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100409",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100410",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100411",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100412",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC100413",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    },
+    {
+      "ticket_id": "INC-SLACK-CD1CD210",
+      "action": "close_as_duplicate",
+      "segment": "duplicate",
+      "confidence": 0.96,
+      "requires_approval": true,
+      "proposed_text": "Propose close as duplicate of INC100400. Evidence: related_ticket linkage to parent INC100400; members=15",
+      "evidence": [
+        "related_ticket linkage to parent INC100400",
+        "members=15",
+        "duplicate_of=INC100400"
+      ],
+      "auto_close_eligible": false
+    }
+  ],
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_20261210005049_20261210T005049Z"
+}
