@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 12522.47it/s]
+{
+  "batch_id": "INBOX-DRYRUN-STATUS",
+  "agent": "agent2",
+  "tickets": 1,
+  "actions": 1,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-STATUS_20261215T163739Z",
+  "manifest": "/agent/repos/tmp-eb43bff448da2f0e/batches/INBOX-DRYRUN-STATUS.manifest.json",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_INBOX-DRYRUN-STATUS.csv",
+  "auto_merge": false,
+  "status": "FINISHED",
+  "ticket_id": "INC100261"
+}

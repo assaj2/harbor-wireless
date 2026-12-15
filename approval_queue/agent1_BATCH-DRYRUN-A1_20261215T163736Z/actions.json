@@ -1,0 +1,427 @@
+[
+  {
+    "ticket_id": "INC100356",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 192d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=191.8",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100131",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 191d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=191.3",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100364",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 191d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=190.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100254",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 189d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=188.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100064",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100142",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100367",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100094",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 186d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.2",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100435",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 186d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=185.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100400",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 186d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=185.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100467",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 184d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=183.9",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100333",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 183d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=183.0",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100373",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 182d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=181.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100061",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 180d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=180.3",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100119",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 179d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=178.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100041",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 178d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=177.9",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100186",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 178d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=177.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100121",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 178d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=177.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100106",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 176d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=175.9",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100100",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 176d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=175.9",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100378",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 176d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=175.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100304",
+    "action": "reply_with_status",
+    "segment": "status",
+    "confidence": 0.93,
+    "requires_approval": true,
+    "proposed_text": "Current authoritative status for INC900043: **Resolved**. (Read-only lookup; no write-back.)",
+    "evidence": [
+      "live_status=Resolved",
+      "source=readonly_cache"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100143",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 172d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=171.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100411",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 169d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=169.0",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  },
+  {
+    "ticket_id": "INC100037",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 168d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=168.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DRYRUN-A1",
+    "autonomy": "batch_review",
+    "agent": "agent1",
+    "run_id": "BATCH-DRYRUN-A1"
+  }
+]

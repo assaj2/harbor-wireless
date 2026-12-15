@@ -1,0 +1,11 @@
+{
+  "title": "agent2 triage INBOX-DRYRUN-LOWCONF (1 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent2/INBOX-DRYRUN-LOWCONF",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-LOWCONF_20261215T163743Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-LOWCONF_20261215T163743Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-15T16:37:43.709259+00:00",
+  "status": "OPEN_AWAITING_HUMAN"
+}

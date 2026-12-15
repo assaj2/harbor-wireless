@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 11140.25it/s]
+{
+  "batch_id": "INBOX-DRYRUN-LOWCONF",
+  "agent": "agent2",
+  "tickets": 1,
+  "actions": 1,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-LOWCONF_20261215T163743Z",
+  "manifest": "/agent/repos/tmp-eb43bff448da2f0e/batches/INBOX-DRYRUN-LOWCONF.manifest.json",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_INBOX-DRYRUN-LOWCONF.csv",
+  "auto_merge": false,
+  "status": "FINISHED",
+  "ticket_id": "INC-LOWCONF-DEMO"
+}

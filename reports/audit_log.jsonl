@@ -39,3 +39,9 @@
 {"ts": "2026-12-15T16:36:19.827337+00:00", "event": "batch_reversed", "batch_id": "BATCH-20261215-163612", "reason": "operator_reverse", "n": 5}
 {"ts": "2026-12-15T16:36:29.935835+00:00", "event": "batch_start", "batch_id": "BATCH-DEMO-FRI18", "agent": "agent1", "n": 3}
 {"ts": "2026-12-15T16:36:32.862311+00:00", "event": "batch_finished", "batch_id": "BATCH-DEMO-FRI18", "actions": 3, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DEMO-FRI18_20261215T163632Z"}
+{"ts": "2026-12-15T16:37:32.918289+00:00", "event": "batch_start", "batch_id": "BATCH-DRYRUN-A1", "agent": "agent1", "n": 25}
+{"ts": "2026-12-15T16:37:36.039016+00:00", "event": "batch_finished", "batch_id": "BATCH-DRYRUN-A1", "actions": 25, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-A1_20261215T163736Z"}
+{"ts": "2026-12-15T16:37:37.414148+00:00", "event": "batch_start", "batch_id": "INBOX-DRYRUN-STATUS", "agent": "agent2", "n": 1}
+{"ts": "2026-12-15T16:37:39.937270+00:00", "event": "batch_finished", "batch_id": "INBOX-DRYRUN-STATUS", "actions": 1, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-STATUS_20261215T163739Z"}
+{"ts": "2026-12-15T16:37:41.211400+00:00", "event": "batch_start", "batch_id": "INBOX-DRYRUN-LOWCONF", "agent": "agent2", "n": 1}
+{"ts": "2026-12-15T16:37:43.710948+00:00", "event": "batch_finished", "batch_id": "INBOX-DRYRUN-LOWCONF", "actions": 1, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-LOWCONF_20261215T163743Z"}

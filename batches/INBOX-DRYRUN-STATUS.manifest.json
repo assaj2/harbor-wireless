@@ -1,0 +1,17 @@
+{
+  "batch_id": "INBOX-DRYRUN-STATUS",
+  "agent": "agent2",
+  "status": "FINISHED",
+  "created_at": "2026-12-15T16:37:37.413985+00:00",
+  "ticket_ids": [
+    "INC100261"
+  ],
+  "ticket_count": 1,
+  "reversed": false,
+  "reversal": null,
+  "finished_at": "2026-12-15T16:37:39.937019+00:00",
+  "actions_count": 1,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-STATUS_20261215T163739Z",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_INBOX-DRYRUN-STATUS.csv",
+  "auto_merge": false
+}
