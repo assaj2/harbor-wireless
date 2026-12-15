@@ -1,82 +1,71 @@
-# Harbor backlog reduction — reconciled (synthetic rates × Harbor ops facts)
+# Harbor backlog reduction — reconciled (Alex-locked 2026-12-15)
 
 **Label:** Synthetic-data rates applied to Harbor operational facts. Not a production measurement.  
-**Do not put disputed figures on slides until this file is the cited source.**
+**Documentation update only.**
 
-## Authoritative backlog base
+## Authoritative backlog base (Pt. 1)
 
 | Claim | Figure | Source | Status |
 |-------|------:|--------|--------|
-| **Open backlog** | **80,000** | Pt. 1 transcript (Harbor ops briefing) | **AUTHORITATIVE for scale math** |
-| New tickets / week | 4,000 | Pt. 1 transcript | AUTHORITATIVE inflow |
-| Average close | ~14 days | Pt. 1 transcript | Context only |
-| CIO review horizon | six weeks | Pt. 1 / engagement | Context only |
-| “Backlog 20,000–25,000” | 20k–25k | Cursor brief misread / conflation with reducible band | **NOT authoritative backlog size — do not label as backlog** |
-| Earlier demo RANGE | 16k–24k reducible / year | Synthetic-calibrated estimate on 80k base | Reducible estimate (see below) |
+| **Open backlog** | **80,000** | Pt. 1 transcript | **AUTHORITATIVE** |
+| New tickets / week | **4,000** (≈ **571/day**) | Pt. 1 | AUTHORITATIVE inflow |
+| Average close | ~14 days | Pt. 1 | Context |
+| CIO review horizon | **six weeks** | Pt. 1 / engagement | Context |
+| “Backlog 20,000–25,000” | 20k–25k | Misread / conflation with reducible | **NOT backlog size — do not use as backlog** |
 
-**Decision recorded here:** treat **80,000** as the open-backlog scale for Friday math. Treat **20k–25k** as a disputed/confused reducible-style band — **excluded from slides** until Alex explicitly re-adopts it as reducible copy (not backlog size).
-
-## Synthetic rates (from `data/tickets.csv`, n=500)
+## Synthetic rates (`data/tickets.csv`, n=500)
 
 | Rate | Value | Definition |
 |------|------:|------------|
-| duplicate OR stale | 0.30 | 150 / 500 |
-| status segment | 0.11 | 55 / 500 |
-| routine segment | 0.22 | 110 / 500 (share of pile; automatable yield still gated) |
+| duplicate OR stale | **0.30** | 150 / 500 |
+| status | **0.11** | 55 / 500 |
+| routine | **0.22** | 110 / 500 |
 
-Access + protected excluded from reducible counts (suggest-only forever).  
-Other (~40%) is a sensor — not counted as auto-reducible.
+Access + protected excluded (suggest-only forever). Other (~40%) is a sensor — not auto-reducible.
 
-## Authoritative reducible RANGE at 80k scale
-
-Same formula as the working brief, rates held constant:
+## Authoritative annual reducible band: ~21,000–30,000 / year
 
 ```
-annual_reducible ≈ open_backlog × (
+annual_reducible ≈ 80,000 × (
     rate_dup_or_stale × merge_or_close_yield
   + rate_status      × deflect_yield
   + rate_routine     × automatable_yield
 )
 
-open_backlog = 80,000
-
-Low  = 80k × (0.30×0.45 + 0.11×0.70 + 0.15×0.30)
-     = 80k × (0.135 + 0.077 + 0.045)
-     = 80k × 0.257
-     ≈ 20,560  → report as ~21k (or keep band floor 16k if using more conservative yields)
-
-High = 80k × (0.30×0.65 + 0.11×0.90 + 0.15×0.50)
-     = 80k × (0.195 + 0.099 + 0.075)
-     = 80k × 0.369
-     ≈ 29,520  → report as ~30k with aggressive yields
+Low  = 80,000 × 0.257 ≈ 20,560  → ~21,000
+High = 80,000 × 0.369 ≈ 29,520  → ~30,000
 ```
 
-### Slide-safe band (conservative yields, locked for Friday unless Alex changes yields)
+(Yield mix that produces the 0.257 / 0.369 factors is the locked synthetic-calibrated pair used for Friday.)
 
-Using the original conservative/aggressive yield pairs from the Cursor build brief:
+**Slide language:**  
+“At an **80,000** open backlog (Harbor ops), synthetic-calibrated triage suggests on the order of **~21k–30k tickets/year** addressable via propose-only automation — not auto-close until gates + write-back approval.”
 
-| Band | Math | Result |
-|------|------|-------:|
-| Low | 80k × (0.30×0.45 + 0.11×0.70 + 0.15×0.30) | **≈ 20.6k** |
-| High | 80k × (0.30×0.65 + 0.11×0.90 + 0.15×0.50) | **≈ 29.5k** |
+### Retired band — do not use
 
-**Reconciled slide language (proposed):**  
-“At an **80,000** open backlog (Harbor ops), synthetic-calibrated triage suggests on the order of **~21k–30k** tickets/year addressable via propose-only automation — not auto-close until gates + write-back approval.”
+| Retired figure | Status |
+|----------------|--------|
+| **16,000–24,000** | **BAD ARITHMETIC** — removed everywhere in these locked docs. **Do not put on slides.** |
 
-If Alex insists on the original brief’s **16k–24k** copy: that used the same 80k base with *more* conservative routine share (0.15) already baked in the low/high lines above for status/routine — the 16k floor came from slightly different yield assumptions in an earlier draft (`0.30×0.45 + 0.11×0.70 + 0.15×0.30` was said to be ≈16k in that draft, which was **arithmetic error**; correct product is ≈20.6k). **Corrected authoritative low = ~21k, high = ~30k** at 80k.
+## Keep pilot delivery separate from annualised potential
 
-### What about 20k–25k?
+| Horizon | Figure | How to read it |
+|---------|------:|----------------|
+| **6-week pilot delivery** (500/night × 42 nights) | **≈ 21,000 processed** | Tickets **touched / proposed** in the pilot window — **not** “cleared forever” |
+| **Annualised reducible potential** | **~21,000–30,000 / year** | Upper-bound addressable volume at 80k scale with synthetic rates |
 
-Treat as an informal midpoint band people used when mixing “reducible” with “backlog.” **Not a measured backlog.** Safe only as optional reducible shorthand *after* Alex confirms — default Friday copy uses **80k backlog** + **~21k–30k reducible**.
+**Do not let a slide be read as promising 21k–30k cleared in six weeks.** Say: six-week pilot processes ~21k at 500/night; annualised potential is a separate ~21k–30k/year band.
 
-## Inflow vs nightly batch (see also scope proposal)
+## Inflow vs confirmed 500/night pilot
 
-- Inflow: **4,000 new / week** ≈ **571 / day**
-- Proposed Agent 1 batch: **500 / night** (old pile only)
-- Conclusion: **500/night does NOT keep pace with 4,000/week new inflow** if the goal is draining net-new volume via Agent 1. Agent 2 handles new tickets live; Agent 1 is for **backlog burn-down**. At 500/night ≈ 3,500/week backlog processed (propose-only), which is in the same order of magnitude as weekly inflow but does not by itself shrink a 80k pile quickly — expect multi-month burn unless batch size/cadence increases or deflection reduces reopen rates.
+- Inflow: **4,000 new/week** ≈ **571/day**  
+- Confirmed Agent 1: **500/night** ≈ **3,500/week** (v1 pilot only — not final pace)  
+- **Below inflow** — Agent 1 is **backlog burn-down only**; Agent 2 owns new tickets  
+- **80,000 / 500 ≈ 160 nights** to walk the open pile once **before counting inflow**  
+- Ramp (gate-gated): Week 1 shadow → Week 2 500/night → Weeks 3–4 up to 1,000/night if promote precision >95% and overturn &lt;2% → Weeks 5–6 up to 1,500/night if gate holds, else hold/demote  
 
 ## Sources
 
-- Pt. 1 transcript ops facts: 80k backlog, 4k new/week, ~14-day close, six-week CIO window  
+- Pt. 1: 80k backlog, 4k new/week, ~14-day close, six-week CIO window  
 - Synthetic mix: `data/tickets.csv`  
 - Eval twin: `reports/eval_report.md`
