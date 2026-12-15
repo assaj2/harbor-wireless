@@ -26,7 +26,7 @@ python -m src.eval.harness --quick
 | Path | Purpose |
 |------|---------|
 | `data/tickets.csv` | 500 synthetic tickets + hidden truth |
-| `data/golden_set.csv` | Golden subset for gates |
+| `data/golden_set.csv` | Golden subset for gates (**104** rows, never 100) |
 | `src/pii/` | Deterministic scrub + vault + quarantine |
 | `src/rules/` | Duplicates / status / stale |
 | `src/classifier/` | DistilBERT router |
@@ -39,6 +39,9 @@ python -m src.eval.harness --quick
 
 ## Demo artifacts
 
-- Backlog reduction RANGE **16k–24k** (synthetic-data estimate): `demos/backlog_reduction.md`
+- Backlog **80,000** (Pt. 1); reducible **~21k–30k/year** (≈20,560–29,520). ~~16k–24k~~ retired — bad arithmetic. See `demos/backlog_reduction.md` / `reports/backlog_reduction.md`
+- 6-week pilot ≈**21,000 processed** at 500/night × 42 nights — keep separate from the annualised band
+- Duplicate clusters: **38** authoritative; golden **104**; lead overturn **1.92% (2/104)** 10 Dec
 - 60-min slides (5/25/20/10): `demos/slides/vp_cio_60min.md`
 - Walkthroughs: `demos/walkthroughs/`
+

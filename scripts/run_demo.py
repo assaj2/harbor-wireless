@@ -92,40 +92,28 @@ precision &gt;95% and overturn &lt;2% before any autonomy. Until then: batch rev
 def write_backlog_formula() -> None:
     demos = DEMOS_DIR
     demos.mkdir(parents=True, exist_ok=True)
-    # Labelled synthetic-data estimate → RANGE 16k–24k
-    # Formula grounded in 500-ticket sample rates
+    # Keep demos twin aligned with Alex-locked reports/backlog_reduction.md
+    canonical = ROOT / "reports" / "backlog_reduction.md"
+    if canonical.exists():
+        (demos / "backlog_reduction.md").write_text(
+            canonical.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+        return
     text = """# Backlog reduction estimate (SYNTHETIC DATA)
 
-**Label:** Synthetic-data estimate — not a production measurement.
+**Label:** Synthetic-data rates × Harbor ops facts. Not a production measurement.
 
-## RANGE
+## Authoritative open backlog
 
-**16,000 – 24,000** tickets/year reducible via triage automation (propose-only until gates pass).
+**80,000** (Pt. 1).
 
-## Formula
+## Annual reducible RANGE (locked)
 
-```
-annual_reducible ≈ open_backlog_annual × (
-    rate_duplicate_or_stale × merge_or_close_yield
-  + rate_status_check     × deflect_yield
-  + rate_routine          × automatable_yield
-)
+**About 21,000–30,000 / year** (low 80,000 × 0.257 ≈ 20,560; high 80,000 × 0.369 ≈ 29,520).
 
-where Harbor illustrative inputs (synthetic-calibrated):
-  open_backlog_annual      = 80,000
-  rate_duplicate_or_stale  ≈ 0.30   # from 500-ticket synthetic mix
-  merge_or_close_yield     ≈ 0.55   # after human approval
-  rate_status_check        ≈ 0.11
-  deflect_yield            ≈ 0.80   # real status reply deflects bounce-backs
-  rate_routine             ≈ 0.15
-  automatable_yield        ≈ 0.40   # post-gate autonomy only
+6-week pilot at 500/night × 42 nights ≈ **21,000 processed** — keep separate from the annualised band.
 
-Low  = 80k × (0.30×0.45 + 0.11×0.70 + 0.15×0.30) ≈ 16k
-High = 80k × (0.30×0.65 + 0.11×0.90 + 0.15×0.50) ≈ 24k
-```
-
-Access + protected excluded from reducible counts (suggest-only forever).
-Other bucket treated as sensor — not counted as auto-reducible.
+~~16,000–24,000~~ — **bad arithmetic**. Do not use.
 """
     (demos / "backlog_reduction.md").write_text(text, encoding="utf-8")
 
@@ -152,14 +140,14 @@ Timing box: **5 / 25 / 20 / 10**
 4. DistilBERT router + low-confidence → human
 5. Other sensor: cluster → top 8–12 intents, weekly review
 6. Autonomy earned per segment (precision >95%, overturn <2%); access/protected forever suggest-only
-7. Live: Agent 1 backlog PR + Agent 2 Slack intake PR
+7. Live: Agent 1 500/night pilot batch + Agent 2 synthetic webhook (real Slack CUT)
 
 ## 30–50 min — Walkthroughs + numbers (20)
 
-- Walkthrough A: 14-ticket VPN duplicate cluster (parent / reply / close-with-evidence)
+- Walkthrough A: 14-ticket VPN duplicate cluster — **38** rule clusters authoritative
 - Walkthrough B: low-confidence → human
-- Eval: precision/recall per segment, overturn rate, who failed the gate
-- Backlog reduction RANGE **16k–24k** (synthetic-data estimate + formula)
+- Eval: golden **104**; lead overturn **1.92% (2/104)** 10 Dec; promote **87.23%** gate NOT passed
+- Backlog **80,000**; reducible **~21k–30k/year**; ~~16k–24k~~ bad arithmetic. Pilot ≈21k processed in 6 weeks ≠ annualised band
 - Failure modes: wrong merge, urgent auto-closed, confident wrong category
 
 ## 50–60 min — Ask (10)
@@ -167,7 +155,7 @@ Timing box: **5 / 25 / 20 / 10**
 - Approve write-back design review only after gates pass on named segments
 - Weekly Other-intent review owners
 - CIO: confirm access/protected remain suggest-only
-- Next: expand golden sets; still no training on real ticket text until DLP sign-off
+- Next: expand golden sets (**104** today); still no training on real ticket text until DLP sign-off
 """,
         encoding="utf-8",
     )
@@ -277,7 +265,10 @@ def main() -> None:
             "duplicate_parent": "INC100400",
             "low_confidence_ticket": ambiguous.get("ticket_id"),
         },
-        "backlog_reduction_range": "16000-24000",
+        "backlog_reduction_range": "21000-30000",
+        "golden_n": 104,
+        "duplicate_clusters_authoritative": 38,
+        "overturn_lead_slide": "1.92% (2/104) 10-Dec demo",
     }
     (REPORTS_DIR / "demo_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"

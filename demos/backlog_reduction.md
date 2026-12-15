@@ -1,32 +1,32 @@
 # Backlog reduction estimate (SYNTHETIC DATA)
 
-**Label:** Synthetic-data estimate — not a production measurement.
+**Label:** Synthetic-data rates × Harbor ops facts. Not a production measurement.  
+**Canonical twin:** `reports/backlog_reduction.md` (Alex-locked 2026-12-15).
 
-## RANGE
+## Authoritative open backlog
 
-**16,000 – 24,000** tickets/year reducible via triage automation (propose-only until gates pass).
+**80,000** (Pt. 1) · **4,000** new/week (≈571/day) · ~14-day average close · CIO review in six weeks.
 
-## Formula
+## Annual reducible RANGE (locked)
+
+**About 21,000–30,000 tickets/year** addressable via propose-only automation (not auto-close until gates + write-back approval).
 
 ```
-annual_reducible ≈ open_backlog_annual × (
-    rate_duplicate_or_stale × merge_or_close_yield
-  + rate_status_check     × deflect_yield
-  + rate_routine          × automatable_yield
-)
+Low  = 80,000 × 0.257 ≈ 20,560  → ~21,000
+High = 80,000 × 0.369 ≈ 29,520  → ~30,000
 
-where Harbor illustrative inputs (synthetic-calibrated):
-  open_backlog_annual      = 80,000
-  rate_duplicate_or_stale  ≈ 0.30   # from 500-ticket synthetic mix
-  merge_or_close_yield     ≈ 0.55   # after human approval
-  rate_status_check        ≈ 0.11
-  deflect_yield            ≈ 0.80   # real status reply deflects bounce-backs
-  rate_routine             ≈ 0.15
-  automatable_yield        ≈ 0.40   # post-gate autonomy only
-
-Low  = 80k × (0.30×0.45 + 0.11×0.70 + 0.15×0.30) ≈ 16k
-High = 80k × (0.30×0.65 + 0.11×0.90 + 0.15×0.50) ≈ 24k
+Rates (n=500 synthetic): duplicate-or-stale 0.30, status 0.11, routine 0.22
 ```
 
-Access + protected excluded from reducible counts (suggest-only forever).
-Other bucket treated as sensor — not counted as auto-reducible.
+### Keep pilot delivery separate from annualised potential
+
+| Horizon | Figure | Read as |
+|---------|------:|---------|
+| **6-week pilot** at 500/night × 42 nights | **≈ 21,000 processed** | Pilot throughput — not “cleared forever” |
+| **Annualised reducible potential** | **~21,000–30,000 / year** | Separate band — do **not** read as six-week clearance |
+
+### Retired band — do not use
+
+~~**16,000–24,000**~~ — **bad arithmetic**. Removed as a live claim. Do not put on slides.
+
+Access + protected excluded (suggest-only forever). Other is a sensor — not auto-reducible.

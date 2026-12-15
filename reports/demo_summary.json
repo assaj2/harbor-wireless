@@ -113,5 +113,14 @@
     "duplicate_parent": "INC100400",
     "low_confidence_ticket": "INC-LOWCONF-001"
   },
-  "backlog_reduction_range": "16000-24000"
+  "backlog_reduction_range": "21000-30000",
+  "backlog_open_authoritative": 80000,
+  "backlog_reducible_low": 20560,
+  "backlog_reducible_high": 29520,
+  "pilot_6wk_processed_at_500_night": 21000,
+  "retired_band_bad_arithmetic": "16000-24000",
+  "golden_n": 104,
+  "duplicate_clusters_authoritative": 38,
+  "overturn_lead_slide": "1.92% (2/104) 10-Dec demo",
+  "overturn_footnote_synthetic": "0% (0/64) 15-Dec — not production; 64/104 unexplained"
 }
