@@ -1,0 +1,26 @@
+{
+  "description": "Harbor Wireless — exact model pin per pipeline step. Script refuses to run if this file is missing or a step key is absent. Layer 1 is intentionally no-model (null). Automation runner is NOT listed here.",
+  "automation_runner_note": "Grok 4.7 High Fast is set in the Cursor Automation UI only (executor). It is not pinned in this config and must not choose the model for any pipeline step.",
+  "steps": {
+    "pii_scrub_layer_1": {
+      "model": null,
+      "kind": "deterministic_regex",
+      "note": "No model — regex/NER patterns in src/pii/scrubber.py"
+    },
+    "pii_catch_net_layer_1b": {
+      "model": "grok-4.1-fast-reasoning",
+      "kind": "grok_flag_only",
+      "note": "Flagging only; can only tighten, never release. Exact id per Automation pin / INC100261 catch-net."
+    },
+    "router_layer_2": {
+      "model": "distilbert",
+      "kind": "distilbert_router",
+      "note": "Exact backend string returned by DistilBERTRouter.predict / models/distilbert_router/meta.json (loads HF weights under models/distilbert_router/hf from distilbert-base-uncased fine-tune). Not a prompted LLM. tfidf_fallback is a mismatch."
+    },
+    "triage_layer_3": {
+      "model": "synthetic_grok_v1",
+      "kind": "grok_assist",
+      "note": "Exact backend string returned by src/common/grok_assist.propose_grok_draft. NOT the same as Layer 1b (grok-4.1-fast-reasoning); Layer 3 pin is synthetic_grok_v1 as used by the existing assist path."
+    }
+  }
+}

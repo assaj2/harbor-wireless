@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any
 
 from src.common.config import DEMOS_DIR, ROOT
 
 
 def _clean(value: object) -> str:
-    text = "" if value is None else str(value)
-    return "" if text.lower() == "nan" else text
+    if value is None:
+        return "null"
+    text = str(value)
+    return "null" if text.lower() in ("nan", "none", "") else text
 
 
 def write_ticket_trace(
@@ -27,6 +28,7 @@ def write_ticket_trace(
     action: dict[str, Any] | None,
     human_approval_status: str,
     failure: dict[str, Any] | None = None,
+    models_used: dict[str, Any] | None = None,
 ) -> str:
     """Write demos/traces/<ticket_id>_TRACE.md and return the relative path."""
     rel = f"demos/traces/{ticket_id}_TRACE.md"
@@ -37,6 +39,7 @@ def write_ticket_trace(
     approval_rel = f"approval_queue/{batch_id}/"
     action_name = (action or {}).get("action") or ("FAILED" if failure else "")
     conf = float((action or {}).get("confidence") or router.get("confidence") or 0)
+    models_used = models_used or {}
 
     lines: list[str] = []
     if failure:
@@ -67,6 +70,19 @@ def write_ticket_trace(
             f"**approval queue:** [`{approval_rel}`](../../{approval_rel})  ",
             f"**human approval status:** `{human_approval_status}`",
             "",
+            "## 0. Model pinning (exact model used per step)",
+            "",
+            f"- **pii_scrub_layer_1:** `{_clean(models_used.get('pii_scrub_layer_1'))}` "
+            f"(pinned: `{_clean(models_used.get('pinned_pii_scrub_layer_1'))}`)",
+            f"- **pii_catch_net_layer_1b:** `{_clean(models_used.get('pii_catch_net_layer_1b'))}` "
+            f"(pinned: `{_clean(models_used.get('pinned_pii_catch_net_layer_1b'))}`)",
+            f"- **router_layer_2:** `{_clean(models_used.get('router_layer_2'))}` "
+            f"(pinned: `{_clean(models_used.get('pinned_router_layer_2'))}`)",
+            f"- **triage_layer_3:** `{_clean(models_used.get('triage_layer_3'))}` "
+            f"(pinned: `{_clean(models_used.get('pinned_triage_layer_3'))}`)",
+            f"- **automation_runner:** `{_clean(models_used.get('automation_runner', 'UI-only: Grok 4.7 High Fast'))}` "
+            "(not in config/model_allowlist.json)",
+            "",
             "## 1. Intake source and timestamp",
             "",
             f"- **intake_source:** `{intake_source}`",
@@ -79,6 +95,8 @@ def write_ticket_trace(
             f"- **vault_id:** `{_clean(scrub.get('vault_id'))}`",
             f"- **findings:** {scrub.get('findings', 0)}",
             f"- **quarantined:** `{scrub.get('quarantined', False)}`",
+            f"- **layer_1_model:** `{_clean(scrub.get('layer_1_model'))}`",
+            f"- **layer_1b_model:** `{_clean(scrub.get('layer_1b_model'))}`",
             "",
             "## 3. Deterministic rules checked",
             "",
@@ -97,11 +115,12 @@ def write_ticket_trace(
             f"- **pred_segment:** `{_clean(router.get('pred_segment'))}`",
             f"- **confidence:** `{float(router.get('confidence') or 0):.4f}`",
             f"- **route:** `{_clean(router.get('route'))}`",
-            f"- **backend:** `{_clean(router.get('backend'))}`",
+            f"- **backend / model:** `{_clean(router.get('backend') or router.get('model'))}`",
             "",
             "## 5. Grok call (if any)",
             "",
             f"- **eligible / called:** `{grok.get('eligible', False)}`",
+            f"- **model:** `{_clean(grok.get('model') or grok.get('backend'))}`",
             f"- **detail:** `{json.dumps(grok)}`",
             "",
             "## 6. Proposed action + confidence + batch_id",
@@ -125,6 +144,5 @@ def write_ticket_trace(
         ]
     )
     out.write_text("\n".join(lines), encoding="utf-8")
-    # Keep DEMOS_DIR import used for clarity / future helpers
     _ = DEMOS_DIR
     return rel

@@ -3,15 +3,23 @@
 Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 **ticket_id:** `INC100389`  
-**batch_id:** `BATCH-DRYRUN-FAIL25`  
-**batch manifest:** [`batches/BATCH-DRYRUN-FAIL25.manifest.json`](../../batches/BATCH-DRYRUN-FAIL25.manifest.json)  
-**approval queue:** [`approval_queue/BATCH-DRYRUN-FAIL25/`](../../approval_queue/BATCH-DRYRUN-FAIL25/)  
+**batch_id:** `BATCH-PIN-DRY10`  
+**batch manifest:** [`batches/BATCH-PIN-DRY10.manifest.json`](../../batches/BATCH-PIN-DRY10.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-PIN-DRY10/`](../../approval_queue/BATCH-PIN-DRY10/)  
 **human approval status:** `OPEN_AWAITING_HUMAN`
+
+## 0. Model pinning (exact model used per step)
+
+- **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
+- **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
+- **router_layer_2:** `distilbert` (pinned: `distilbert`)
+- **triage_layer_3:** `not_called` (pinned: `synthetic_grok_v1`)
+- **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
 
 ## 1. Intake source and timestamp
 
-- **intake_source:** `/tmp/harbor_dryrun_fail25.csv`
-- **intake_timestamp:** `2026-12-16T14:59:22.118704+00:00`
+- **intake_source:** `/agent/repos/tmp-eb43bff448da2f0e/data/tickets.csv`
+- **intake_timestamp:** `2026-12-16T15:03:03.508745+00:00`
 
 ## 2. PII scrub result
 
@@ -20,6 +28,8 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 - **vault_id:** `vault_30db90bef1787cf7`
 - **findings:** 0
 - **quarantined:** `False`
+- **layer_1_model:** `null`
+- **layer_1b_model:** `grok-4.1-fast-reasoning`
 
 ## 3. Deterministic rules checked
 
@@ -32,12 +42,13 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 - **pred_segment:** `complex`
 - **confidence:** `0.8113`
 - **route:** `model`
-- **backend:** `distilbert`
+- **backend / model:** `distilbert`
 
 ## 5. Grok call (if any)
 
 - **eligible / called:** `False`
-- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist"}`
+- **model:** `null`
+- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist", "model": null, "pinned_model": "synthetic_grok_v1"}`
 
 ## 6. Proposed action + confidence + batch_id
 
@@ -54,18 +65,18 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
     "threshold=90"
   ],
   "auto_close_eligible": false,
-  "batch_id": "BATCH-DRYRUN-FAIL25"
+  "batch_id": "BATCH-PIN-DRY10"
 }
 ```
 
 - **action:** `propose_close_stale`
 - **confidence:** `0.9000`
-- **batch_id:** `BATCH-DRYRUN-FAIL25`
+- **batch_id:** `BATCH-PIN-DRY10`
 - **human_approval_status:** `OPEN_AWAITING_HUMAN`
 
 ## 7. Links back to original set of tasks
 
 - Ticket ID: `INC100389`
-- Batch ID: `BATCH-DRYRUN-FAIL25`
-- Manifest: `batches/BATCH-DRYRUN-FAIL25.manifest.json`
-- Approval queue: `approval_queue/BATCH-DRYRUN-FAIL25/` (ACTION_REPORT.md + actions.json)
+- Batch ID: `BATCH-PIN-DRY10`
+- Manifest: `batches/BATCH-PIN-DRY10.manifest.json`
+- Approval queue: `approval_queue/BATCH-PIN-DRY10/` (ACTION_REPORT.md + actions.json)

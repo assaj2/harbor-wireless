@@ -3,10 +3,16 @@
 Eligible only when the ticket is ambiguous / low-confidence (not rule-resolved,
 not suggest-only forever, not PII-quarantined). Never primary classification.
 No external API call in v1 — deterministic synthetic draft for demos.
+
+Layer 3 model id is synthetic_grok_v1 (exact backend string this module returns).
+That is NOT the same pin as Layer 1b (grok-4.1-fast-reasoning).
 """
 from __future__ import annotations
 
 from typing import Any
+
+# Exact model string returned by this assist path (must match allow-list triage_layer_3)
+TRIAGE_LAYER_3_MODEL_ID = "synthetic_grok_v1"
 
 
 def grok_eligible(row: dict[str, Any], *, action: str, route: str) -> bool:
@@ -25,8 +31,20 @@ def grok_eligible(row: dict[str, Any], *, action: str, route: str) -> bool:
     return True
 
 
-def propose_grok_draft(row: dict[str, Any], *, segment: str, confidence: float) -> dict[str, Any]:
-    """Return a synthetic Grok proposal draft (scrubbed fields only)."""
+def propose_grok_draft(
+    row: dict[str, Any],
+    *,
+    segment: str,
+    confidence: float,
+    pinned_model: str = TRIAGE_LAYER_3_MODEL_ID,
+    call_as_model: str | None = None,
+) -> dict[str, Any]:
+    """Return a synthetic Grok proposal draft (scrubbed fields only).
+
+    Reports `model` / `backend` as the model the call used (default synthetic_grok_v1).
+    `call_as_model` overrides the reported model for mismatch fail-closed tests.
+    """
+    model_used = call_as_model if call_as_model is not None else pinned_model
     subject = str(row.get("subject") or "")
     body = str(row.get("body") or "")
     tid = str(row.get("ticket_id") or "")
@@ -39,7 +57,9 @@ def propose_grok_draft(row: dict[str, Any], *, segment: str, confidence: float) 
     )
     return {
         "eligible": True,
-        "backend": "synthetic_grok_v1",
+        "backend": model_used,
+        "model": model_used,
+        "pinned_model": pinned_model,
         "draft": draft,
         "used_as_primary_classifier": False,
     }

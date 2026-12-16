@@ -23,6 +23,13 @@ from src.common.approval_queue import enqueue_actions
 from src.common.config import DATA_DIR, MODEL_DIR, REPORTS_DIR, SUGGEST_ONLY
 from src.common.grok_assist import grok_eligible, propose_grok_draft
 from src.common.ingestion import ingest_dataframe
+from src.common.model_pinning import (
+    ModelAllowlistError,
+    ModelMismatchError,
+    load_model_allowlist,
+    pinned_model,
+    verify_model_used,
+)
 from src.pii.scrubber import scrub_text
 from src.rules.duplicates import find_duplicate_clusters, propose_duplicate_actions
 from src.rules.status import load_live_status_from_truth, propose_status_action
@@ -83,20 +90,30 @@ def _propose_action_for_row(
     *,
     batch_id: str,
     claimed: set[str],
-) -> tuple[dict[str, Any] | None, list[str], dict[str, Any]]:
-    """Deterministic rules + router path for one ticket. May raise."""
+    allowlist: dict[str, Any],
+) -> tuple[dict[str, Any] | None, list[str], dict[str, Any], str | None]:
+    """Deterministic rules + router path for one ticket. May raise ModelMismatchError."""
     tid = str(r["ticket_id"])
+    layer3_pin = pinned_model(allowlist, "triage_layer_3")
     if tid in claimed:
-        return None, ["duplicate_cluster_already_claimed"], {
-            "eligible": False,
-            "reason": "claimed_by_duplicate_rule",
-        }
+        return (
+            None,
+            ["duplicate_cluster_already_claimed"],
+            {"eligible": False, "reason": "claimed_by_duplicate_rule"},
+            None,
+        )
 
     rules_checked: list[str] = []
     seg = str(r.get("pred_segment") or r.get("truth_segment") or "other")
     conf = float(r.get("confidence") or 0)
     route = str(r.get("route") or "")
-    grok: dict[str, Any] = {"eligible": False, "reason": "not_reached"}
+    grok: dict[str, Any] = {
+        "eligible": False,
+        "reason": "not_reached",
+        "model": None,
+        "pinned_model": layer3_pin,
+    }
+    layer3_used: str | None = None
 
     truth_seg = str(r.get("truth_segment") or "").strip().lower()
     if truth_seg == "nan":
@@ -113,18 +130,25 @@ def _propose_action_for_row(
                 grok = {
                     "eligible": False,
                     "reason": "rules_or_router_resolved_without_assist",
+                    "model": None,
+                    "pinned_model": layer3_pin,
                 }
                 rules_checked.append("status_rule=matched")
-                return sa, rules_checked, grok
+                return sa, rules_checked, grok, None
         rules_checked.append("status_rule=skipped_low_conf")
 
     rules_checked.append("stale_rule")
     stale = propose_stale_action(r)
     if stale and seg not in ("protected",):
         stale["batch_id"] = batch_id
-        grok = {"eligible": False, "reason": "rules_or_router_resolved_without_assist"}
+        grok = {
+            "eligible": False,
+            "reason": "rules_or_router_resolved_without_assist",
+            "model": None,
+            "pinned_model": layer3_pin,
+        }
         rules_checked.append("stale_rule=matched")
-        return stale, rules_checked, grok
+        return stale, rules_checked, grok, None
 
     rules_checked.append("low_confidence_human_review")
     if (
@@ -142,20 +166,32 @@ def _propose_action_for_row(
             "evidence": [f"route={route}", f"batch_id={batch_id}"],
             "auto_close_eligible": False,
             "batch_id": batch_id,
-            "grok": {"eligible": False, "reason": "pii_or_blocked"},
+            "grok": {"eligible": False, "reason": "pii_or_blocked", "pinned_model": layer3_pin},
         }
         if grok_eligible(r, action="human_review", route=route):
-            action_rec["grok"] = propose_grok_draft(r, segment=seg, confidence=conf)
-            action_rec["proposed_text"] = (
-                "Low/borderline confidence — human review. "
-                + str(action_rec["grok"]["draft"])
+            draft = propose_grok_draft(
+                r,
+                segment=seg,
+                confidence=conf,
+                pinned_model=str(layer3_pin),
             )
-            action_rec["evidence"].append("grok=synthetic_draft_assist")
-            grok = action_rec["grok"]
+            # Fail closed if assist returned a different model than the pin
+            layer3_used = verify_model_used(
+                step="triage_layer_3",
+                expected=layer3_pin,
+                actual=draft.get("model") or draft.get("backend"),
+                ticket_id=tid,
+            )
+            action_rec["grok"] = draft
+            action_rec["proposed_text"] = (
+                "Low/borderline confidence — human review. " + str(draft["draft"])
+            )
+            action_rec["evidence"].append(f"grok={layer3_used}")
+            grok = draft
         else:
             grok = action_rec["grok"]
         rules_checked.append("human_review=matched")
-        return action_rec, rules_checked, grok
+        return action_rec, rules_checked, grok, layer3_used
 
     rules_checked.append("suggest_triage_default")
     action_name = "suggest_triage"
@@ -163,7 +199,12 @@ def _propose_action_for_row(
         action_name = "suggest_only"
     elif seg == "other":
         action_name = "other_sensor_weekly_review"
-    grok = {"eligible": False, "reason": "rules_or_router_resolved_without_assist"}
+    grok = {
+        "eligible": False,
+        "reason": "rules_or_router_resolved_without_assist",
+        "model": None,
+        "pinned_model": layer3_pin,
+    }
     return (
         {
             "ticket_id": tid,
@@ -178,7 +219,29 @@ def _propose_action_for_row(
         },
         rules_checked,
         grok,
+        None,
     )
+
+
+def _models_used_dict(
+    allowlist: dict[str, Any],
+    *,
+    layer1: str | None,
+    layer1b: str | None,
+    router: str | None,
+    layer3: str | None,
+) -> dict[str, Any]:
+    return {
+        "pii_scrub_layer_1": layer1 if layer1 is not None else "deterministic_regex",
+        "pinned_pii_scrub_layer_1": pinned_model(allowlist, "pii_scrub_layer_1"),
+        "pii_catch_net_layer_1b": layer1b,
+        "pinned_pii_catch_net_layer_1b": pinned_model(allowlist, "pii_catch_net_layer_1b"),
+        "router_layer_2": router,
+        "pinned_router_layer_2": pinned_model(allowlist, "router_layer_2"),
+        "triage_layer_3": layer3 if layer3 is not None else "not_called",
+        "pinned_triage_layer_3": pinned_model(allowlist, "triage_layer_3"),
+        "automation_runner": "UI-only: Grok 4.7 High Fast",
+    }
 
 
 def triage_frame(
@@ -190,6 +253,16 @@ def triage_frame(
     intake_source: str = "tickets.csv",
 ) -> dict[str, Any]:
     """Run scrub → rules → DistilBERT → approval packet for a ticket frame."""
+    # Fail the whole run if allow-list is missing or a step has no pin
+    try:
+        allowlist = load_model_allowlist()
+    except ModelAllowlistError as exc:
+        raise SystemExit(f"FATAL model allow-list: {exc}") from exc
+
+    pin_1b = str(pinned_model(allowlist, "pii_catch_net_layer_1b"))
+    pin_router = str(pinned_model(allowlist, "router_layer_2"))
+    pin_layer3 = str(pinned_model(allowlist, "triage_layer_3"))
+
     BATCH_DIR.mkdir(parents=True, exist_ok=True)
     raw = df.copy()
     ticket_ids = raw["ticket_id"].astype(str).tolist()
@@ -206,6 +279,14 @@ def triage_frame(
         "succeeded_count": 0,
         "failed_count": 0,
         "failed_tickets": [],
+        "model_allowlist": str(ROOT / "config" / "model_allowlist.json"),
+        "model_pins": {
+            "pii_scrub_layer_1": pinned_model(allowlist, "pii_scrub_layer_1"),
+            "pii_catch_net_layer_1b": pin_1b,
+            "router_layer_2": pin_router,
+            "triage_layer_3": pin_layer3,
+            "automation_runner": "UI-only: Grok 4.7 High Fast",
+        },
         "reversed": False,
         "reversal": None,
     }
@@ -215,7 +296,12 @@ def triage_frame(
 
     # Seed status cache from full catalog when available
     if (DATA_DIR / "tickets.csv").exists():
-        load_live_status_from_truth(ingest_dataframe(pd.read_csv(DATA_DIR / "tickets.csv")))
+        load_live_status_from_truth(
+            ingest_dataframe(
+                pd.read_csv(DATA_DIR / "tickets.csv"),
+                catch_net_model=pin_1b,
+            )
+        )
 
     router = load_router(train_if_missing=train_router or not (MODEL_DIR / "meta.json").exists())
 
@@ -230,35 +316,67 @@ def triage_frame(
     for _, raw_row in raw.iterrows():
         tid = str(raw_row.get("ticket_id") or "UNKNOWN")
         step = "pii_scrub"
+        models_partial: dict[str, Any] = _models_used_dict(
+            allowlist, layer1=None, layer1b=None, router=None, layer3=None
+        )
         try:
             single = pd.DataFrame([raw_row.to_dict()])
-            scrubbed = ingest_dataframe(single)
+            scrubbed = ingest_dataframe(single, catch_net_model=pin_1b)
             row = scrubbed.iloc[0].to_dict()
+            # Verify Layer 1 (no model) and Layer 1b pin
+            verify_model_used(
+                step="pii_scrub_layer_1",
+                expected=pinned_model(allowlist, "pii_scrub_layer_1"),
+                actual=row.get("pii_layer_1_model"),
+                ticket_id=tid,
+            )
+            layer1b_used = verify_model_used(
+                step="pii_catch_net_layer_1b",
+                expected=pin_1b,
+                actual=row.get("pii_layer_1b_model"),
+                ticket_id=tid,
+            )
             step = "distilbert_router"
             if bool(row.get("pii_quarantined")):
+                # Quarantine blocks model — record pin check as not_called / blocked
                 pred = {
                     "pred_segment": "human_review",
                     "confidence": 0.0,
                     "route": "pii_quarantine_block",
                     "backend": "blocked",
                 }
+                router_used = None
             else:
                 pred = router.predict([f"{row['subject']} \n {row['body']}"])[0]
+                router_used = verify_model_used(
+                    step="router_layer_2",
+                    expected=pin_router,
+                    actual=pred.get("backend"),
+                    ticket_id=tid,
+                )
             for k, v in pred.items():
                 row[k] = v
             row["batch_id"] = batch_id
+            row["_layer1b_used"] = layer1b_used
+            row["_router_used"] = router_used
             scrubbed_frames.append(pd.DataFrame([row]))
             work_rows.append(row)
         except Exception as exc:  # noqa: BLE001 — per-ticket failure isolation
+            failed_step = (
+                "model_mismatch"
+                if isinstance(exc, ModelMismatchError)
+                else step
+            )
             failure = _failure_record(
                 ticket_id=tid,
-                failed_step=step,
+                failed_step=failed_step,
                 exc=exc,
                 causing_input=f"ticket_id={tid}; subject={raw_row.get('subject')!r}; "
                 f"created_at={raw_row.get('created_at')!r}",
                 human_check=(
-                    f"Inspect ticket {tid} at step '{step}'. Fix the causing input, "
-                    "then re-queue this ticket alone for human review."
+                    f"Inspect ticket {tid} at step '{failed_step}'. "
+                    "If model mismatch: fix allow-list / model call — fail closed, "
+                    "no silent fallback. Re-queue this ticket alone for human review."
                 ),
             )
             failed_tickets.append(failure)
@@ -269,14 +387,14 @@ def triage_frame(
                 "confidence": 0.0,
                 "requires_approval": True,
                 "proposed_text": (
-                    f"FAILED at {step}: {type(exc).__name__}: {exc}. "
+                    f"FAILED at {failed_step}: {type(exc).__name__}: {exc}. "
                     "Ticket alone sent to human review; batch continued."
                 ),
-                "evidence": [f"failed_step={step}", f"batch_id={batch_id}"],
+                "evidence": [f"failed_step={failed_step}", f"batch_id={batch_id}"],
                 "auto_close_eligible": False,
                 "batch_id": batch_id,
                 "status": "FAILED",
-                "failure_summary": f"{step}: {type(exc).__name__}",
+                "failure_summary": f"{failed_step}: {type(exc).__name__}",
             }
             actions.append(action)
             claimed.add(tid)
@@ -286,6 +404,8 @@ def triage_frame(
                 "vault_id": "",
                 "findings": 0,
                 "quarantined": False,
+                "layer_1_model": None,
+                "layer_1b_model": None,
             }
             trace_path = write_ticket_trace(
                 ticket_id=tid,
@@ -295,10 +415,11 @@ def triage_frame(
                 scrub=scrub_info,
                 rules_checked=[],
                 router={},
-                grok={"eligible": False, "reason": f"not_called_failed_at_{step}"},
+                grok={"eligible": False, "reason": f"not_called_failed_at_{failed_step}"},
                 action=action,
                 human_approval_status="OPEN_AWAITING_HUMAN",
                 failure=failure,
+                models_used=models_partial,
             )
             trace_index.append(
                 {
@@ -306,7 +427,7 @@ def triage_frame(
                     "trace_path": trace_path,
                     "proposed_action": "human_review",
                     "status": "failed",
-                    "failure": f"{step}: {type(exc).__name__}: {exc}",
+                    "failure": f"{failed_step}: {type(exc).__name__}: {exc}",
                 }
             )
 
@@ -325,26 +446,49 @@ def triage_frame(
 
     for row in work_rows:
         tid = str(row["ticket_id"])
+        layer1b_used = row.get("_layer1b_used")
+        router_used = row.get("_router_used")
+
+        def _scrub_info_from_row() -> dict[str, Any]:
+            sub = scrub_text(
+                str(row.get("subject_raw") or row.get("subject") or ""),
+                ticket_id=tid,
+                catch_net_model=pin_1b,
+            )
+            body = scrub_text(
+                str(row.get("body_raw") or row.get("body") or ""),
+                ticket_id=tid,
+                catch_net_model=pin_1b,
+            )
+            return {
+                "subject_scrubbed": sub.scrubbed,
+                "body_scrubbed": body.scrubbed,
+                "vault_id": body.vault_id,
+                "findings": len(sub.findings) + len(body.findings),
+                "quarantined": bool(sub.quarantined or body.quarantined),
+                "layer_1_model": None,
+                "layer_1b_model": body.layer_1b_model,
+            }
+
         if tid in claimed and not any(
             str(a.get("ticket_id")) == tid and a.get("status") == "FAILED" for a in actions
         ):
-            # Already claimed by duplicate rule — still write a success trace
             dup_action = next((a for a in actions if str(a.get("ticket_id")) == tid), None)
             if dup_action and not any(t["ticket_id"] == tid for t in trace_index):
-                sub = scrub_text(str(row.get("subject_raw") or row.get("subject") or ""), ticket_id=tid)
-                body = scrub_text(str(row.get("body_raw") or row.get("body") or ""), ticket_id=tid)
+                scrub_info = _scrub_info_from_row()
+                models_used = _models_used_dict(
+                    allowlist,
+                    layer1="deterministic_regex",
+                    layer1b=layer1b_used or scrub_info.get("layer_1b_model"),
+                    router=router_used or row.get("backend"),
+                    layer3=None,
+                )
                 trace_path = write_ticket_trace(
                     ticket_id=tid,
                     batch_id=batch_id,
                     intake_source=intake_source,
                     intake_timestamp=intake_ts,
-                    scrub={
-                        "subject_scrubbed": sub.scrubbed,
-                        "body_scrubbed": body.scrubbed,
-                        "vault_id": body.vault_id,
-                        "findings": len(sub.findings) + len(body.findings),
-                        "quarantined": bool(sub.quarantined or body.quarantined),
-                    },
+                    scrub=scrub_info,
                     rules_checked=["duplicate_rule=matched"],
                     router={
                         "pred_segment": row.get("pred_segment"),
@@ -352,9 +496,14 @@ def triage_frame(
                         "route": row.get("route"),
                         "backend": row.get("backend"),
                     },
-                    grok={"eligible": False, "reason": "rules_or_router_resolved_without_assist"},
+                    grok={
+                        "eligible": False,
+                        "reason": "rules_or_router_resolved_without_assist",
+                        "pinned_model": pin_layer3,
+                    },
                     action=dup_action,
                     human_approval_status="OPEN_AWAITING_HUMAN",
+                    models_used=models_used,
                 )
                 trace_index.append(
                     {
@@ -372,27 +521,27 @@ def triage_frame(
 
         step = "rules_and_action"
         try:
-            action, rules_checked, grok = _propose_action_for_row(
-                row, batch_id=batch_id, claimed=claimed
+            action, rules_checked, grok, layer3_used = _propose_action_for_row(
+                row, batch_id=batch_id, claimed=claimed, allowlist=allowlist
             )
             if action is None:
                 continue
             actions.append(action)
             claimed.add(tid)
-            sub = scrub_text(str(row.get("subject_raw") or row.get("subject") or ""), ticket_id=tid)
-            body = scrub_text(str(row.get("body_raw") or row.get("body") or ""), ticket_id=tid)
+            scrub_info = _scrub_info_from_row()
+            models_used = _models_used_dict(
+                allowlist,
+                layer1="deterministic_regex",
+                layer1b=layer1b_used or scrub_info.get("layer_1b_model"),
+                router=router_used or row.get("backend"),
+                layer3=layer3_used,
+            )
             trace_path = write_ticket_trace(
                 ticket_id=tid,
                 batch_id=batch_id,
                 intake_source=intake_source,
                 intake_timestamp=intake_ts,
-                scrub={
-                    "subject_scrubbed": sub.scrubbed,
-                    "body_scrubbed": body.scrubbed,
-                    "vault_id": body.vault_id,
-                    "findings": len(sub.findings) + len(body.findings),
-                    "quarantined": bool(sub.quarantined or body.quarantined),
-                },
+                scrub=scrub_info,
                 rules_checked=rules_checked,
                 router={
                     "pred_segment": row.get("pred_segment"),
@@ -403,6 +552,7 @@ def triage_frame(
                 grok=grok,
                 action=action,
                 human_approval_status="OPEN_AWAITING_HUMAN",
+                models_used=models_used,
             )
             trace_index.append(
                 {
@@ -414,19 +564,24 @@ def triage_frame(
                 }
             )
         except Exception as exc:  # noqa: BLE001 — per-ticket failure isolation
+            failed_step = (
+                "model_mismatch"
+                if isinstance(exc, ModelMismatchError)
+                else step
+            )
             causing = (
                 f"ticket_id={tid}; created_at={row.get('created_at')!r}; "
                 f"subject={row.get('subject')!r}; pred_segment={row.get('pred_segment')!r}"
             )
             failure = _failure_record(
                 ticket_id=tid,
-                failed_step=step,
+                failed_step=failed_step,
                 exc=exc,
                 causing_input=causing,
                 human_check=(
-                    f"Inspect ticket {tid} at step '{step}'. Verify created_at / fields, "
-                    "then re-queue this ticket alone for human review. Other tickets in the "
-                    "batch were not blocked."
+                    f"Inspect ticket {tid} at step '{failed_step}'. "
+                    "If model mismatch: fix pin/call — fail closed to human_review, "
+                    "no silent fallback. Other tickets in the batch were not blocked."
                 ),
             )
             failed_tickets.append(failure)
@@ -437,31 +592,31 @@ def triage_frame(
                 "confidence": 0.0,
                 "requires_approval": True,
                 "proposed_text": (
-                    f"FAILED at {step}: {type(exc).__name__}: {exc}. "
+                    f"FAILED at {failed_step}: {type(exc).__name__}: {exc}. "
                     "Ticket alone sent to human review; batch continued."
                 ),
-                "evidence": [f"failed_step={step}", f"batch_id={batch_id}", causing],
+                "evidence": [f"failed_step={failed_step}", f"batch_id={batch_id}", causing],
                 "auto_close_eligible": False,
                 "batch_id": batch_id,
                 "status": "FAILED",
-                "failure_summary": f"{step}: {type(exc).__name__}",
+                "failure_summary": f"{failed_step}: {type(exc).__name__}",
             }
             actions.append(action)
             claimed.add(tid)
-            sub = scrub_text(str(row.get("subject_raw") or row.get("subject") or ""), ticket_id=tid)
-            body = scrub_text(str(row.get("body_raw") or row.get("body") or ""), ticket_id=tid)
+            scrub_info = _scrub_info_from_row()
+            models_used = _models_used_dict(
+                allowlist,
+                layer1="deterministic_regex",
+                layer1b=layer1b_used or scrub_info.get("layer_1b_model"),
+                router=router_used or row.get("backend"),
+                layer3=None,
+            )
             trace_path = write_ticket_trace(
                 ticket_id=tid,
                 batch_id=batch_id,
                 intake_source=intake_source,
                 intake_timestamp=intake_ts,
-                scrub={
-                    "subject_scrubbed": sub.scrubbed,
-                    "body_scrubbed": body.scrubbed,
-                    "vault_id": body.vault_id,
-                    "findings": len(sub.findings) + len(body.findings),
-                    "quarantined": bool(sub.quarantined or body.quarantined),
-                },
+                scrub=scrub_info,
                 rules_checked=["rules_and_action=EXCEPTION"],
                 router={
                     "pred_segment": row.get("pred_segment"),
@@ -469,10 +624,11 @@ def triage_frame(
                     "route": row.get("route"),
                     "backend": row.get("backend"),
                 },
-                grok={"eligible": False, "reason": f"not_called_failed_at_{step}"},
+                grok={"eligible": False, "reason": f"not_called_failed_at_{failed_step}"},
                 action=action,
                 human_approval_status="OPEN_AWAITING_HUMAN",
                 failure=failure,
+                models_used=models_used,
             )
             trace_index.append(
                 {
@@ -480,7 +636,7 @@ def triage_frame(
                     "trace_path": trace_path,
                     "proposed_action": "human_review",
                     "status": "failed",
-                    "failure": f"{step}: {type(exc).__name__}: {exc}",
+                    "failure": f"{failed_step}: {type(exc).__name__}: {exc}",
                 }
             )
 

@@ -5,10 +5,15 @@ from typing import Any
 
 import pandas as pd
 
-from src.pii.scrubber import scrub_text
+from src.pii.scrubber import CATCH_NET_MODEL_ID, scrub_text
 
 
-def ingest_dataframe(df: pd.DataFrame) -> pd.DataFrame:
+def ingest_dataframe(
+    df: pd.DataFrame,
+    *,
+    catch_net_model: str = CATCH_NET_MODEL_ID,
+    catch_net_call_as: str | None = None,
+) -> pd.DataFrame:
     """Scrub subject/body; vault originals; quarantine high-confidence residual PII."""
     out = df.copy()
     scrubbed_bodies: list[str] = []
@@ -16,17 +21,31 @@ def ingest_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     vault_ids: list[str] = []
     quarantined: list[bool] = []
     finding_counts: list[int] = []
+    layer_1_models: list[str | None] = []
+    layer_1b_models: list[str | None] = []
 
     for _, row in out.iterrows():
         tid = str(row["ticket_id"])
-        sub = scrub_text(str(row.get("subject") or ""), ticket_id=tid)
-        body = scrub_text(str(row.get("body") or ""), ticket_id=tid)
+        sub = scrub_text(
+            str(row.get("subject") or ""),
+            ticket_id=tid,
+            catch_net_model=catch_net_model,
+            catch_net_call_as=catch_net_call_as,
+        )
+        body = scrub_text(
+            str(row.get("body") or ""),
+            ticket_id=tid,
+            catch_net_model=catch_net_model,
+            catch_net_call_as=catch_net_call_as,
+        )
         # Prefer body vault as canonical
         scrubbed_subjects.append(sub.scrubbed)
         scrubbed_bodies.append(body.scrubbed)
         vault_ids.append(body.vault_id)
         quarantined.append(bool(sub.quarantined or body.quarantined))
         finding_counts.append(len(sub.findings) + len(body.findings))
+        layer_1_models.append(None)  # Layer 1 — no model
+        layer_1b_models.append(body.layer_1b_model or sub.layer_1b_model)
 
     out["subject_raw"] = out["subject"]
     out["body_raw"] = out["body"]
@@ -35,6 +54,8 @@ def ingest_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     out["vault_id"] = vault_ids
     out["pii_quarantined"] = quarantined
     out["pii_finding_count"] = finding_counts
+    out["pii_layer_1_model"] = layer_1_models
+    out["pii_layer_1b_model"] = layer_1b_models
     return out
 
 
