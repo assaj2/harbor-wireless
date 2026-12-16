@@ -1,0 +1,11 @@
+{
+  "title": "agent2 triage INBOX-EXEC-STATUS (1 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent2/INBOX-EXEC-STATUS",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-EXEC-STATUS_20261216T124613Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-EXEC-STATUS_20261216T124613Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-16T12:46:13.852961+00:00",
+  "status": "OPEN_AWAITING_HUMAN"
+}

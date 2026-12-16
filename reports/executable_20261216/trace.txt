@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 9676.73it/s]
+{"wrote": "/agent/repos/tmp-eb43bff448da2f0e/demos/traces/INC100261_TRACE.md", "batch_id": "BATCH-DEMO-FRI18", "action": "reply_with_status"}

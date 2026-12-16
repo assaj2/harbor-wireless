@@ -10,11 +10,18 @@ import pandas as pd
 LIVE_STATUS_CACHE: dict[str, str] = {}
 
 
+def _clean_token(value: object) -> str:
+    text = str(value or "").strip()
+    if text.lower() in ("", "nan", "none", "null"):
+        return ""
+    return text
+
+
 def load_live_status_from_truth(df: pd.DataFrame) -> None:
     """Seed read-only status cache from synthetic truth columns."""
     for _, row in df.iterrows():
-        rel = str(row.get("related_ticket") or "").strip()
-        live = str(row.get("truth_status_live") or "").strip()
+        rel = _clean_token(row.get("related_ticket"))
+        live = _clean_token(row.get("truth_status_live"))
         if rel and live:
             LIVE_STATUS_CACHE[rel] = live
         tid = str(row["ticket_id"])
@@ -31,7 +38,13 @@ def propose_status_action(row: dict[str, Any]) -> dict[str, Any] | None:
             return None
 
     related = str(row.get("related_ticket") or "").strip()
+    if related.lower() in ("", "nan", "none", "null"):
+        related = ""
     live = LIVE_STATUS_CACHE.get(related) or LIVE_STATUS_CACHE.get(str(row["ticket_id"]))
+    if live is not None:
+        live = str(live).strip()
+        if live.lower() in ("", "nan", "none", "null"):
+            live = ""
     if not live:
         return {
             "ticket_id": str(row["ticket_id"]),

@@ -39,9 +39,12 @@ python -m src.eval.harness --quick
 
 ## Demo artifacts
 
+- **INC100261 input→output TRACE:** [`demos/traces/INC100261_TRACE.md`](demos/traces/INC100261_TRACE.md) + approval packet [`approval_queue/BATCH-DEMO-FRI18/`](approval_queue/BATCH-DEMO-FRI18/)
 - Backlog **80,000** (Pt. 1); reducible **~21k–30k/year** (≈20,560–29,520). ~~16k–24k~~ retired — bad arithmetic. See `demos/backlog_reduction.md` / `reports/backlog_reduction.md`
 - 6-week pilot ≈**21,000 processed** at 500/night × 42 nights — keep separate from the annualised band
 - Duplicate clusters: **38** authoritative; golden **104**; lead overturn **1.92% (2/104)** 10 Dec
 - 60-min slides (5/25/20/10): `demos/slides/vp_cio_60min.md`
 - Walkthroughs: `demos/walkthroughs/`
+- Agent 1 confirmed pilot: `python3 scripts/triage_backlog.py --limit 500`
+- Agent 2 inbox: `python3 scripts/triage_inbox.py --payload demos/payloads/status_check.json`
 

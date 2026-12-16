@@ -10,8 +10,8 @@
 | Ticket | Action | Segment | Confidence | Autonomy |
 |--------|--------|---------|------------|----------|
 | INC100261 | reply_with_status | status | 0.93 | batch_review |
-| INC-LOWCONF-DEMO | human_review | new | 0.25 | batch_review |
-| INC100201 | suggest_only | protected | 0.95 | suggest_only_forever |
+| INC100201 | suggest_only | protected | 0.86 | suggest_only_forever |
+| INC-LOWCONF-DEMO | human_review | status | 0.35 | batch_review |
 
 ## Evidence detail
 
@@ -23,21 +23,22 @@ Evidence:
 - live_status=Resolved
 - source=readonly_cache
 
-### INC-LOWCONF-DEMO — human_review
-
-Low/borderline confidence or quarantine — human review.
-
-Evidence:
-- route=human_low_confidence
-- batch_id=BATCH-DEMO-FRI18
-
 ### INC100201 — suggest_only
 
-Route to protected (confidence=0.95).
+Route to protected (confidence=0.86).
 
 Evidence:
 - router=distilbert
 - batch_id=BATCH-DEMO-FRI18
+
+### INC-LOWCONF-DEMO — human_review
+
+Low/borderline confidence — human review. [Synthetic Grok draft] Ticket INC-LOWCONF-DEMO looks ambiguous (router segment=status, conf=0.35). Suggested clarifying questions for the requester based on scrubbed text: subject='unclear ask about maybe wifi or access or cafeteria status?'; body='Need something regarding the thing from before about access or maybe status of the wifi cafeteria?'. Do not auto-act — queue for human review.
+
+Evidence:
+- route=human_low_confidence
+- batch_id=BATCH-DEMO-FRI18
+- grok=synthetic_draft_assist
 
 ## Gate reminder
 

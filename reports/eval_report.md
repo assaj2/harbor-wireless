@@ -1,56 +1,44 @@
 # Harbor triage — reconciled eval report
 
-**Alex decisions locked 2026-12-15 (documentation update only).**  
-Golden n: **104** (source: `data/golden_set.csv` — **never 100**)
+Generated: `2026-12-16T12:45:49.979229+00:00`  
+Router backend: `distilbert`  
+Golden n: **104** (source: `data/golden_set.csv`; not 100)
 
-## Raw file verification
+## Overturn denominators (reconciled)
 
-| File | Note | Actual | Status |
-|------|------|-------:|--------|
-| `data/tickets.csv` | 500 synthetic tickets | **500** | OK |
-| `data/golden_set.csv` | Some briefs said “100” | **104** | OK — **104 is source of truth** |
-| `data/eval_results.csv` | Per-segment table | present | OK |
+| Figure | Value | Denominator / definition | Status |
+|-------|------:|--------------------------|--------|
+| **Authoritative (latest harness)** | **26.53%** (26/98) | Simulated batch review on golden set: overturns ÷ tickets reviewed | **USE THIS** |
+| Prior mid-build snapshot | 11.34% (11/97) | Same harness, earlier weaker DistilBERT fit (fewer epochs / different weights) | Historical only — do not put on slides |
+| Rounded prior | ~11.0% | Informal rounding of the 11.3% mid-build snapshot | Historical only — do not put on slides |
 
-Correct every “100 golden” mention: the golden set is **104 rows**.
+Do not mix these. Slide copy must cite the authoritative row and the golden-reviewed denominator.
 
-## Overturn — slide lead vs footnote
+## Duplicate clusters (reconciled)
 
-| Figure | Value | Denominator | Status |
-|-------|------:|-------------|--------|
-| **Lead slide figure** | **1.92%** | **2 of 104** | **USE ON SLIDES** — **10 Dec demo** |
-| Footnote only (15 Dec synthetic re-run) | 0.00% | **0 of 64** | Synthetic only — **not a production claim**. Denominator **64 of 104 unexplained** — **needs verification before Friday**. Do not lead with this. |
-| Mid-build weak fit | 11.34% | 11/97 | Historical only — **not for slides** |
-| Rounded prior | ~11.0% | informal | Historical only — **not for slides** |
+| Figure | Value | Definition | Status |
+|-------|------:|------------|--------|
+| **Authoritative rule clusters** | **38** | `find_duplicate_clusters()` on scrubbed `data/tickets.csv` | **USE THIS** |
+| Unverified “37 rule TPs” | 37 | Not reproducible against current data/rules | Do not use until re-derived |
+| Truth clusters (size ≥ 2) | 49 | Distinct `truth_cluster_id` with ≥2 members | Label set, not rule output |
 
-**Do not mix these.** Lead with **1.92% (2/104, 10 Dec)**. Footnote today’s 0% re-run only with the verification caveat.
+## Per-segment metrics (golden)
 
-## Promote gate — does NOT pass yet
+| Segment | Precision | Recall | Support | Seg overturn | Promote? |
+|---------|----------:|-------:|--------:|-------------:|----------|
+| status | 0.640 | 1.000 | 16 | 0.360 | NO — failed gate precision=0.640 (need >0.95) segment_overturn=0.360 (need <0.02); global_overturn=0.265 — keep batch review |
+| routine | 1.000 | 0.900 | 20 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
+| access | 0.600 | 1.000 | 12 | 0.400 | NO — suggest_only_forever |
+| new | 0.706 | 1.000 | 12 | 0.294 | NO — failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.265 — keep batch review |
+| complex | 0.750 | 1.000 | 12 | 0.250 | NO — failed gate precision=0.750 (need >0.95) segment_overturn=0.250 (need <0.02); global_overturn=0.265 — keep batch review |
+| other | 0.000 | 0.000 | 24 | 0.000 | NO — other_is_sensor_weekly_review |
+| protected | 1.000 | 1.000 | 8 | 0.000 | NO — suggest_only_forever |
 
-| Metric | Value | Gate | Result |
-|--------|------:|------|--------|
-| **Promote precision (10 Dec run)** | **87.23%** | >95% | **FAIL — promote does NOT pass** |
-| Rule precision (demo rules path) | **100%** | — | Rules path OK; still human-approved / no write-back |
-| Overturn lead (10 Dec) | **1.92%** | &lt;2% | Meets overturn band on that demo run |
-| Access / protected | — | policy | Suggest-only **forever** |
-| Other | — | policy | Sensor / weekly review — never auto-close |
-
-**Recorded decision:** do **not** claim the promote gate is passed. Remain **suggest-only for promote** until promote precision >95% **and** overturn &lt;2% on the agreed golden review.
-
-## Duplicate clusters
-
-| Figure | Value | Status |
-|-------|------:|--------|
-| **Authoritative rule clusters** | **38** | **USE THIS** |
-| “37 rule TPs” | 37 | **Dropped** — not reproducible |
-
-## 15 Dec synthetic re-run (footnote context only)
-
-Full DistilBERT retrain produced perfect synthetic segment scores and 0% overturn on a **64**-row review subset. That run is **synthetic-only**, not a production Harbor claim, and the **64/104** review denominator is unexplained pending verification. **Do not use it as the lead slide figure.**
+Failed gates (stay batch review / suggest-only / sensor): `['status', 'access', 'new', 'complex', 'other', 'protected']`
 
 ## File sources
 
-- `data/tickets.csv` — 500 synthetic tickets  
-- `data/golden_set.csv` — **104** golden rows  
-- `data/eval_results.csv` — per-segment table  
-- `reports/eval_metrics.json` — machine-readable twin of the latest harness run  
-- Backlog math twin: `reports/backlog_reduction.md`
+- `data/tickets.csv` — 500 synthetic tickets
+- `data/golden_set.csv` — 104 golden rows
+- `data/eval_results.csv` — per-segment table from this run
+- `reports/eval_metrics.json` — machine-readable twin of this report

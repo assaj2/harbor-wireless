@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 10025.92it/s]
+{
+  "batch_id": "BATCH-DRYRUN-A1-EXEC",
+  "agent": "agent1",
+  "tickets": 25,
+  "actions": 25,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-A1-EXEC_20261216T124609Z",
+  "manifest": "/agent/repos/tmp-eb43bff448da2f0e/batches/BATCH-DRYRUN-A1-EXEC.manifest.json",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_BATCH-DRYRUN-A1-EXEC.csv",
+  "auto_merge": false,
+  "status": "FINISHED",
+  "pilot_note": "Confirmed pilot size=500/nightly; this run used limit=25"
+}

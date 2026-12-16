@@ -1,0 +1,11 @@
+{
+  "title": "agent1 triage BATCH-DRYRUN-A1-EXEC (25 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent1/BATCH-DRYRUN-A1-EXEC",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-A1-EXEC_20261216T124609Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-A1-EXEC_20261216T124609Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-16T12:46:09.920149+00:00",
+  "status": "OPEN_AWAITING_HUMAN"
+}

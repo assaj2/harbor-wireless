@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-15T16:35:07.655887+00:00",
+  "generated_at": "2026-12-16T12:45:49.979229+00:00",
   "router_backend": "distilbert",
   "golden_n": 104,
   "precision_gate": 0.95,
   "overturn_gate": 0.02,
   "per_segment": {
     "status": {
-      "precision": 1.0,
+      "precision": 0.64,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.7804878048780488,
       "support": 16,
       "suggest_only_forever": false
     },
     "routine": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315,
       "support": 20,
       "suggest_only_forever": false
     },
     "access": {
-      "precision": 1.0,
+      "precision": 0.6,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.75,
       "support": 12,
       "suggest_only_forever": true
     },
     "new": {
-      "precision": 1.0,
+      "precision": 0.7058823529411765,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.8275862068965517,
       "support": 12,
       "suggest_only_forever": false
     },
     "complex": {
-      "precision": 1.0,
+      "precision": 0.75,
       "recall": 1.0,
-      "f1": 1.0,
+      "f1": 0.8571428571428571,
       "support": 12,
       "suggest_only_forever": false
     },
     "other": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
       "support": 24,
       "suggest_only_forever": false
     },
@@ -55,45 +55,40 @@
       "suggest_only_forever": true
     }
   },
-  "macro_precision": 1.0,
-  "macro_recall": 1.0,
+  "macro_precision": 0.6708403361344538,
+  "macro_recall": 0.8428571428571429,
   "overturn": {
-    "reviewed": 64,
-    "overturned": 0,
-    "overturn_rate": 0.0,
+    "reviewed": 98,
+    "overturned": 26,
+    "overturn_rate": 0.2653061224489796,
     "per_segment": {
+      "complex": {
+        "reviewed": 16,
+        "overturned": 4,
+        "overturn_rate": 0.25
+      },
       "routine": {
-        "reviewed": 20,
-        "overturned": 0,
-        "overturn_rate": 0.0
-      },
-      "other": {
-        "reviewed": 24,
-        "overturned": 0,
-        "overturn_rate": 0.0
-      },
-      "protected": {
-        "reviewed": 3,
+        "reviewed": 18,
         "overturned": 0,
         "overturn_rate": 0.0
       },
       "access": {
-        "reviewed": 4,
-        "overturned": 0,
-        "overturn_rate": 0.0
+        "reviewed": 20,
+        "overturned": 8,
+        "overturn_rate": 0.4
       },
       "status": {
-        "reviewed": 5,
-        "overturned": 0,
-        "overturn_rate": 0.0
+        "reviewed": 25,
+        "overturned": 9,
+        "overturn_rate": 0.36
       },
       "new": {
-        "reviewed": 4,
-        "overturned": 0,
-        "overturn_rate": 0.0
+        "reviewed": 17,
+        "overturned": 5,
+        "overturn_rate": 0.29411764705882354
       },
-      "complex": {
-        "reviewed": 4,
+      "protected": {
+        "reviewed": 2,
         "overturned": 0,
         "overturn_rate": 0.0
       }
@@ -101,8 +96,8 @@
   },
   "promotions": {
     "status": {
-      "promote": true,
-      "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
+      "promote": false,
+      "reason": "failed gate precision=0.640 (need >0.95) segment_overturn=0.360 (need <0.02); global_overturn=0.265 \u2014 keep batch review"
     },
     "routine": {
       "promote": true,
@@ -113,12 +108,12 @@
       "reason": "suggest_only_forever"
     },
     "new": {
-      "promote": true,
-      "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
+      "promote": false,
+      "reason": "failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.265 \u2014 keep batch review"
     },
     "complex": {
-      "promote": true,
-      "reason": "precision=1.000>0.95 and segment_overturn=0.000<0.02"
+      "promote": false,
+      "reason": "failed gate precision=0.750 (need >0.95) segment_overturn=0.250 (need <0.02); global_overturn=0.265 \u2014 keep batch review"
     },
     "other": {
       "promote": false,
@@ -130,7 +125,10 @@
     }
   },
   "failed_gates": [
+    "status",
     "access",
+    "new",
+    "complex",
     "other",
     "protected"
   ]

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from src.classifier.router import DistilBERTRouter, texts_from_frame
 from src.common.approval_queue import enqueue_actions
 from src.common.config import DATA_DIR, MODEL_DIR, REPORTS_DIR, SUGGEST_ONLY
+from src.common.grok_assist import grok_eligible, propose_grok_draft
 from src.common.ingestion import ingest_dataframe
 from src.rules.duplicates import find_duplicate_clusters, propose_duplicate_actions
 from src.rules.status import load_live_status_from_truth, propose_status_action
@@ -135,13 +136,23 @@ def triage_frame(
         conf = float(r.get("confidence") or 0)
         route = str(r.get("route") or "")
 
-        if seg == "status" or str(r.get("truth_segment")) == "status":
-            sa = propose_status_action({**r, "pred_segment": "status"})
-            if sa:
-                sa["batch_id"] = batch_id
-                actions.append(sa)
-                claimed.add(tid)
-                continue
+        # Status rule only when router/truth say status — not keyword false positives
+        # on low-confidence ambiguous text (those go to human_review + Grok assist).
+        truth_seg = str(r.get("truth_segment") or "").strip().lower()
+        if truth_seg == "nan":
+            truth_seg = ""
+        if seg == "status" or truth_seg == "status":
+            # Skip status rule when router already flagged low/borderline confidence
+            # unless truth explicitly labels status (demo status checks).
+            if truth_seg == "status" or (
+                route not in ("human_low_confidence", "human_borderline") and conf >= 0.55
+            ):
+                sa = propose_status_action({**r, "pred_segment": "status"})
+                if sa:
+                    sa["batch_id"] = batch_id
+                    actions.append(sa)
+                    claimed.add(tid)
+                    continue
 
         stale = propose_stale_action(r)
         if stale and seg not in ("protected",):
@@ -155,19 +166,26 @@ def triage_frame(
             or seg == "human_review"
             or conf < 0.55
         ):
-            actions.append(
-                {
-                    "ticket_id": tid,
-                    "action": "human_review",
-                    "segment": seg,
-                    "confidence": conf,
-                    "requires_approval": True,
-                    "proposed_text": "Low/borderline confidence or quarantine — human review.",
-                    "evidence": [f"route={route}", f"batch_id={batch_id}"],
-                    "auto_close_eligible": False,
-                    "batch_id": batch_id,
-                }
-            )
+            action_rec: dict[str, Any] = {
+                "ticket_id": tid,
+                "action": "human_review",
+                "segment": seg,
+                "confidence": conf,
+                "requires_approval": True,
+                "proposed_text": "Low/borderline confidence or quarantine — human review.",
+                "evidence": [f"route={route}", f"batch_id={batch_id}"],
+                "auto_close_eligible": False,
+                "batch_id": batch_id,
+                "grok": {"eligible": False, "reason": "pii_or_blocked"},
+            }
+            if grok_eligible(r, action="human_review", route=route):
+                action_rec["grok"] = propose_grok_draft(r, segment=seg, confidence=conf)
+                action_rec["proposed_text"] = (
+                    "Low/borderline confidence — human review. "
+                    + str(action_rec["grok"]["draft"])
+                )
+                action_rec["evidence"].append("grok=synthetic_draft_assist")
+            actions.append(action_rec)
             claimed.add(tid)
             continue
 

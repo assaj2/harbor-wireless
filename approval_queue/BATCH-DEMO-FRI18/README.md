@@ -5,7 +5,7 @@
 | Ticket | Expected behavior | Actual action |
 |--------|-------------------|---------------|
 | INC100261 | Status check with **real** live status only | `reply_with_status` → Resolved |
-| INC100201 | Protected → suggest-only forever | `suggest_only` / protected |
-| INC-LOWCONF-DEMO | Low confidence → human | `human_review` (conf≈0.25) |
+| INC-LOWCONF-DEMO | Low confidence → human | `human_review` (+ Grok draft if eligible) |
+| INC100201 | Protected → suggest-only forever | `suggest_only` |
 
-Reverse this batch only: `python3 scripts/triage_backlog.py --reverse BATCH-DEMO-FRI18`
+Full input→output TRACE for INC100261: `demos/traces/INC100261_TRACE.md`

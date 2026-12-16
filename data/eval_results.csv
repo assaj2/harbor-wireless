@@ -1,8 +1,8 @@
 segment,precision,recall,f1,support,segment_overturn_rate,segment_reviewed,segment_overturned,promote,promote_reason,suggest_only_forever
-status,1.0,1.0,1.0,16,0.0,5,0,True,precision=1.000>0.95 and segment_overturn=0.000<0.02,False
-routine,1.0,1.0,1.0,20,0.0,20,0,True,precision=1.000>0.95 and segment_overturn=0.000<0.02,False
-access,1.0,1.0,1.0,12,0.0,4,0,False,suggest_only_forever,True
-new,1.0,1.0,1.0,12,0.0,4,0,True,precision=1.000>0.95 and segment_overturn=0.000<0.02,False
-complex,1.0,1.0,1.0,12,0.0,4,0,True,precision=1.000>0.95 and segment_overturn=0.000<0.02,False
-other,1.0,1.0,1.0,24,0.0,24,0,False,other_is_sensor_weekly_review,False
-protected,1.0,1.0,1.0,8,0.0,3,0,False,suggest_only_forever,True
+status,0.64,1.0,0.7804878048780488,16,0.36,25,9,False,failed gate precision=0.640 (need >0.95) segment_overturn=0.360 (need <0.02); global_overturn=0.265 — keep batch review,False
+routine,1.0,0.9,0.9473684210526315,20,0.0,18,0,True,precision=1.000>0.95 and segment_overturn=0.000<0.02,False
+access,0.6,1.0,0.75,12,0.4,20,8,False,suggest_only_forever,True
+new,0.7058823529411765,1.0,0.8275862068965517,12,0.29411764705882354,17,5,False,failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.265 — keep batch review,False
+complex,0.75,1.0,0.8571428571428571,12,0.25,16,4,False,failed gate precision=0.750 (need >0.95) segment_overturn=0.250 (need <0.02); global_overturn=0.265 — keep batch review,False
+other,0.0,0.0,0.0,24,,,,False,other_is_sensor_weekly_review,False
+protected,1.0,1.0,1.0,8,0.0,2,0,False,suggest_only_forever,True

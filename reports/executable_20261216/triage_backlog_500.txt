@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 10295.93it/s]
+{
+  "batch_id": "BATCH-EXEC-500",
+  "agent": "agent1",
+  "tickets": 500,
+  "actions": 511,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z",
+  "manifest": "/agent/repos/tmp-eb43bff448da2f0e/batches/BATCH-EXEC-500.manifest.json",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_BATCH-EXEC-500.csv",
+  "auto_merge": false,
+  "status": "FINISHED",
+  "pilot_note": "Confirmed pilot size=500/nightly; this run used limit=500"
+}

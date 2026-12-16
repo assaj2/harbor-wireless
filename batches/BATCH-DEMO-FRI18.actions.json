@@ -14,31 +14,38 @@
     "batch_id": "BATCH-DEMO-FRI18"
   },
   {
-    "ticket_id": "INC-LOWCONF-DEMO",
-    "action": "human_review",
-    "segment": "new",
-    "confidence": 0.24608755111694336,
-    "requires_approval": true,
-    "proposed_text": "Low/borderline confidence or quarantine \u2014 human review.",
-    "evidence": [
-      "route=human_low_confidence",
-      "batch_id=BATCH-DEMO-FRI18"
-    ],
-    "auto_close_eligible": false,
-    "batch_id": "BATCH-DEMO-FRI18"
-  },
-  {
     "ticket_id": "INC100201",
     "action": "suggest_only",
     "segment": "protected",
-    "confidence": 0.9482228755950928,
+    "confidence": 0.8599018454551697,
     "requires_approval": true,
-    "proposed_text": "Route to protected (confidence=0.95).",
+    "proposed_text": "Route to protected (confidence=0.86).",
     "evidence": [
       "router=distilbert",
       "batch_id=BATCH-DEMO-FRI18"
     ],
     "auto_close_eligible": false,
     "batch_id": "BATCH-DEMO-FRI18"
+  },
+  {
+    "ticket_id": "INC-LOWCONF-DEMO",
+    "action": "human_review",
+    "segment": "status",
+    "confidence": 0.34607619047164917,
+    "requires_approval": true,
+    "proposed_text": "Low/borderline confidence \u2014 human review. [Synthetic Grok draft] Ticket INC-LOWCONF-DEMO looks ambiguous (router segment=status, conf=0.35). Suggested clarifying questions for the requester based on scrubbed text: subject='unclear ask about maybe wifi or access or cafeteria status?'; body='Need something regarding the thing from before about access or maybe status of the wifi cafeteria?'. Do not auto-act \u2014 queue for human review.",
+    "evidence": [
+      "route=human_low_confidence",
+      "batch_id=BATCH-DEMO-FRI18",
+      "grok=synthetic_draft_assist"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-DEMO-FRI18",
+    "grok": {
+      "eligible": true,
+      "backend": "synthetic_grok_v1",
+      "draft": "[Synthetic Grok draft] Ticket INC-LOWCONF-DEMO looks ambiguous (router segment=status, conf=0.35). Suggested clarifying questions for the requester based on scrubbed text: subject='unclear ask about maybe wifi or access or cafeteria status?'; body='Need something regarding the thing from before about access or maybe status of the wifi cafeteria?'. Do not auto-act \u2014 queue for human review.",
+      "used_as_primary_classifier": false
+    }
   }
 ]

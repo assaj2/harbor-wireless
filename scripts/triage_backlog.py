@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Agent 1 — scheduled backlog batch triage.
 
-PROPOSAL default: 500 tickets / nightly (awaiting Alex confirm).
-Use --limit for smaller demo batches. Reverse with --reverse BATCH-ID.
+Alex-confirmed v1 pilot: 500 tickets / nightly. Reverse with --reverse BATCH-ID.
+Use --limit for smaller demo / dry-run batches.
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))
 from scripts.triage_engine import new_batch_id, reverse_batch, triage_frame  # noqa: E402
 from src.common.config import DATA_DIR  # noqa: E402
 
-# PROPOSAL default — not locked until Alex confirms
-PROPOSED_BATCH_SIZE = 500
+# Alex-confirmed v1 pilot (2026-12-15): 500 / nightly
+CONFIRMED_BATCH_SIZE = 500
 
 
 def select_slice(df: pd.DataFrame, *, limit: int, offset: int = 0) -> pd.DataFrame:
@@ -31,7 +31,12 @@ def select_slice(df: pd.DataFrame, *, limit: int, offset: int = 0) -> pd.DataFra
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Agent 1 backlog batch triage")
-    ap.add_argument("--limit", type=int, default=PROPOSED_BATCH_SIZE, help="Fixed batch size (PROPOSAL default 500)")
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=CONFIRMED_BATCH_SIZE,
+        help="Fixed batch size (confirmed pilot default 500)",
+    )
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--tickets", type=Path, default=DATA_DIR / "tickets.csv")
     ap.add_argument("--batch-id", type=str, default="")
@@ -59,8 +64,8 @@ def main() -> None:
     )
     # Drop non-serializable
     out = {k: v for k, v in result.items() if k not in ("work", "actions_list")}
-    out["proposal_note"] = (
-        f"PROPOSAL default size={PROPOSED_BATCH_SIZE}/nightly; this run used limit={args.limit}"
+    out["pilot_note"] = (
+        f"Confirmed pilot size={CONFIRMED_BATCH_SIZE}/nightly; this run used limit={args.limit}"
     )
     out["auto_merge"] = False
     print(json.dumps(out, indent=2))
