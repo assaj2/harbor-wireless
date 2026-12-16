@@ -64,11 +64,13 @@ def main() -> None:
 
     frame = payload_to_frame(payload)
     batch_id = args.batch_id or new_batch_id("INBOX")
+    intake = str(args.payload) if args.payload else "stdin"
     result = triage_frame(
         frame,
         batch_id=batch_id,
         agent="agent2",
         train_router=args.train_router,
+        intake_source=intake,
     )
     out = {k: v for k, v in result.items() if k not in ("work", "actions_list")}
     out["ticket_id"] = str(frame.iloc[0]["ticket_id"])

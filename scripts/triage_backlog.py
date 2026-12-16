@@ -61,6 +61,7 @@ def main() -> None:
         batch_id=batch_id,
         agent="agent1",
         train_router=args.train_router,
+        intake_source=str(args.tickets),
     )
     # Drop non-serializable
     out = {k: v for k, v in result.items() if k not in ("work", "actions_list")}

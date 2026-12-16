@@ -5,6 +5,7 @@ Read-only by design: nothing writes back to ServiceNow in v1.
 from __future__ import annotations
 
 import json
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,12 +23,25 @@ def enqueue_actions(
     agent: str,
     run_id: str,
     title: str,
+    failed_tickets: list[dict[str, Any]] | None = None,
+    total_tickets: int | None = None,
+    succeeded_count: int | None = None,
+    failed_count: int | None = None,
+    trace_index: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Write a PR-shaped approval packet (Markdown report + JSON actions)."""
     APPROVAL_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     folder = APPROVAL_DIR / f"{_slug(agent)}_{_slug(run_id)}_{stamp}"
     folder.mkdir(parents=True, exist_ok=True)
+
+    failed_tickets = failed_tickets or []
+    total = int(total_tickets if total_tickets is not None else len(actions))
+    failed_n = int(failed_count if failed_count is not None else len(failed_tickets))
+    succeeded_n = int(
+        succeeded_count if succeeded_count is not None else max(0, total - failed_n)
+    )
+    trace_index = trace_index or []
 
     # Enforce suggest-only forever for access/protected
     normalized = []
@@ -49,7 +63,17 @@ def enqueue_actions(
         json.dumps(normalized, indent=2), encoding="utf-8"
     )
 
-    md = _render_markdown(title=title, agent=agent, run_id=run_id, actions=normalized)
+    md = _render_markdown(
+        title=title,
+        agent=agent,
+        run_id=run_id,
+        actions=normalized,
+        failed_tickets=failed_tickets,
+        total_tickets=total,
+        succeeded_count=succeeded_n,
+        failed_count=failed_n,
+        trace_index=trace_index,
+    )
     (folder / "ACTION_REPORT.md").write_text(md, encoding="utf-8")
 
     # PR metadata stub — in CI this would open a real Origin/GitHub PR
@@ -63,8 +87,18 @@ def enqueue_actions(
         "write_back": False,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "status": "OPEN_AWAITING_HUMAN",
+        "batch_id": run_id,
+        "total_tickets": total,
+        "succeeded_count": succeeded_n,
+        "failed_count": failed_n,
     }
     (folder / "pr_meta.json").write_text(json.dumps(pr, indent=2), encoding="utf-8")
+
+    # Stable path approval_queue/<batch_id>/ for trace links
+    stable = APPROVAL_DIR / run_id
+    if stable.exists():
+        shutil.rmtree(stable)
+    shutil.copytree(folder, stable)
 
     # Convenience copy under reports/
     reports = ROOT / "reports"
@@ -74,21 +108,90 @@ def enqueue_actions(
 
 
 def _render_markdown(
-    *, title: str, agent: str, run_id: str, actions: list[dict[str, Any]]
+    *,
+    title: str,
+    agent: str,
+    run_id: str,
+    actions: list[dict[str, Any]],
+    failed_tickets: list[dict[str, Any]],
+    total_tickets: int,
+    succeeded_count: int,
+    failed_count: int,
+    trace_index: list[dict[str, Any]],
 ) -> str:
     lines = [
         f"# {title}",
         "",
         f"- **Agent:** {agent}",
-        f"- **Run:** {run_id}",
+        f"- **batch_id:** `{run_id}`",
         f"- **Write-back:** disabled (read-only v1)",
+        f"- **total tickets:** {total_tickets}",
+        f"- **succeeded count:** {succeeded_count}",
+        f"- **failed count:** {failed_count}",
         f"- **Actions queued:** {len(actions)}",
         "",
-        "## Proposed actions (human approval required)",
+        "## FAILED_TICKETS",
         "",
-        "| Ticket | Action | Segment | Confidence | Autonomy |",
-        "|--------|--------|---------|------------|----------|",
     ]
+    if not failed_tickets:
+        lines.append("_None — all tickets in this run completed without exception._")
+        lines.append("")
+    else:
+        lines.append(
+            "| Ticket ID | Failed step | Error type | Error message | Causing input | Human check |"
+        )
+        lines.append(
+            "|-----------|-------------|------------|---------------|---------------|-------------|"
+        )
+        for f in failed_tickets:
+            lines.append(
+                f"| {f.get('ticket_id')} | {f.get('failed_step')} | {f.get('error_type')} | "
+                f"{_cell(f.get('error_message'))} | {_cell(f.get('causing_input'))} | "
+                f"{_cell(f.get('human_check'))} |"
+            )
+        lines.append("")
+        for f in failed_tickets:
+            lines.append(f"### FAILED — {f.get('ticket_id')}")
+            lines.append("")
+            lines.append(f"- **failed_step:** `{f.get('failed_step')}`")
+            lines.append(f"- **error_type:** `{f.get('error_type')}`")
+            lines.append(f"- **error_message:** {f.get('error_message')}")
+            lines.append(f"- **causing_input:** `{f.get('causing_input')}`")
+            lines.append(f"- **human_check:** {f.get('human_check')}")
+            lines.append("")
+
+    lines.extend(
+        [
+            "## Trace index (one line per task)",
+            "",
+            "| Ticket ID | Trace file | Proposed action | Status | Failure |",
+            "|-----------|------------|-----------------|--------|---------|",
+        ]
+    )
+    if not trace_index:
+        for a in actions:
+            tid = str(a.get("ticket_id"))
+            status = "failed" if a.get("status") == "FAILED" else "succeeded"
+            fail = a.get("failure_summary") or ""
+            lines.append(
+                f"| {tid} | `demos/traces/{tid}_TRACE.md` | {a.get('action')} | {status} | {fail} |"
+            )
+    else:
+        for t in trace_index:
+            lines.append(
+                f"| {t.get('ticket_id')} | `{t.get('trace_path')}` | {t.get('proposed_action')} | "
+                f"{t.get('status')} | {_cell(t.get('failure'))} |"
+            )
+    lines.append("")
+
+    lines.extend(
+        [
+            "## Proposed actions (human approval required)",
+            "",
+            "| Ticket | Action | Segment | Confidence | Autonomy |",
+            "|--------|--------|---------|------------|----------|",
+        ]
+    )
     for a in actions:
         lines.append(
             f"| {a.get('ticket_id')} | {a.get('action')} | {a.get('segment')} | "
@@ -117,3 +220,8 @@ def _render_markdown(
         ]
     )
     return "\n".join(lines)
+
+
+def _cell(value: Any) -> str:
+    text = "" if value is None else str(value)
+    return text.replace("|", "/").replace("\n", " ")
