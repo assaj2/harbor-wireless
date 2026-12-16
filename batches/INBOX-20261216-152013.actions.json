@@ -1,0 +1,16 @@
+[
+  {
+    "ticket_id": "INC100261",
+    "action": "reply_with_status",
+    "segment": "status",
+    "confidence": 0.93,
+    "requires_approval": true,
+    "proposed_text": "Current authoritative status for INC900000: **Resolved**. (Read-only lookup; no write-back.)",
+    "evidence": [
+      "live_status=Resolved",
+      "source=readonly_cache"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "INBOX-20261216-152013"
+  }
+]
