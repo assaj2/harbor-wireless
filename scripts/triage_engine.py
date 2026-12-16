@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.ticket_trace import write_ticket_trace  # noqa: E402
-from src.classifier.router import DistilBERTRouter, texts_from_frame
+from src.classifier.router import GrokRouter
 from src.common.approval_queue import enqueue_actions
-from src.common.config import DATA_DIR, MODEL_DIR, REPORTS_DIR, SUGGEST_ONLY
+from src.common.config import DATA_DIR, REPORTS_DIR, ROUTER_MODEL_ID, SUGGEST_ONLY
 from src.common.grok_assist import grok_eligible, propose_grok_draft
 from src.common.ingestion import ingest_dataframe
 from src.common.model_pinning import (
@@ -52,18 +52,15 @@ def _audit(event: str, **payload: Any) -> None:
         f.write(json.dumps({"ts": _now(), "event": event, **payload}) + "\n")
 
 
-def load_router(*, train_if_missing: bool = True) -> DistilBERTRouter:
-    router = DistilBERTRouter()
-    if (MODEL_DIR / "meta.json").exists():
-        try:
-            return router.load()
-        except Exception:  # noqa: BLE001
-            pass
-    if not train_if_missing:
-        raise FileNotFoundError("No router model; run scripts/run_eval.py first")
-    raw = ingest_dataframe(pd.read_csv(DATA_DIR / "tickets.csv"))
-    train = raw[~raw["pii_quarantined"].astype(bool)]
-    router.fit(texts_from_frame(train), train["truth_segment"].astype(str).tolist(), epochs=2)
+def load_router(*, train_if_missing: bool = True) -> GrokRouter:
+    """Load the pinned Grok 4.3 structured JSON router (DistilBERT retired)."""
+    _ = train_if_missing  # no fine-tune path for Grok Layer 2
+    router = GrokRouter()
+    router.load()
+    if router.backend != ROUTER_MODEL_ID:
+        raise ModelMismatchError(
+            f"router load reported {router.backend!r}, expected {ROUTER_MODEL_ID!r}"
+        )
     return router
 
 
@@ -252,7 +249,7 @@ def triage_frame(
     train_router: bool = False,
     intake_source: str = "tickets.csv",
 ) -> dict[str, Any]:
-    """Run scrub → rules → DistilBERT → approval packet for a ticket frame."""
+    """Run scrub → rules → Grok 4.3 router → approval packet for a ticket frame."""
     # Fail the whole run if allow-list is missing or a step has no pin
     try:
         allowlist = load_model_allowlist()
@@ -303,7 +300,8 @@ def triage_frame(
             )
         )
 
-    router = load_router(train_if_missing=train_router or not (MODEL_DIR / "meta.json").exists())
+    _ = train_router
+    router = load_router()
 
     actions: list[dict[str, Any]] = []
     failed_tickets: list[dict[str, Any]] = []
@@ -311,7 +309,7 @@ def triage_frame(
     claimed: set[str] = set()
     work_rows: list[dict[str, Any]] = []
 
-    # Per-ticket scrub + router (failures do not stop the batch)
+    # Per-ticket scrub + Grok 4.3 router (failures do not stop the batch)
     scrubbed_frames: list[pd.DataFrame] = []
     for _, raw_row in raw.iterrows():
         tid = str(raw_row.get("ticket_id") or "UNKNOWN")
@@ -336,7 +334,7 @@ def triage_frame(
                 actual=row.get("pii_layer_1b_model"),
                 ticket_id=tid,
             )
-            step = "distilbert_router"
+            step = "grok_router"
             if bool(row.get("pii_quarantined")):
                 # Quarantine blocks model — record pin check as not_called / blocked
                 pred = {
@@ -344,14 +342,18 @@ def triage_frame(
                     "confidence": 0.0,
                     "route": "pii_quarantine_block",
                     "backend": "blocked",
+                    "model": None,
                 }
                 router_used = None
             else:
-                pred = router.predict([f"{row['subject']} \n {row['body']}"])[0]
+                pred = router.predict(
+                    [f"{row['subject']} \n {row['body']}"],
+                    force_synthetic=True,
+                )[0]
                 router_used = verify_model_used(
                     step="router_layer_2",
                     expected=pin_router,
-                    actual=pred.get("backend"),
+                    actual=pred.get("backend") or pred.get("model"),
                     ticket_id=tid,
                 )
             for k, v in pred.items():

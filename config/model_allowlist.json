@@ -13,14 +13,14 @@
       "note": "Flagging only; can only tighten, never release. Exact id per Automation pin / INC100261 catch-net."
     },
     "router_layer_2": {
-      "model": "distilbert",
-      "kind": "distilbert_router",
-      "note": "Exact backend string returned by DistilBERTRouter.predict / models/distilbert_router/meta.json (loads HF weights under models/distilbert_router/hf from distilbert-base-uncased fine-tune). Not a prompted LLM. tfidf_fallback is a mismatch."
+      "model": "grok-4.3",
+      "kind": "grok_structured_router",
+      "note": "Alex-approved 16 Dec 2026: Grok 4.3 structured JSON router (one category from fixed taxonomy). Exact backend/model string returned by src.classifier.router.GrokRouter. DistilBERT is RETIRED — distilbert or tfidf_fallback is a mismatch."
     },
     "triage_layer_3": {
       "model": "synthetic_grok_v1",
       "kind": "grok_assist",
-      "note": "Exact backend string returned by src/common/grok_assist.propose_grok_draft. NOT the same as Layer 1b (grok-4.1-fast-reasoning); Layer 3 pin is synthetic_grok_v1 as used by the existing assist path."
+      "note": "Exact backend string returned by src/common/grok_assist.propose_grok_draft. NOT the same as Layer 1b (grok-4.1-fast-reasoning) or Layer 2 (grok-4.3); Layer 3 pin is synthetic_grok_v1 as used by the existing assist path."
     }
   }
 }

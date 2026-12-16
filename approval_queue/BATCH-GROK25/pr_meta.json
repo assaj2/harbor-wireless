@@ -1,0 +1,15 @@
+{
+  "title": "agent1 triage BATCH-GROK25 (25 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent1/BATCH-GROK25",
+  "base": "main",
+  "body_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-GROK25_20261216T151250Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-GROK25_20261216T151250Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-16T15:12:50.699249+00:00",
+  "status": "OPEN_AWAITING_HUMAN",
+  "batch_id": "BATCH-GROK25",
+  "total_tickets": 25,
+  "succeeded_count": 25,
+  "failed_count": 0
+}

@@ -1,0 +1,231 @@
+{
+  "batch_id": "BATCH-GROK25",
+  "agent": "agent1",
+  "status": "FINISHED",
+  "created_at": "2026-12-16T15:12:50.560135+00:00",
+  "ticket_ids": [
+    "INC100335",
+    "INC100256",
+    "INC100291",
+    "INC100021",
+    "INC100366",
+    "INC100423",
+    "INC100317",
+    "INC100389",
+    "INC100381",
+    "INC100196",
+    "INC100356",
+    "INC100131",
+    "INC100364",
+    "INC100254",
+    "INC100064",
+    "INC100142",
+    "INC100367",
+    "INC100094",
+    "INC100435",
+    "INC100400",
+    "INC100467",
+    "INC100333",
+    "INC100373",
+    "INC100061",
+    "INC100119"
+  ],
+  "ticket_count": 25,
+  "total_tickets": 25,
+  "succeeded_count": 25,
+  "failed_count": 0,
+  "failed_tickets": [],
+  "model_allowlist": "/agent/repos/tmp-eb43bff448da2f0e/config/model_allowlist.json",
+  "model_pins": {
+    "pii_scrub_layer_1": null,
+    "pii_catch_net_layer_1b": "grok-4.1-fast-reasoning",
+    "router_layer_2": "grok-4.3",
+    "triage_layer_3": "synthetic_grok_v1",
+    "automation_runner": "UI-only: Grok 4.7 High Fast"
+  },
+  "reversed": false,
+  "reversal": null,
+  "finished_at": "2026-12-16T15:12:50.701422+00:00",
+  "actions_count": 25,
+  "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-GROK25_20261216T151250Z",
+  "approval_queue_stable": "approval_queue/BATCH-GROK25/",
+  "results_csv": "/agent/repos/tmp-eb43bff448da2f0e/reports/triage_results_BATCH-GROK25.csv",
+  "auto_merge": false,
+  "trace_index": [
+    {
+      "ticket_id": "INC100335",
+      "trace_path": "demos/traces/INC100335_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100256",
+      "trace_path": "demos/traces/INC100256_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100291",
+      "trace_path": "demos/traces/INC100291_TRACE.md",
+      "proposed_action": "reply_with_status",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100021",
+      "trace_path": "demos/traces/INC100021_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100366",
+      "trace_path": "demos/traces/INC100366_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100423",
+      "trace_path": "demos/traces/INC100423_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100317",
+      "trace_path": "demos/traces/INC100317_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100389",
+      "trace_path": "demos/traces/INC100389_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100381",
+      "trace_path": "demos/traces/INC100381_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100196",
+      "trace_path": "demos/traces/INC100196_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100356",
+      "trace_path": "demos/traces/INC100356_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100131",
+      "trace_path": "demos/traces/INC100131_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100364",
+      "trace_path": "demos/traces/INC100364_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100254",
+      "trace_path": "demos/traces/INC100254_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100064",
+      "trace_path": "demos/traces/INC100064_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100142",
+      "trace_path": "demos/traces/INC100142_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100367",
+      "trace_path": "demos/traces/INC100367_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100094",
+      "trace_path": "demos/traces/INC100094_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100435",
+      "trace_path": "demos/traces/INC100435_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100400",
+      "trace_path": "demos/traces/INC100400_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100467",
+      "trace_path": "demos/traces/INC100467_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100333",
+      "trace_path": "demos/traces/INC100333_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100373",
+      "trace_path": "demos/traces/INC100373_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100061",
+      "trace_path": "demos/traces/INC100061_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    },
+    {
+      "ticket_id": "INC100119",
+      "trace_path": "demos/traces/INC100119_TRACE.md",
+      "proposed_action": "propose_close_stale",
+      "status": "succeeded",
+      "failure": ""
+    }
+  ]
+}

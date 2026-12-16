@@ -110,14 +110,15 @@ def write_ticket_trace(
     lines.extend(
         [
             "",
-            "## 4. DistilBERT router decision and confidence",
+            "## 4. Grok 4.3 router decision and confidence",
             "",
             f"- **pred_segment:** `{_clean(router.get('pred_segment'))}`",
             f"- **confidence:** `{float(router.get('confidence') or 0):.4f}`",
             f"- **route:** `{_clean(router.get('route'))}`",
             f"- **backend / model:** `{_clean(router.get('backend') or router.get('model'))}`",
+            f"- **structured:** `{json.dumps(router.get('structured') or {})}`",
             "",
-            "## 5. Grok call (if any)",
+            "## 5. Grok triage assist call (Layer 3, if any)",
             "",
             f"- **eligible / called:** `{grok.get('eligible', False)}`",
             f"- **model:** `{_clean(grok.get('model') or grok.get('backend'))}`",

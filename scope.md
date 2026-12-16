@@ -7,7 +7,7 @@
 ## Five decisions (locked)
 
 1. **Read-only by design.** Proposed actions → human approval queue. Auto-close gated on eval gate **and** Harbor approving write-back.
-2. **Rules first, model second.** DistilBERT is the router. LLM only for ambiguous/low-confidence, extraction, drafting.
+2. **Rules first, model second.** **Grok 4.3** is the Layer-2 router (Alex-approved 16 Dec 2026; DistilBERT retired). Structured JSON, one category from the fixed taxonomy. Layer-3 Grok assist only for ambiguous/low-confidence, on scrubbed fields only.
 3. **The 40% "other" bucket is P0.** Cluster ~200 synthetic other tickets → top 8–12 intents. Other = sensor with weekly review.
 4. **Autonomy earned per segment, never by date.** Promote only when precision >95% on segment golden set **and** overturn <2% in batch review. **Access** and **protected** stay suggest-only forever. **Promote path does NOT yet pass the gate** (10 Dec promote precision **87.23%** &lt; 95%) — remain **suggest-only for promote** until the gate is met. Rule precision **100%** does.
 5. **Two automations; PR is the approval queue.** Agent 1: backlog batch → triage + Markdown action report as PR-shaped artifact. Agent 2: new-ticket webhook-pattern intake → structured ticket + proposed action queued. **Real Cursor Automations + real Origin PR are DEFERRED** (not abandoned) until a connected single-repo exists — see below.
@@ -57,7 +57,7 @@ Harbor repo is Origin draft `agent_temp`, not a connected single-repo. Real Curs
 | Synthetic backlog | 500 tickets with hidden truth labels + golden subset (**104** golden rows — not 100) |
 | PII chain | Structured intake → deterministic scrub → vault → second-detector → quarantine / model-boundary block |
 | Rules | Exact duplicate merge (ticket ID / error code / system within 24h); status with real status only; stale 90-day warn/wait/close |
-| DistilBERT router | Primary classifier; low-confidence → human |
+| Grok 4.3 router | Layer-2 structured JSON classifier (DistilBERT retired); low-confidence → human |
 | Other clustering | Top 8–12 intents from ~200 other tickets |
 | Agent 1 | Confirmed 500/nightly pilot batches + ramp plan above |
 | Agent 2 | Webhook-pattern + **synthetic** Slack-shaped payloads only |
@@ -73,7 +73,7 @@ Harbor repo is Origin draft `agent_temp`, not a connected single-repo. Real Curs
 - **Real Slack connection** (CUT — Week 3 FDE)  
 - **Harbor File Browser in the CIO demo** (DROP / parked / unpublished — do not delete)  
 - **Publishing Origin draft / connecting GitHub / creating real Automations or real PRs** (DEFERRED to Week 2 FDE handover)  
-- LLM as primary classifier  
+- DistilBERT as router (retired 16 Dec 2026 — pin is `grok-4.3`)  
 - Claiming promote autonomy while promote precision remains below 95%
 
 ## Autonomy matrix

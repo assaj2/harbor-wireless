@@ -5,7 +5,7 @@ Synthetic-only, read-only ticket triage demo for VP/IT Ops + CIO review.
 ## Locked decisions
 
 1. Read-only — proposed actions → PR approval queue (no ServiceNow write-back)
-2. Rules first, DistilBERT second — LLM only for ambiguous/low-confidence assist
+2. Rules first, Grok 4.3 router second (structured JSON) — Layer-3 Grok assist only for ambiguous/low-confidence
 3. Other (~40%) is a sensor — cluster top intents, weekly review
 4. Autonomy earned per segment (precision >95% and overturn <2%); access/protected suggest-only forever
 5. Two agents; PR is the approval queue
@@ -29,7 +29,7 @@ python -m src.eval.harness --quick
 | `data/golden_set.csv` | Golden subset for gates (**104** rows, never 100) |
 | `src/pii/` | Deterministic scrub + vault + quarantine |
 | `src/rules/` | Duplicates / status / stale |
-| `src/classifier/` | DistilBERT router |
+| `src/classifier/` | Grok 4.3 structured JSON router (DistilBERT retired) |
 | `src/agent1/` | Backlog batch → PR |
 | `src/agent2/` | Slack-style webhook → PR |
 | `src/eval/` | Precision/recall + overturn harness |

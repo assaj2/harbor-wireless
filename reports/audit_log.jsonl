@@ -61,3 +61,25 @@
 {"ts": "2026-12-16T12:47:12.030059+00:00", "event": "batch_finished", "batch_id": "BATCH-DEMO-FRI18", "actions": 3, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DEMO-FRI18_20261216T124712Z"}
 {"ts": "2026-12-16T12:47:14.351408+00:00", "event": "batch_start", "batch_id": "INBOX-EXEC-NEW2", "agent": "agent2", "n": 1}
 {"ts": "2026-12-16T12:47:16.860911+00:00", "event": "batch_finished", "batch_id": "INBOX-EXEC-NEW2", "actions": 1, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-EXEC-NEW2_20261216T124716Z"}
+{"ts": "2026-12-16T14:58:40.391312+00:00", "event": "batch_start", "batch_id": "BATCH-DRYRUN-FAIL25", "agent": "agent1", "n": 25}
+{"ts": "2026-12-16T14:58:51.436417+00:00", "event": "batch_finished", "batch_id": "BATCH-DRYRUN-FAIL25", "actions": 25, "succeeded": 24, "failed": 1, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-FAIL25_20261216T145851Z"}
+{"ts": "2026-12-16T14:58:53.922450+00:00", "event": "batch_start", "batch_id": "INBOX-DRYRUN-LOWCONF-FAIL", "agent": "agent2", "n": 1}
+{"ts": "2026-12-16T14:58:58.109102+00:00", "event": "batch_finished", "batch_id": "INBOX-DRYRUN-LOWCONF-FAIL", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-DRYRUN-LOWCONF-FAIL_20261216T145858Z"}
+{"ts": "2026-12-16T14:59:22.118922+00:00", "event": "batch_start", "batch_id": "BATCH-DRYRUN-FAIL25", "agent": "agent1", "n": 25}
+{"ts": "2026-12-16T14:59:25.810429+00:00", "event": "batch_finished", "batch_id": "BATCH-DRYRUN-FAIL25", "actions": 25, "succeeded": 24, "failed": 1, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-DRYRUN-FAIL25_20261216T145925Z"}
+{"ts": "2026-12-16T15:02:17.608625+00:00", "event": "batch_start", "batch_id": "BATCH-PIN-DRY10", "agent": "agent1", "n": 10}
+{"ts": "2026-12-16T15:02:20.625111+00:00", "event": "batch_finished", "batch_id": "BATCH-PIN-DRY10", "actions": 10, "succeeded": 10, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-PIN-DRY10_20261216T150220Z"}
+{"ts": "2026-12-16T15:02:24.484156+00:00", "event": "batch_start", "batch_id": "INBOX-PIN-LOWCONF", "agent": "agent2", "n": 1}
+{"ts": "2026-12-16T15:02:27.375300+00:00", "event": "batch_finished", "batch_id": "INBOX-PIN-LOWCONF", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-PIN-LOWCONF_20261216T150227Z"}
+{"ts": "2026-12-16T15:02:34.327167+00:00", "event": "batch_start", "batch_id": "BATCH-MISMATCH-TEST", "agent": "agent1", "n": 1}
+{"ts": "2026-12-16T15:02:37.635334+00:00", "event": "batch_finished", "batch_id": "BATCH-MISMATCH-TEST", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-MISMATCH-TEST_20261216T150237Z"}
+{"ts": "2026-12-16T15:02:46.087027+00:00", "event": "batch_start", "batch_id": "BATCH-MISMATCH-TEST", "agent": "agent1", "n": 2}
+{"ts": "2026-12-16T15:02:49.166988+00:00", "event": "batch_finished", "batch_id": "BATCH-MISMATCH-TEST", "actions": 2, "succeeded": 0, "failed": 2, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-MISMATCH-TEST_20261216T150249Z"}
+{"ts": "2026-12-16T15:02:56.166899+00:00", "event": "batch_start", "batch_id": "BATCH-PIN-DRY10", "agent": "agent1", "n": 10}
+{"ts": "2026-12-16T15:02:58.916711+00:00", "event": "batch_finished", "batch_id": "BATCH-PIN-DRY10", "actions": 10, "succeeded": 10, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-PIN-DRY10_20261216T150258Z"}
+{"ts": "2026-12-16T15:03:03.508965+00:00", "event": "batch_start", "batch_id": "BATCH-PIN-DRY10", "agent": "agent1", "n": 10}
+{"ts": "2026-12-16T15:03:06.399856+00:00", "event": "batch_finished", "batch_id": "BATCH-PIN-DRY10", "actions": 10, "succeeded": 10, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-PIN-DRY10_20261216T150306Z"}
+{"ts": "2026-12-16T15:03:07.769260+00:00", "event": "batch_start", "batch_id": "INBOX-PIN-LOWCONF", "agent": "agent2", "n": 1}
+{"ts": "2026-12-16T15:03:10.558155+00:00", "event": "batch_finished", "batch_id": "INBOX-PIN-LOWCONF", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-PIN-LOWCONF_20261216T150310Z"}
+{"ts": "2026-12-16T15:12:50.560306+00:00", "event": "batch_start", "batch_id": "BATCH-GROK25", "agent": "agent1", "n": 25}
+{"ts": "2026-12-16T15:12:50.701812+00:00", "event": "batch_finished", "batch_id": "BATCH-GROK25", "actions": 25, "succeeded": 25, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-GROK25_20261216T151250Z"}

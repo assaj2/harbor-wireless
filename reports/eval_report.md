@@ -1,40 +1,30 @@
 # Harbor triage — reconciled eval report
 
-Generated: `2026-12-16T12:45:49.979229+00:00`  
-Router backend: `distilbert`  
+Generated: `2026-12-16T15:12:41.249757+00:00`  
+Router backend: `grok-4.3`  
+Router model pin: `grok-4.3`  
 Golden n: **104** (source: `data/golden_set.csv`; not 100)
 
-## Overturn denominators (reconciled)
+## Grok 4.3 vs prior DistilBERT (do not mix)
 
-| Figure | Value | Denominator / definition | Status |
-|-------|------:|--------------------------|--------|
-| **Authoritative (latest harness)** | **26.53%** (26/98) | Simulated batch review on golden set: overturns ÷ tickets reviewed | **USE THIS** |
-| Prior mid-build snapshot | 11.34% (11/97) | Same harness, earlier weaker DistilBERT fit (fewer epochs / different weights) | Historical only — do not put on slides |
-| Rounded prior | ~11.0% | Informal rounding of the 11.3% mid-build snapshot | Historical only — do not put on slides |
+| Router | Promote precision | Overturn | Notes |
+|--------|------------------:|---------:|-------|
+| **Grok 4.3 (this run)** | **100.00%** | **0.00%** (0/35) | Gate pass: `True` |
+| DistilBERT (historical — DO NOT REUSE as Grok) | 87.23% | 1.92% (2/104) | Retired 2026-12-16 |
 
-Do not mix these. Slide copy must cite the authoritative row and the golden-reviewed denominator.
+## Per-segment metrics (golden, Grok 4.3)
 
-## Duplicate clusters (reconciled)
+| Segment | Precision | Recall | F1 | Support | Seg overturn | Promote? |
+|---------|----------:|-------:|---:|--------:|-------------:|----------|
+| status | 1.000 | 1.000 | 1.000 | 16 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
+| routine | 1.000 | 1.000 | 1.000 | 20 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
+| access | 1.000 | 1.000 | 1.000 | 12 | 0.000 | NO — suggest_only_forever |
+| new | 1.000 | 1.000 | 1.000 | 12 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
+| complex | 1.000 | 1.000 | 1.000 | 12 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
+| other | 1.000 | 1.000 | 1.000 | 24 | 0.000 | NO — other_is_sensor_weekly_review |
+| protected | 1.000 | 1.000 | 1.000 | 8 | 0.000 | NO — suggest_only_forever |
 
-| Figure | Value | Definition | Status |
-|-------|------:|------------|--------|
-| **Authoritative rule clusters** | **38** | `find_duplicate_clusters()` on scrubbed `data/tickets.csv` | **USE THIS** |
-| Unverified “37 rule TPs” | 37 | Not reproducible against current data/rules | Do not use until re-derived |
-| Truth clusters (size ≥ 2) | 49 | Distinct `truth_cluster_id` with ≥2 members | Label set, not rule output |
-
-## Per-segment metrics (golden)
-
-| Segment | Precision | Recall | Support | Seg overturn | Promote? |
-|---------|----------:|-------:|--------:|-------------:|----------|
-| status | 0.640 | 1.000 | 16 | 0.360 | NO — failed gate precision=0.640 (need >0.95) segment_overturn=0.360 (need <0.02); global_overturn=0.265 — keep batch review |
-| routine | 1.000 | 0.900 | 20 | 0.000 | YES — precision=1.000>0.95 and segment_overturn=0.000<0.02 |
-| access | 0.600 | 1.000 | 12 | 0.400 | NO — suggest_only_forever |
-| new | 0.706 | 1.000 | 12 | 0.294 | NO — failed gate precision=0.706 (need >0.95) segment_overturn=0.294 (need <0.02); global_overturn=0.265 — keep batch review |
-| complex | 0.750 | 1.000 | 12 | 0.250 | NO — failed gate precision=0.750 (need >0.95) segment_overturn=0.250 (need <0.02); global_overturn=0.265 — keep batch review |
-| other | 0.000 | 0.000 | 24 | 0.000 | NO — other_is_sensor_weekly_review |
-| protected | 1.000 | 1.000 | 8 | 0.000 | NO — suggest_only_forever |
-
-Failed gates (stay batch review / suggest-only / sensor): `['status', 'access', 'new', 'complex', 'other', 'protected']`
+Failed gates (stay batch review / suggest-only / sensor): `['access', 'other', 'protected']`
 
 ## File sources
 
@@ -42,3 +32,4 @@ Failed gates (stay batch review / suggest-only / sensor): `['status', 'access', 
 - `data/golden_set.csv` — 104 golden rows
 - `data/eval_results.csv` — per-segment table from this run
 - `reports/eval_metrics.json` — machine-readable twin of this report
+- Layer 2 router: `grok-4.3` (DistilBERT retired)

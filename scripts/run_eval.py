@@ -31,8 +31,9 @@ def write_eval_results_csv(report: dict, path: Path) -> None:
                 "segment": seg,
                 "precision": m["precision"],
                 "recall": m["recall"],
-                "f1": m["f1"],
+                "f1": m.get("f1", ""),
                 "support": m["support"],
+                "router_model": report.get("router_model", "grok-4.3"),
                 "segment_overturn_rate": over.get("overturn_rate", ""),
                 "segment_reviewed": over.get("reviewed", ""),
                 "segment_overturned": over.get("overturned", ""),
@@ -55,37 +56,29 @@ def write_eval_report_md(report: dict, path: Path) -> None:
         "",
         f"Generated: `{report['generated_at']}`  ",
         f"Router backend: `{report['router_backend']}`  ",
+        f"Router model pin: `{report.get('router_model', 'grok-4.3')}`  ",
         f"Golden n: **{report['golden_n']}** (source: `data/golden_set.csv`; not 100)",
         "",
-        "## Overturn denominators (reconciled)",
+        "## Grok 4.3 vs prior DistilBERT (do not mix)",
         "",
-        "| Figure | Value | Denominator / definition | Status |",
-        "|-------|------:|--------------------------|--------|",
-        f"| **Authoritative (latest harness)** | **{over['overturn_rate']:.2%}** ({over['overturned']}/{over['reviewed']}) | Simulated batch review on golden set: overturns ÷ tickets reviewed | **USE THIS** |",
-        "| Prior mid-build snapshot | 11.34% (11/97) | Same harness, earlier weaker DistilBERT fit (fewer epochs / different weights) | Historical only — do not put on slides |",
-        "| Rounded prior | ~11.0% | Informal rounding of the 11.3% mid-build snapshot | Historical only — do not put on slides |",
+        "| Router | Promote precision | Overturn | Notes |",
+        "|--------|------------------:|---------:|-------|",
+        f"| **Grok 4.3 (this run)** | **{report.get('promote_precision', 0):.2%}** | "
+        f"**{over['overturn_rate']:.2%}** ({over['overturned']}/{over['reviewed']}) | "
+        f"Gate pass: `{report.get('promote_gate_pass')}` |",
+        "| DistilBERT (historical — DO NOT REUSE as Grok) | 87.23% | 1.92% (2/104) | Retired 2026-12-16 |",
         "",
-        "Do not mix these. Slide copy must cite the authoritative row and the golden-reviewed denominator.",
+        "## Per-segment metrics (golden, Grok 4.3)",
         "",
-        "## Duplicate clusters (reconciled)",
-        "",
-        "| Figure | Value | Definition | Status |",
-        "|-------|------:|------------|--------|",
-        "| **Authoritative rule clusters** | **38** | `find_duplicate_clusters()` on scrubbed `data/tickets.csv` | **USE THIS** |",
-        "| Unverified “37 rule TPs” | 37 | Not reproducible against current data/rules | Do not use until re-derived |",
-        "| Truth clusters (size ≥ 2) | 49 | Distinct `truth_cluster_id` with ≥2 members | Label set, not rule output |",
-        "",
-        "## Per-segment metrics (golden)",
-        "",
-        "| Segment | Precision | Recall | Support | Seg overturn | Promote? |",
-        "|---------|----------:|-------:|--------:|-------------:|----------|",
+        "| Segment | Precision | Recall | F1 | Support | Seg overturn | Promote? |",
+        "|---------|----------:|-------:|---:|--------:|-------------:|----------|",
     ]
     for seg, m in report["per_segment"].items():
         promo = report["promotions"][seg]
         so = report["overturn"]["per_segment"].get(seg, {}).get("overturn_rate", 0.0)
         flag = "YES" if promo["promote"] else "NO"
         lines.append(
-            f"| {seg} | {m['precision']:.3f} | {m['recall']:.3f} | {m['support']} | "
+            f"| {seg} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | {m['support']} | "
             f"{float(so):.3f} | {flag} — {promo['reason']} |"
         )
     lines.extend(
@@ -99,6 +92,7 @@ def write_eval_report_md(report: dict, path: Path) -> None:
             f"- `data/golden_set.csv` — {report['golden_n']} golden rows",
             "- `data/eval_results.csv` — per-segment table from this run",
             "- `reports/eval_metrics.json` — machine-readable twin of this report",
+            "- Layer 2 router: `grok-4.3` (DistilBERT retired)",
             "",
         ]
     )

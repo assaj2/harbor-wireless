@@ -3,23 +3,23 @@
 Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 **ticket_id:** `INC100366`  
-**batch_id:** `BATCH-PIN-DRY10`  
-**batch manifest:** [`batches/BATCH-PIN-DRY10.manifest.json`](../../batches/BATCH-PIN-DRY10.manifest.json)  
-**approval queue:** [`approval_queue/BATCH-PIN-DRY10/`](../../approval_queue/BATCH-PIN-DRY10/)  
+**batch_id:** `BATCH-GROK25`  
+**batch manifest:** [`batches/BATCH-GROK25.manifest.json`](../../batches/BATCH-GROK25.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-GROK25/`](../../approval_queue/BATCH-GROK25/)  
 **human approval status:** `OPEN_AWAITING_HUMAN`
 
 ## 0. Model pinning (exact model used per step)
 
 - **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
 - **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
-- **router_layer_2:** `distilbert` (pinned: `distilbert`)
+- **router_layer_2:** `grok-4.3` (pinned: `grok-4.3`)
 - **triage_layer_3:** `not_called` (pinned: `synthetic_grok_v1`)
 - **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
 
 ## 1. Intake source and timestamp
 
 - **intake_source:** `/agent/repos/tmp-eb43bff448da2f0e/data/tickets.csv`
-- **intake_timestamp:** `2026-12-16T15:03:03.508745+00:00`
+- **intake_timestamp:** `2026-12-16T15:12:50.560135+00:00`
 
 ## 2. PII scrub result
 
@@ -37,14 +37,15 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 - stale_rule
 - stale_rule=matched
 
-## 4. DistilBERT router decision and confidence
+## 4. Grok 4.3 router decision and confidence
 
 - **pred_segment:** `complex`
-- **confidence:** `0.8113`
+- **confidence:** `0.9900`
 - **route:** `model`
-- **backend / model:** `distilbert`
+- **backend / model:** `grok-4.3`
+- **structured:** `{}`
 
-## 5. Grok call (if any)
+## 5. Grok triage assist call (Layer 3, if any)
 
 - **eligible / called:** `False`
 - **model:** `null`
@@ -65,18 +66,18 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
     "threshold=90"
   ],
   "auto_close_eligible": false,
-  "batch_id": "BATCH-PIN-DRY10"
+  "batch_id": "BATCH-GROK25"
 }
 ```
 
 - **action:** `propose_close_stale`
 - **confidence:** `0.9000`
-- **batch_id:** `BATCH-PIN-DRY10`
+- **batch_id:** `BATCH-GROK25`
 - **human_approval_status:** `OPEN_AWAITING_HUMAN`
 
 ## 7. Links back to original set of tasks
 
 - Ticket ID: `INC100366`
-- Batch ID: `BATCH-PIN-DRY10`
-- Manifest: `batches/BATCH-PIN-DRY10.manifest.json`
-- Approval queue: `approval_queue/BATCH-PIN-DRY10/` (ACTION_REPORT.md + actions.json)
+- Batch ID: `BATCH-GROK25`
+- Manifest: `batches/BATCH-GROK25.manifest.json`
+- Approval queue: `approval_queue/BATCH-GROK25/` (ACTION_REPORT.md + actions.json)

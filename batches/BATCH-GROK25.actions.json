@@ -1,0 +1,352 @@
+[
+  {
+    "ticket_id": "INC100335",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 205d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=204.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100256",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 203d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=202.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100291",
+    "action": "reply_with_status",
+    "segment": "status",
+    "confidence": 0.93,
+    "requires_approval": true,
+    "proposed_text": "Current authoritative status for INC900030: **On Hold**. (Read-only lookup; no write-back.)",
+    "evidence": [
+      "live_status=On Hold",
+      "source=readonly_cache"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100021",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 199d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=199.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100366",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 195d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=195.4",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100423",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 195d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=194.8",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100317",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 195d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=194.8",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100389",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 195d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=194.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100381",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 194d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=194.4",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100196",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 194d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=193.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100356",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 193d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=192.8",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100131",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 192d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=192.3",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100364",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 192d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=191.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100254",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 190d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=189.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100064",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 188d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=187.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100142",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 188d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=187.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100367",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 188d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=187.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100094",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=187.2",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100435",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.7",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100400",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 187d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=186.6",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100467",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 185d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=184.8",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100333",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 184d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=183.9",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100373",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 183d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=182.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100061",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 181d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=181.3",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  },
+  {
+    "ticket_id": "INC100119",
+    "action": "propose_close_stale",
+    "segment": "stale",
+    "confidence": 0.9,
+    "requires_approval": true,
+    "proposed_text": "Ticket age 180d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+    "evidence": [
+      "age_days=179.5",
+      "threshold=90"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "BATCH-GROK25"
+  }
+]

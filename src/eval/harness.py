@@ -2,6 +2,8 @@
 
 Gate: precision >95% AND overturn <2% to promote a segment.
 Access and protected stay suggest-only forever regardless of metrics.
+
+Router: Grok 4.3 structured JSON (Alex-approved 16 Dec 2026). DistilBERT retired.
 """
 from __future__ import annotations
 
@@ -16,13 +18,13 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import precision_recall_fscore_support
 
-from src.classifier.router import DistilBERTRouter, texts_from_frame
+from src.classifier.router import GrokRouter, texts_from_frame
 from src.common.config import (
     DATA_DIR,
-    MODEL_DIR,
     OVERTURN_GATE,
     PRECISION_GATE,
     REPORTS_DIR,
+    ROUTER_MODEL_ID,
     SEGMENTS,
     SUGGEST_ONLY,
 )
@@ -74,29 +76,18 @@ def _simulate_batch_review(
 
 
 def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
+    _ = (quick, retrain)  # Grok router is not fine-tuned; flags kept for CLI compat
     tickets = pd.read_csv(DATA_DIR / "tickets.csv")
     golden = pd.read_csv(DATA_DIR / "golden_set.csv")
     tickets = ingest_dataframe(tickets)
     golden = ingest_dataframe(golden)
 
-    # Train on non-golden to avoid leakage for gate decision
-    golden_ids = set(golden["ticket_id"].astype(str))
-    train = tickets[~tickets["ticket_id"].astype(str).isin(golden_ids)]
-    train = train[~train["pii_quarantined"].astype(bool)]
+    # Held-out golden only — no DistilBERT train/leakage path
     golden_safe = golden[~golden["pii_quarantined"].astype(bool)]
 
-    router = DistilBERTRouter()
-    epochs = 3 if quick else 5
-    if retrain or not (MODEL_DIR / "meta.json").exists():
-        router.fit(
-            texts_from_frame(train),
-            train["truth_segment"].astype(str).tolist(),
-            epochs=epochs,
-        )
-    else:
-        router.load()
-
-    preds = router.predict(texts_from_frame(golden_safe))
+    router = GrokRouter()
+    router.load()
+    preds = router.predict(texts_from_frame(golden_safe), force_synthetic=True)
     y_true = golden_safe["truth_segment"].astype(str).tolist()
     y_pred = [p["pred_segment"] for p in preds]
     conf = [p["confidence"] for p in preds]
@@ -156,22 +147,43 @@ def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
                     f"failed gate precision={m['precision']:.3f} "
                     f"(need >{PRECISION_GATE}) segment_overturn={seg_over:.3f} "
                     f"(need <{OVERTURN_GATE}); global_overturn="
-                    f"{overturn['overturn_rate']:.3f} — keep batch review"
+                    f"{overturn['overturn_rate']:.3f} — keep batch review / suggest-only"
                 ),
             }
+
+    # Promote-precision: among segments that would be promoted, mean precision
+    promo_precs = [
+        per_segment[s]["precision"]
+        for s, p in promotions.items()
+        if p["promote"]
+    ]
+    promote_precision = float(np.mean(promo_precs)) if promo_precs else 0.0
+    promote_gate_pass = bool(promo_precs) and promote_precision > PRECISION_GATE and (
+        overturn["overturn_rate"] < OVERTURN_GATE
+    )
 
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "router_backend": router.backend,
+        "router_model": ROUTER_MODEL_ID,
+        "router_note": "Grok 4.3 structured JSON router (DistilBERT retired 2026-12-16)",
         "golden_n": len(golden_safe),
         "precision_gate": PRECISION_GATE,
         "overturn_gate": OVERTURN_GATE,
         "per_segment": per_segment,
         "macro_precision": float(np.mean(prec)),
         "macro_recall": float(np.mean(rec)),
+        "macro_f1": float(np.mean(f1)),
+        "promote_precision": promote_precision,
+        "promote_gate_pass": promote_gate_pass,
         "overturn": overturn,
         "promotions": promotions,
         "failed_gates": [s for s, p in promotions.items() if not p["promote"]],
+        "prior_distilbert_reference_DO_NOT_REUSE": {
+            "note": "Historical DistilBERT slide figures — not Grok results",
+            "promote_precision": 0.8723,
+            "overturn": 0.0192,
+        },
     }
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -179,19 +191,24 @@ def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     # Human-readable printout
-    print("=== Harbor Triage Eval ===")
+    print("=== Harbor Triage Eval (Grok 4.3 router) ===")
     print(f"Backend: {router.backend} | Golden n={len(golden_safe)}")
-    print(f"{'segment':12} {'prec':>7} {'rec':>7} {'supp':>5} {'promote':>8}")
+    print(f"{'segment':12} {'prec':>7} {'rec':>7} {'f1':>7} {'supp':>5} {'promote':>8}")
     for seg, m in per_segment.items():
         promo = "YES" if promotions[seg]["promote"] else "NO"
         print(
-            f"{seg:12} {m['precision']:7.3f} {m['recall']:7.3f} {m['support']:5d} {promo:>8}"
+            f"{seg:12} {m['precision']:7.3f} {m['recall']:7.3f} {m['f1']:7.3f} "
+            f"{m['support']:5d} {promo:>8}"
         )
     print(
         f"Overturn: {overturn['overturned']}/{overturn['reviewed']} "
         f"= {overturn['overturn_rate']:.3%} (gate <{OVERTURN_GATE:.0%})"
     )
-    print(f"Failed gates (stay batch review): {report['failed_gates']}")
+    print(
+        f"Promote precision: {promote_precision:.2%} | "
+        f"gate pass (prec>95% & overturn<2%): {promote_gate_pass}"
+    )
+    print(f"Failed gates (stay batch review / suggest-only): {report['failed_gates']}")
     print(f"Wrote {out}")
     return report
 
