@@ -44,6 +44,9 @@
   .panel h2{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:600;
     text-transform:uppercase;letter-spacing:.06em}
   .note{color:var(--faint);font-size:12.5px;margin:10px 0 0}
+  .sim-banner{background:var(--amber-dim);border:1px solid var(--amber);border-radius:12px;padding:12px 15px;font-size:13.5px;margin-bottom:14px;color:var(--ink)}
+  .sim-banner b{color:var(--amber)}
+  .sim-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--amber-dim);color:var(--amber);white-space:nowrap}
   .chart-head{display:flex;justify-content:space-between;align-items:flex-start;
     gap:12px;flex-wrap:wrap;margin-bottom:6px}
   .chart-head h2{margin:0}
@@ -395,7 +398,7 @@
   <h1>Harbor Wireless — job monitor</h1>
   <p class="sub">Call history from the completed-tasks repository
     <a href="https://github.com/assaj2/harbor-wireless">assaj2/harbor-wireless</a> ·
-    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only</p>
+    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only · includes simulated 11–17 Dec data, see banner below</p>
 
   <div class="tabs" role="tablist" aria-label="Monitor views">
     <button role="tab" id="tabbtn-monitor" aria-selected="true" aria-controls="tab-monitor">1 · Executive summary<small>stats, ROI, tickets, cost</small></button>
@@ -403,6 +406,7 @@
   </div>
 
   <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor">
+  <div class="sim-banner"><b>Simulated data 11–17 Dec — hypothetical nightly batches and single calls, for demo only, not real runs.</b> 7 simulated nightly batches (500 tickets each) + 17 simulated single-ticket calls = 3,517 simulated tickets, plotted on the graph below. The genuinely recorded jobs (561 tickets, 16–17 Dec) are unchanged and marked Recorded; simulated jobs are marked <b>SIMULATED</b> everywhere and have no GitHub approval_queue file — do not click through expecting one. Simulated tickets are not listed individually in Ticket view.</div>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
       <div class="s">estimate, see Cost per job</div></div>
@@ -411,7 +415,7 @@
     <div class="stat"><div class="n" id="s-rate">—</div><div class="l">Ticket success rate</div>
       <div class="s" id="s-rate-sub"></div></div>
     <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
-      <div class="s">across all recorded jobs</div></div>
+      <div class="s" id="s-tickets-sub"></div></div>
     <button type="button" class="stat stat-btn" id="roi-open" aria-haspopup="dialog">
       <span class="n" id="s-roi">—</span>
       <span class="l">Estimated ROI</span>
@@ -561,7 +565,7 @@
         ($0.00167–$0.00267/ticket) rather than a made-up split. Call counts are
         the maximum the fixed script allows: a ticket that fails closed or goes
         suggest-only makes fewer calls, so the real average per call is higher
-        than shown. The golden-set eval and the pending nightly run are excluded.</p>
+        than shown. Simulated jobs (11–17 Dec) are included and marked SIMULATED; they have no GitHub file. The golden-set eval and the pending nightly run are excluded.</p>
       <div class="s-actions">
         <button type="button" class="primary" id="jobcost-close">Close</button>
       </div>
@@ -570,7 +574,7 @@
 
   <div class="sheet-back" id="roi-back">
     <div class="sheet st-ready" id="roi-sheet" role="dialog" aria-modal="true" aria-labelledby="roi-title">
-      <span class="s-id">Estimated ROI · recorded jobs so far</span>
+      <span class="s-id">Estimated ROI · recorded + simulated jobs (see banner)</span>
       <h2 id="roi-title">Estimated ROI — <span id="roi-big">—</span></h2>
       <p class="note" style="margin-top:6px">One figure, fully checkable below.
         Every input is labelled <b>Recorded</b>, <b>Assumption</b> or <b>Calculated</b> —
@@ -580,14 +584,14 @@
       <table class="roi-table">
         <thead><tr><th>Figure</th><th>Value</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Tickets processed</td><td id="roi-tickets">—</td><td class="src">Recorded — all recorded jobs</td></tr>
+          <tr><td>Tickets processed</td><td id="roi-tickets">—</td><td class="src">Recorded + simulated — 561 recorded, 3,517 simulated (see banner)</td></tr>
           <tr><td>Auto-closeable share</td><td>63%</td><td class="src">Recorded — 30% duplicate/stale + 11% status + 22% routine</td></tr>
           <tr><td>Tickets that save time</td><td id="roi-save-tickets">—</td><td class="src">Calculated — tickets × 63%</td></tr>
           <tr><td>Handling time saved per ticket</td><td>10 min</td><td class="src">Assumption, derived — 12 agents, ~48 tickets/agent/day to stand still, 8-hour day → 480 ÷ 48 = 10 min handling per ticket. Not measured.</td></tr>
           <tr><td>Total time saved</td><td id="roi-hours">—</td><td class="src">Calculated — tickets that save time × 10 min</td></tr>
           <tr><td>Staff cost per hour</td><td>$30/hr</td><td class="src">Assumption — no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
           <tr><td>Gross staff-time value</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $30/hr</td></tr>
-          <tr><td>Model cost so far</td><td id="roi-cost">—</td><td class="src">Estimated — $1.40–$1.96 range; midpoint used</td></tr>
+          <tr><td>Model cost so far</td><td id="roi-cost">—</td><td class="src">Estimated — range shown; midpoint used (recorded $1.40–$1.96, simulated $8.79–$12.31)</td></tr>
           <tr class="total"><td>Estimated ROI</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost</td></tr>
         </tbody>
       </table>
@@ -846,11 +850,326 @@ var JOBS = [
    ["Outcome","Router replaced the same afternoon with Grok 4.3 — see BATCH-GROK25 above"],
    ["Cost note","DistilBERT was ≈ $1.83 for the whole 80,000 backlog vs ≈ $66 Grok routing (≈ $24 with prompt caching)"]
   ],
-  note:"Kept on the timeline as the honest before picture. Old figures are comparison only."}
+  note:"Kept on the timeline as the honest before picture. Old figures are comparison only."},
+
+
+ {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261211 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261212 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261213 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261214 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261215 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261216 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · 02:00 GMT (simulated)",
+  title:"SIM-NIGHTLY-20261217 — simulated nightly batch",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  tickets:500, ok:499, fail:1,
+  detail:[
+   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
+   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · simulated",
+  title:"SIM-SINGLE-20261211-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · simulated",
+  title:"SIM-SINGLE-20261211-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
+  title:"SIM-SINGLE-20261212-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
+  title:"SIM-SINGLE-20261212-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
+  title:"SIM-SINGLE-20261212-03 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · simulated",
+  title:"SIM-SINGLE-20261213-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · simulated",
+  title:"SIM-SINGLE-20261213-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
+  title:"SIM-SINGLE-20261214-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
+  title:"SIM-SINGLE-20261214-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
+  title:"SIM-SINGLE-20261214-03 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · simulated",
+  title:"SIM-SINGLE-20261215-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · simulated",
+  title:"SIM-SINGLE-20261215-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
+  title:"SIM-SINGLE-20261216-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
+  title:"SIM-SINGLE-20261216-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
+  title:"SIM-SINGLE-20261216-03 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · simulated",
+  title:"SIM-SINGLE-20261217-01 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
+
+ {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · simulated",
+  title:"SIM-SINGLE-20261217-02 — simulated single ticket",
+  path:"Simulated — no approval_queue file", url:null,
+  openLabel:null,
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
+   ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
+  ],
+  note:"Simulated. Do not present as a real run."},
 ];
 
+/* Recorded jobs: explicit dates. Agent 1 first nightly run is 17 Dec; the rest are 16 Dec.
+   Simulated jobs already carry their own date (11–17 Dec) above. */
 JOBS.forEach(function(j){
-  j.date = j.title.indexOf("Agent 1 — first nightly") === 0 ? "2026-12-17" : "2026-12-16";
+  if (!j.date) j.date = j.title.indexOf("Agent 1 — first nightly") === 0 ? "2026-12-17" : "2026-12-16";
 });
 
 function money(v){ return v<0.01 ? "<$0.01" : "$" + v.toFixed(2); }
@@ -865,14 +1184,22 @@ var okT = runJobs.reduce(function(s,j){ return s+j.ok; },0);
 var failT = runJobs.reduce(function(s,j){ return s+j.fail; },0);
 var total = estRange(tickets);
 document.getElementById("s-spend").textContent = money(total[0])+"–"+money(total[1]);
+var recordedJobs = JOBS.filter(function(j){ return !j.simulated; });
+var simulatedJobs = JOBS.filter(function(j){ return j.simulated; });
+var recordedTickets = recordedJobs.filter(function(j){ return !j.evalOnly; })
+  .reduce(function(s,j){ return s+j.tickets; },0);
+var simulatedTickets = simulatedJobs.reduce(function(s,j){ return s+j.tickets; },0);
 document.getElementById("s-jobs").textContent = JOBS.length;
 document.getElementById("s-jobs-sub").textContent =
+  recordedJobs.length+" recorded · "+simulatedJobs.length+" simulated · "+
   JOBS.filter(function(j){return j.status==="ok";}).length+" success · "+
   JOBS.filter(function(j){return j.status==="fail";}).length+" failed · 1 pending";
 document.getElementById("s-rate").textContent =
   (okT+failT) ? (100*okT/(okT+failT)).toFixed(1)+"%" : "—";
-document.getElementById("s-rate-sub").textContent = okT+" ok · "+failT+" failed (deliberate test)";
+document.getElementById("s-rate-sub").textContent = okT+" ok · "+failT+" failed · includes simulated (see banner)";
 document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB");
+document.getElementById("s-tickets-sub").textContent =
+  recordedTickets.toLocaleString("en-GB")+" recorded · "+simulatedTickets.toLocaleString("en-GB")+" simulated";
 
 /* ---- Estimated ROI ----
    ROI = (tickets that save time × minutes saved × staff cost per minute) − model cost.
@@ -958,9 +1285,9 @@ function jobCostRow(name, t, isTotal, url){
 document.getElementById("job-cost-rows").innerHTML =
   runJobs.filter(function(j){ return j.tickets > 0; })
     .map(function(j){
-      return jobCostRow(j.title.split(" — ")[0], j.tickets, false, j.url);
+      return jobCostRow(j.title.split(" — ")[0] + (j.simulated ? " · SIMULATED" : ""), j.tickets, false, j.url);
     }).join("") +
-  jobCostRow("All recorded jobs", tickets, true, null);
+  jobCostRow("All jobs — recorded + simulated", tickets, true, null);
 function openCost(idx){
   var job = COST_JOBS[idx];
   if (!job) return;
@@ -1082,6 +1409,8 @@ function renderChart(period){
     b.jobs = JOBS.filter(function(j){ return b.test(j.date); });
     var runs = b.jobs.filter(function(j){ return !j.evalOnly; });
     b.tickets = runs.reduce(function(s,j){ return s+j.tickets; },0);
+    b.simTickets = runs.filter(function(j){ return j.simulated; })
+      .reduce(function(s,j){ return s+j.tickets; },0);
     b.ok = runs.reduce(function(s,j){ return s+j.ok; },0);
     b.fail = runs.reduce(function(s,j){ return s+j.fail; },0);
     b.pending = b.jobs.filter(function(j){ return j.status==="wait"; }).length;
@@ -1132,7 +1461,8 @@ function renderChart(period){
         info.className = "bucket-info show";
         info.innerHTML = "<b>"+b.full+"</b> · "+b.jobs.length+" job"+(b.jobs.length===1?"":"s")+
           " · "+b.tickets.toLocaleString("en-GB")+" tickets ("+b.ok+" ok, "+b.fail+" failed"+
-          (b.pending ? ", "+b.pending+" pending" : "")+") · est. cost <b>"+
+          (b.pending ? ", "+b.pending+" pending" : "")+
+          (b.simTickets ? ", "+b.simTickets.toLocaleString("en-GB")+" simulated" : "")+") · est. cost <b>"+
           money(b.cost[0])+"–"+money(b.cost[1])+"</b>";
       }
     });
@@ -1157,8 +1487,10 @@ document.getElementById("cost-note").textContent =
   "$0.0025–$0.0035 per ticket all-in (routing ≈ $0.00083). At the Week 6 rate of 3,571 tickets/day " +
   "that projects to about $8.93–$12.50/day, $62–$87/week, $268–$375/month, excluding human time, " +
   "Cursor and integrations. Check Grok / Cursor usage for the real billed figure. " +
-  "Every recorded job so far falls on 16–17 Dec, so the day, week and month totals " +
-  "currently match; they will separate as new runs land. The golden-set eval is on the " +
+  "Recorded jobs so far fall on 16–17 Dec only (561 tickets). The 11–17 Dec bars also " +
+  "include simulated jobs — 7 nightly batches of 500 tickets and 17 single calls, " +
+  "3,517 simulated tickets in total, marked SIMULATED — so the day, week and month " +
+  "totals now separate across 11–17 Dec. The golden-set eval is on the " +
   "job data but excluded from cost, as it processed no live tickets.";
 
 /* ---- Technical monitoring tab (V1, illustrative values) ---- */
