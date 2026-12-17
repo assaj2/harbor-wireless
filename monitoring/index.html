@@ -302,8 +302,7 @@
   .tq-card.st-pending{border-left-color:#7aa8ff}
   .tq-card.st-shadow{border-left-color:#7c76a3}
   .tq-ill{font-size:11px;color:var(--faint)}
-  /* ---- ticket timeline: same vertical line + dot style as the job timeline below,
-     newest first, top to bottom ---- */
+  /* ---- ticket timeline: vertical line + dot, newest first, top to bottom ---- */
   .tq-item{position:relative;margin-bottom:10px}
   .tq-dot{position:absolute;left:-33px;top:16px;width:16px;height:16px;border-radius:50%;
     border:3px solid var(--bg);background:var(--violet)}
@@ -327,6 +326,11 @@
   .sheet-back.open{display:flex}
   .sheet{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--violet);
     border-radius:14px;max-width:640px;width:100%;padding:18px 20px;margin:auto}
+  .sheet.wide{max-width:920px}
+  #cost-back{z-index:60}
+  #jobcost-open{min-height:38px;padding:8px 18px;border-radius:999px;cursor:pointer;
+    background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600;
+    font:inherit;font-size:13.5px}
   .sheet.st-ready{border-top-color:var(--green)}
   .sheet.st-failed{border-top-color:var(--red)}
   .sheet.st-malformed{border-top-color:#ff7ab8}
@@ -406,13 +410,13 @@
   </div>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
-      <div class="s">estimate, see cost panel</div></div>
+      <div class="s">estimate, see Cost per job</div></div>
     <div class="stat"><div class="n" id="s-jobs">—</div><div class="l">Jobs recorded</div>
       <div class="s" id="s-jobs-sub"></div></div>
     <div class="stat"><div class="n" id="s-rate">—</div><div class="l">Ticket success rate</div>
       <div class="s" id="s-rate-sub"></div></div>
     <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
-      <div class="s">across all jobs below</div></div>
+      <div class="s">across all recorded jobs</div></div>
   </div>
 
   <div class="panel">
@@ -437,7 +441,7 @@
       <span><i style="background:var(--green)"></i>Succeeded tickets</span>
       <span><i style="background:var(--red)"></i>Failed tickets</span>
       <span><i style="background:var(--amber);border-radius:50%"></i>Pending job</span>
-      <span>Tap a bar to see that period's jobs below</span>
+      <span>Tap a bar to see that period's summary</span>
     </div>
     <div class="bucket-info" id="bucket-info"></div>
     <p class="note" id="cost-note"></p>
@@ -445,44 +449,9 @@
 
   <div class="panel">
     <h2>Cost per job</h2>
-    <div class="call-summary">
-      <div class="cs"><div class="n" id="pc-per-ticket">—</div>
-        <div class="l">estimated cost per ticket, all calls in</div></div>
-      <div class="cs"><div class="n">up to 3</div>
-        <div class="l">model calls per ticket, fixed script, no model-chosen loop</div></div>
-      <div class="cs"><div class="n" id="pc-per-call">—</div>
-        <div class="l">average per model call, if all 3 calls run</div></div>
-    </div>
-
-    <div class="stack-bar" role="img"
-      aria-label="Cost split per ticket: router about 28 percent, catch-net and triage combined about 72 percent, at the midpoint estimate">
-      <div class="router" id="pc-bar-router"></div>
-      <div class="other" id="pc-bar-other"></div>
-    </div>
-    <div class="stack-legend">
-      <span><i style="background:var(--violet)"></i>Router call</span>
-      <span><i style="background:var(--cyan)"></i>Catch-net + triage calls combined</span>
-      <span>Deterministic steps: $0, no model</span>
-    </div>
-
-    <div class="job-costs">
-      <h3>Per job: tickets, calls and unit cost — click “Cost breakdown” on a job
-        for its per-ticket breakdown by call, in a popup</h3>
-      <div class="jc-head">
-        <span>Job</span><span>Tickets</span><span>Max calls</span>
-        <span>Est. total</span><span>Per ticket</span><span>Avg per call</span>
-        <span>Cost breakdown</span>
-      </div>
-      <div id="job-cost-rows"></div>
-    </div>
-
-    <p class="note">Only the router call is priced separately in the repo
-      (≈ $0.00083/ticket). The manifests do not log tokens per call yet, so the
-      PII catch-net and triage calls are shown as one combined remainder
-      ($0.00167–$0.00267/ticket) rather than a made-up split. Call counts are
-      the maximum the fixed script allows: a ticket that fails closed or goes
-      suggest-only makes fewer calls, so the real average per call is higher
-      than shown. The golden-set eval and the pending nightly run are excluded.</p>
+    <p class="note" style="margin:0 0 12px">Per-job tickets, calls and unit cost,
+      with a per-ticket breakdown by call for each job — in a popup.</p>
+    <button type="button" id="jobcost-open">Cost per job</button>
   </div>
 
 
@@ -491,7 +460,7 @@
     <p class="note" style="margin:0 0 12px">Same ticket format as the output quality plan:
       tag, headline, human-readable description, one clear recommendation, proposed action,
       evidence, confidence with its reason, and next owner. A vertical timeline, newest first,
-      top to bottom — same style as the job timeline below. Colours: green ready, red failed,
+      top to bottom. Colours: green ready, red failed,
       pink malformed, orange risky, purple protected hold, amber needs approval / send to human,
       cyan duplicate, blue pending, grey shadow.</p>
     <div class="tq-filters" role="group" aria-label="Filter tickets">
@@ -552,17 +521,52 @@
     </div>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter jobs">
-    <button data-f="all" aria-pressed="true">All jobs</button>
-    <button data-f="ok" aria-pressed="false">Success</button>
-    <button data-f="fail" aria-pressed="false">Failures</button>
-    <button data-f="wait" aria-pressed="false">Pending</button>
-  </div>
+  <div class="sheet-back" id="jobcost-back">
+    <div class="sheet wide" id="jobcost-sheet" role="dialog" aria-modal="true" aria-labelledby="jobcost-title">
+      <h2 id="jobcost-title">Cost per job</h2>
+      <div class="call-summary">
+        <div class="cs"><div class="n" id="pc-per-ticket">—</div>
+          <div class="l">estimated cost per ticket, all calls in</div></div>
+        <div class="cs"><div class="n">up to 3</div>
+          <div class="l">model calls per ticket, fixed script, no model-chosen loop</div></div>
+        <div class="cs"><div class="n" id="pc-per-call">—</div>
+          <div class="l">average per model call, if all 3 calls run</div></div>
+      </div>
 
-  <p class="note" style="margin:0 0 12px">Tap a job to open its task file on GitHub.
-    “Details” expands the summary here instead.</p>
-  <div class="tl" id="tl"></div>
-  <p class="note" id="tl-empty" style="display:none">No jobs in this selection.</p>
+      <div class="stack-bar" role="img"
+        aria-label="Cost split per ticket: router about 28 percent, catch-net and triage combined about 72 percent, at the midpoint estimate">
+        <div class="router" id="pc-bar-router"></div>
+        <div class="other" id="pc-bar-other"></div>
+      </div>
+      <div class="stack-legend">
+        <span><i style="background:var(--violet)"></i>Router call</span>
+        <span><i style="background:var(--cyan)"></i>Catch-net + triage calls combined</span>
+        <span>Deterministic steps: $0, no model</span>
+      </div>
+
+      <div class="job-costs">
+        <h3>Per job: tickets, calls and unit cost — click “Cost breakdown” on a job
+          for its per-ticket breakdown by call, in a popup</h3>
+        <div class="jc-head">
+          <span>Job</span><span>Tickets</span><span>Max calls</span>
+          <span>Est. total</span><span>Per ticket</span><span>Avg per call</span>
+          <span>Cost breakdown</span>
+        </div>
+        <div id="job-cost-rows"></div>
+      </div>
+
+      <p class="note">Only the router call is priced separately in the repo
+        (≈ $0.00083/ticket). The manifests do not log tokens per call yet, so the
+        PII catch-net and triage calls are shown as one combined remainder
+        ($0.00167–$0.00267/ticket) rather than a made-up split. Call counts are
+        the maximum the fixed script allows: a ticket that fails closed or goes
+        suggest-only makes fewer calls, so the real average per call is higher
+        than shown. The golden-set eval and the pending nightly run are excluded.</p>
+      <div class="s-actions">
+        <button type="button" class="primary" id="jobcost-close">Close</button>
+      </div>
+    </div>
+  </div>
 
   </section>
 
@@ -816,64 +820,6 @@ function unit(v){ return "$" + v.toFixed(5).replace(/0+$/,"").replace(/\.$/,"");
 function unitRange(lo,hi){ return unit(lo)+"–"+unit(hi); }
 function estRange(t){ return [t*PER_TICKET_LOW, t*PER_TICKET_HIGH]; }
 
-var tl = document.getElementById("tl");
-var badgeText = {ok:"SUCCESS", fail:"FAILED", wait:"PENDING"};
-
-JOBS.forEach(function(j){
-  var cost = j.tickets ? estRange(j.tickets) : null;
-  var el = document.createElement("div");
-  el.className = "job"; el.dataset.status = j.status; el.dataset.date = j.date;
-  var rows = '<dt>Task file</dt><dd><a href="'+j.url+'" target="_blank" rel="noopener">'+
-    j.path+' \u2197</a></dd>' + j.detail.map(function(d){
-    return "<dt>"+d[0]+"</dt><dd>"+d[1]+"</dd>";
-  }).join("");
-  var costRow = (cost && !j.evalOnly)
-    ? "<dt>Est. cost</dt><dd>"+money(cost[0])+" – "+money(cost[1])+
-      " ("+j.tickets+" tickets × $0.0025–$0.0035)</dd>" +
-      "<dt>Per call</dt><dd>up to "+(j.tickets*MAX_CALLS_PER_TICKET).toLocaleString("en-GB")+
-      " model calls · avg "+unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET,
-        PER_TICKET_HIGH/MAX_CALLS_PER_TICKET)+" per call if all 3 run per ticket</dd>"
-    : "<dt>Est. cost</dt><dd>—"+(j.evalOnly ? " (eval, excluded from cost totals)" : "")+"</dd>";
-  el.innerHTML =
-    '<span class="dot '+j.status+'"></span>' +
-    '<a class="card" href="'+j.url+'" target="_blank" rel="noopener" ' +
-      'aria-label="'+j.title+' — '+j.openLabel+'">' +
-      '<span class="row1"><span class="title"><span class="badge '+j.status+'">'+badgeText[j.status]+
-      '</span>'+j.title+'</span><span class="when">'+j.when+'</span></span>' +
-      '<span class="meta">'+j.meta+
-      ' &nbsp;<span class="open-hint">'+j.openLabel+' \u2197</span></span>' +
-    '</a>' +
-    '<button class="detail-toggle" aria-expanded="false">Details \u25be</button>' +
-    '<div class="detail"><dl>'+rows+costRow+'</dl><p>'+j.note+'</p></div>';
-  var btn = el.querySelector(".detail-toggle");
-  btn.addEventListener("click", function(){
-    var open = el.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open);
-    btn.textContent = open ? "Details \u25b4" : "Details \u25be";
-  });
-  tl.appendChild(el);
-});
-
-var statusFilter = "all", bucketFilter = null;
-function applyFilters(){
-  var visible = 0;
-  document.querySelectorAll(".job").forEach(function(el){
-    var show = (statusFilter==="all" || el.dataset.status===statusFilter) &&
-               (!bucketFilter || bucketFilter.test(el.dataset.date));
-    el.style.display = show ? "" : "none";
-    if (show) visible++;
-  });
-  document.getElementById("tl-empty").style.display = visible ? "none" : "";
-}
-document.querySelectorAll(".filters button[data-f]").forEach(function(b){
-  b.addEventListener("click", function(){
-    document.querySelectorAll(".filters button[data-f]").forEach(function(x){
-      x.setAttribute("aria-pressed", x===b ? "true" : "false");
-    });
-    statusFilter = b.dataset.f;
-    applyFilters();
-  });
-});
 
 var runJobs = JOBS.filter(function(j){ return !j.evalOnly; });
 var tickets = runJobs.reduce(function(s,j){ return s+j.tickets; },0);
@@ -944,6 +890,18 @@ document.querySelectorAll(".jc-cost-btn").forEach(function(btn){
   btn.addEventListener("click", function(){ openCost(+btn.dataset.cost); });
 });
 document.getElementById("cost-close").addEventListener("click", closeCost);
+/* Full Cost per job table lives in a popup, opened by the "Cost per job" button. */
+function openJobCost(){
+  document.getElementById("jobcost-back").classList.add("open");
+}
+function closeJobCost(){
+  document.getElementById("jobcost-back").classList.remove("open");
+}
+document.getElementById("jobcost-open").addEventListener("click", openJobCost);
+document.getElementById("jobcost-close").addEventListener("click", closeJobCost);
+document.getElementById("jobcost-back").addEventListener("click", function(e){
+  if (e.target === this) closeJobCost();
+});
 document.getElementById("cost-back").addEventListener("click", function(e){
   if (e.target === this) closeCost();
 });
@@ -1077,29 +1035,19 @@ function renderChart(period){
     }
     col.innerHTML = inner;
     col.addEventListener("click", function(){
-      var was = bucketFilter === b;
+      var was = col.getAttribute("aria-pressed") === "true";
       barsEl.querySelectorAll(".col").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
       var info = document.getElementById("bucket-info");
       if (was){
-        bucketFilter = null;
         info.className = "bucket-info"; info.innerHTML = "";
       } else {
-        bucketFilter = b;
         col.setAttribute("aria-pressed","true");
         info.className = "bucket-info show";
         info.innerHTML = "<b>"+b.full+"</b> · "+b.jobs.length+" job"+(b.jobs.length===1?"":"s")+
           " · "+b.tickets.toLocaleString("en-GB")+" tickets ("+b.ok+" ok, "+b.fail+" failed"+
           (b.pending ? ", "+b.pending+" pending" : "")+") · est. cost <b>"+
-          money(b.cost[0])+"–"+money(b.cost[1])+"</b>" +
-          '<button id="bucket-clear">Show all jobs</button>';
-        document.getElementById("bucket-clear").addEventListener("click", function(){
-          bucketFilter = null;
-          barsEl.querySelectorAll(".col").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
-          info.className = "bucket-info"; info.innerHTML = "";
-          applyFilters();
-        });
+          money(b.cost[0])+"–"+money(b.cost[1])+"</b>";
       }
-      applyFilters();
     });
     barsEl.appendChild(col);
   });
@@ -1110,10 +1058,8 @@ document.querySelectorAll(".seg button[data-p]").forEach(function(b){
     document.querySelectorAll(".seg button[data-p]").forEach(function(x){
       x.setAttribute("aria-pressed", x===b ? "true" : "false");
     });
-    bucketFilter = null;
     var info = document.getElementById("bucket-info");
     info.className = "bucket-info"; info.innerHTML = "";
-    applyFilters();
     renderChart(b.dataset.p);
   });
 });
@@ -1126,7 +1072,7 @@ document.getElementById("cost-note").textContent =
   "Cursor and integrations. Check Grok / Cursor usage for the real billed figure. " +
   "Every recorded job so far falls on 16–17 Dec, so the day, week and month totals " +
   "currently match; they will separate as new runs land. The golden-set eval is on the " +
-  "timeline below but excluded from cost, as it processed no live tickets.";
+  "job data but excluded from cost, as it processed no live tickets.";
 
 /* ---- Models & evals tab (V1, illustrative values) ---- */
 var STAGES = [
@@ -1622,7 +1568,7 @@ document.getElementById("sheet-back").addEventListener("click", function(e){
   if (e.target === this) closeTicket();
 });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){ closeTicket(); closeCost(); }
+  if (e.key === "Escape"){ closeTicket(); closeCost(); closeJobCost(); }
 });
 document.getElementById("sheet-json-btn").addEventListener("click", function(){
   var pre = document.getElementById("sheet-json");
@@ -1637,24 +1583,6 @@ document.getElementById("sheet-link-btn").addEventListener("click", function(){
   if (navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(link).then(function(){ done("Copied"); }, function(){ done("Link: " + link); });
   } else { done("Link: " + link); }
-});
-/* Job timeline cards: add a ticket-view link in each job's detail panel. */
-var JOB_TICKET = {"BATCH-GROK25":"INC100261","BATCH-DRYRUN-FAIL25":"INC-MALFORMED-001",
-  "Agent 2":"INC-NEW-EXEC-001","BATCH-EXEC-500":"INC100201","BATCH-PIN-DRY10":"INC-LOWCONF-DEMO"};
-document.querySelectorAll(".job").forEach(function(jobEl){
-  var title = jobEl.querySelector(".title").textContent;
-  var tid = null;
-  Object.keys(JOB_TICKET).forEach(function(k){ if (title.indexOf(k) !== -1) tid = JOB_TICKET[k]; });
-  if (!tid) return;
-  var dl = jobEl.querySelector(".detail dl");
-  if (!dl) return;
-  var dt = document.createElement("dt"); dt.textContent = "Ticket view";
-  var dd = document.createElement("dd");
-  var b = document.createElement("button");
-  b.type = "button"; b.textContent = "Open " + tid + " ticket card";
-  b.style.cssText = "min-height:32px;padding:4px 14px;border-radius:999px;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px";
-  b.addEventListener("click", function(){ openTicket(tid, true); });
-  dd.appendChild(b); dl.appendChild(dt); dl.appendChild(dd);
 });
 /* Deep link: #ticket/<id> opens that ticket straight away. */
 function openTicketFromHash(){
