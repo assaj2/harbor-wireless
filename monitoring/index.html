@@ -24,11 +24,22 @@
   h1{font-size:20px;margin:0 0 2px;font-weight:650}
   .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
   .sub a{color:var(--violet);text-decoration:none}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
   .stat .n{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
   .stat .l{color:var(--muted);font-size:12px;margin-top:2px}
   .stat .s{color:var(--faint);font-size:11.5px;margin-top:4px}
+  .stat-btn{cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .stat-btn span{display:block}
+  .stat-btn:hover{border-color:var(--violet)}
+  .stat-btn .n{color:var(--green)}
+  .roi-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 4px}
+  .roi-table th,.roi-table td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .roi-table th{color:var(--faint);font-size:11.5px;font-weight:600}
+  .roi-table td:last-child,.roi-table th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .roi-table .src{color:var(--faint);font-size:11.5px;white-space:normal}
+  .roi-table tr.total td{font-weight:700;border-top:2px solid var(--line);font-size:15px}
+  .roi-table tr.total td:first-child{font-size:13.5px}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
   .panel h2{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:600;
     text-transform:uppercase;letter-spacing:.06em}
@@ -134,7 +145,7 @@
   footer a{color:var(--violet);text-decoration:none}
   footer code{font-family:var(--mono);font-size:12px}
 
-  /* ---- tabs + models & evals (V1) ---- */
+  /* ---- tabs + technical monitoring (V1) ---- */
   .tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;padding:4px;margin:0 0 16px}
   .tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;
@@ -394,19 +405,19 @@
     snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only</p>
 
   <div class="tabs" role="tablist" aria-label="Monitor views">
-    <button role="tab" id="tabbtn-monitor" aria-selected="true" aria-controls="tab-monitor">1 · Job monitor<small>runs, cost, timeline</small></button>
-    <button role="tab" id="tabbtn-evals" aria-selected="false" aria-controls="tab-evals">2 · Models vs use cases<span class="v1-tag">V1</span><small>evals · promotion / demotion status</small></button>
+    <button role="tab" id="tabbtn-monitor" aria-selected="true" aria-controls="tab-monitor">1 · Executive summary<small>stats, ROI, tickets, cost</small></button>
+    <button role="tab" id="tabbtn-evals" aria-selected="false" aria-controls="tab-evals">2 · Technical monitoring<span class="v1-tag">V1</span><small>models, evals, promotion / demotion</small></button>
   </div>
 
   <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor">
   <div class="evals-cta">
     <div>
-      <div class="t">Models vs use cases — evals, promotion &amp; demotion</div>
+      <div class="t">Technical monitoring — models, evals, promotion &amp; demotion</div>
       <div class="d">The model × use-case comparison matrix and every use case's current
         promotion step are on the second tab: 2 promoted · 1 in gate review ·
         2 suggest-only · 1 held by policy · 1 demoted.</div>
     </div>
-    <button id="goto-evals" type="button">Open models &amp; evals →</button>
+    <button id="goto-evals" type="button">Open technical monitoring →</button>
   </div>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
@@ -417,6 +428,11 @@
       <div class="s" id="s-rate-sub"></div></div>
     <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
       <div class="s">across all recorded jobs</div></div>
+    <button type="button" class="stat stat-btn" id="roi-open" aria-haspopup="dialog">
+      <span class="n" id="s-roi">—</span>
+      <span class="l">Estimated ROI</span>
+      <span class="s">staff time saved, minus model cost · tap to see the maths</span>
+    </button>
   </div>
 
   <div class="panel">
@@ -564,6 +580,44 @@
         than shown. The golden-set eval and the pending nightly run are excluded.</p>
       <div class="s-actions">
         <button type="button" class="primary" id="jobcost-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-back" id="roi-back">
+    <div class="sheet st-ready" id="roi-sheet" role="dialog" aria-modal="true" aria-labelledby="roi-title">
+      <span class="s-id">Estimated ROI · recorded jobs so far</span>
+      <h2 id="roi-title">Estimated ROI — <span id="roi-big">—</span></h2>
+      <p class="note" style="margin-top:6px">One figure, fully checkable below.
+        Every input is labelled <b>Recorded</b>, <b>Assumption</b> or <b>Calculated</b> —
+        nothing assumed is presented as measured. The 14-day average close time in the
+        brief is elapsed time, not handling time, so it is <b>not</b> used here; the
+        handling time below is derived from agent throughput instead.</p>
+      <table class="roi-table">
+        <thead><tr><th>Figure</th><th>Value</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Tickets processed</td><td id="roi-tickets">—</td><td class="src">Recorded — all recorded jobs</td></tr>
+          <tr><td>Auto-closeable share</td><td>63%</td><td class="src">Recorded — 30% duplicate/stale + 11% status + 22% routine</td></tr>
+          <tr><td>Tickets that save time</td><td id="roi-save-tickets">—</td><td class="src">Calculated — tickets × 63%</td></tr>
+          <tr><td>Handling time saved per ticket</td><td>10 min</td><td class="src">Assumption, derived — 12 agents, ~48 tickets/agent/day to stand still, 8-hour day → 480 ÷ 48 = 10 min handling per ticket. Not measured.</td></tr>
+          <tr><td>Total time saved</td><td id="roi-hours">—</td><td class="src">Calculated — tickets that save time × 10 min</td></tr>
+          <tr><td>Staff cost per hour</td><td>$30/hr</td><td class="src">Assumption — no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
+          <tr><td>Gross staff-time value</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $30/hr</td></tr>
+          <tr><td>Model cost so far</td><td id="roi-cost">—</td><td class="src">Estimated — $1.40–$1.96 range; midpoint used</td></tr>
+          <tr class="total"><td>Estimated ROI</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Per auto-closeable ticket: 10 min × $30/hr = $5.00 of staff time,
+        minus about $0.003 of model cost = <b>$4.997 net</b>. With the timeline's
+        98% approval assumption instead of 100%, the tickets that save time fall to
+        <span id="roi-approval">—</span> and the ROI to <span id="roi-approval-net">—</span>.</p>
+      <p class="note"><b>Annualised potential — separate line, not recorded:</b>
+        reducible about 21,000–30,000 tickets/year, same per-ticket maths
+        (63% auto-closeable, 10 min, $30/hr, ~$0.003 model cost):
+        <b id="roi-annual">—</b> per year. That is the size of the prize if the
+        pilot ramps, not what has happened so far.</p>
+      <div class="s-actions">
+        <button type="button" class="primary" id="roi-close">Close</button>
       </div>
     </div>
   </div>
@@ -836,6 +890,55 @@ document.getElementById("s-rate").textContent =
 document.getElementById("s-rate-sub").textContent = okT+" ok · "+failT+" failed (deliberate test)";
 document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB");
 
+/* ---- Estimated ROI ----
+   ROI = (tickets that save time × minutes saved × staff cost per minute) − model cost.
+   Only tickets and model cost are recorded; handling time and staff rate are
+   labelled assumptions in the popup, never presented as measured. */
+var ROI_SHARE = 0.63;            /* 30% duplicate/stale + 11% status + 22% routine */
+var ROI_MINUTES = 10;            /* assumption, derived: 48 tickets/agent/day, 8h day */
+var ROI_STAFF_HOUR = 30;         /* assumption: no staff rate in the repo */
+var ROI_MODEL_MID = (PER_TICKET_LOW + PER_TICKET_HIGH) / 2;
+function roiMoney(v){ return "$" + Math.round(v).toLocaleString("en-GB"); }
+var roiTickets = tickets * ROI_SHARE;
+var roiHours = roiTickets * ROI_MINUTES / 60;
+var roiGross = roiHours * ROI_STAFF_HOUR;
+var roiCostMid = (total[0] + total[1]) / 2;
+var roiNet = roiGross - roiCostMid;
+var roiPerTicketNet = ROI_MINUTES / 60 * ROI_STAFF_HOUR - ROI_MODEL_MID;
+function roiAnnual(n){ return n * ROI_SHARE * roiPerTicketNet; }
+var roiApprovalTickets = roiTickets * 0.98;
+var roiApprovalNet = roiApprovalTickets * ROI_MINUTES / 60 * ROI_STAFF_HOUR - roiCostMid;
+document.getElementById("s-roi").textContent = roiMoney(roiNet);
+document.getElementById("roi-big").textContent = "$" + roiNet.toFixed(2);
+document.getElementById("roi-tickets").textContent = tickets.toLocaleString("en-GB");
+document.getElementById("roi-save-tickets").textContent =
+  roiTickets.toFixed(1) + " (≈ " + Math.round(roiTickets).toLocaleString("en-GB") + ")";
+document.getElementById("roi-hours").textContent =
+  roiHours.toFixed(1) + " hours (" + roiTickets.toFixed(1) + " × 10 min = " +
+  Math.round(roiTickets * ROI_MINUTES).toLocaleString("en-GB") + " min)";
+document.getElementById("roi-gross").textContent = "$" + roiGross.toFixed(2);
+document.getElementById("roi-cost").textContent =
+  money(total[0]) + "–" + money(total[1]) + " (midpoint $" + roiCostMid.toFixed(2) + " used)";
+document.getElementById("roi-net").textContent =
+  "$" + roiGross.toFixed(2) + " − $" + roiCostMid.toFixed(2) + " = $" + roiNet.toFixed(2);
+document.getElementById("roi-approval").textContent =
+  roiApprovalTickets.toFixed(1) + " tickets";
+document.getElementById("roi-approval-net").textContent = roiMoney(roiApprovalNet);
+document.getElementById("roi-annual").textContent =
+  roiMoney(roiAnnual(21000)) + "–" + roiMoney(roiAnnual(30000)) +
+  " (midpoint ≈ " + roiMoney(roiAnnual(25500)) + ")";
+function openRoi(){
+  document.getElementById("roi-back").classList.add("open");
+}
+function closeRoi(){
+  document.getElementById("roi-back").classList.remove("open");
+}
+document.getElementById("roi-open").addEventListener("click", openRoi);
+document.getElementById("roi-close").addEventListener("click", closeRoi);
+document.getElementById("roi-back").addEventListener("click", function(e){
+  if (e.target === this) closeRoi();
+});
+
 /* ---- per-call breakdown ---- */
 var otherLow = PER_TICKET_LOW - ROUTER_PER_TICKET;
 var otherHigh = PER_TICKET_HIGH - ROUTER_PER_TICKET;
@@ -1074,7 +1177,7 @@ document.getElementById("cost-note").textContent =
   "currently match; they will separate as new runs land. The golden-set eval is on the " +
   "job data but excluded from cost, as it processed no live tickets.";
 
-/* ---- Models & evals tab (V1, illustrative values) ---- */
+/* ---- Technical monitoring tab (V1, illustrative values) ---- */
 var STAGES = [
  {name:"1 · Shadow", desc:"Offline eval only. Model runs, nobody sees its output."},
  {name:"2 · Suggest-only", desc:"Human approves every proposed action."},
@@ -1568,7 +1671,7 @@ document.getElementById("sheet-back").addEventListener("click", function(e){
   if (e.target === this) closeTicket();
 });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape"){ closeTicket(); closeCost(); closeJobCost(); }
+  if (e.key === "Escape"){ closeTicket(); closeCost(); closeJobCost(); closeRoi(); }
 });
 document.getElementById("sheet-json-btn").addEventListener("click", function(){
   var pre = document.getElementById("sheet-json");
