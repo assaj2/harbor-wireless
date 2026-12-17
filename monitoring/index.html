@@ -442,8 +442,8 @@
       <div class="s" id="s-tickets-sub"></div></div>
     <button type="button" class="stat stat-btn" id="roi-open" aria-haspopup="dialog">
       <span class="n" id="s-roi">—</span>
-      <span class="l">Estimated ROI</span>
-      <span class="s">staff time saved, minus model cost · tap to see the maths</span>
+      <span class="l">Projected ROI after 6 weeks</span>
+      <span class="s">Weeks 5–6 handover only · tap to see the maths</span>
     </button>
   </div>
 
@@ -598,36 +598,45 @@
 
   <div class="sheet-back" id="roi-back">
     <div class="sheet st-ready" id="roi-sheet" role="dialog" aria-modal="true" aria-labelledby="roi-title">
-      <span class="s-id">Estimated ROI · recorded + simulated jobs (see banner)</span>
-      <h2 id="roi-title">Estimated ROI — <span id="roi-big">—</span></h2>
+      <span class="s-id">Projected ROI · 6-week plan · Weeks 5–6 handover</span>
+      <h2 id="roi-title">Projected ROI after 6 weeks — <span id="roi-big">—</span></h2>
       <p class="note" style="margin-top:6px">One figure, fully checkable below.
-        Every input is labelled <b>Recorded</b>, <b>Assumption</b> or <b>Calculated</b> —
-        nothing assumed is presented as measured. The 14-day average close time in the
-        brief is elapsed time, not handling time, so it is <b>not</b> used here; the
-        handling time below is derived from agent throughput instead.</p>
+        This is a <b>projection, not money already saved</b>. ROI is <b>$0 during
+        Weeks 1–4</b> — engineering and shadowing, no handover yet — and only
+        starts to kick in in <b>Weeks 5–6</b>, when tasks are actually handed
+        over to employees. Every input is labelled <b>Plan</b>,
+        <b>Assumption</b> or <b>Calculated</b> — nothing assumed is presented
+        as measured. The 14-day average close time in the brief is elapsed
+        time, not handling time, so it is <b>not</b> used here; the handling
+        time below is derived from agent throughput instead.</p>
       <table class="roi-table">
         <thead><tr><th>Figure</th><th>Value</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Tickets processed</td><td id="roi-tickets">—</td><td class="src">Recorded + simulated — 561 recorded, 3,517 simulated (see banner)</td></tr>
-          <tr><td>Auto-closeable share</td><td>63%</td><td class="src">Recorded — 30% duplicate/stale + 11% status + 22% routine</td></tr>
-          <tr><td>Tickets that save time</td><td id="roi-save-tickets">—</td><td class="src">Calculated — tickets × 63%</td></tr>
-          <tr><td>Handling time saved per ticket</td><td>10 min</td><td class="src">Assumption, derived — 12 agents, ~48 tickets/agent/day to stand still, 8-hour day → 480 ÷ 48 = 10 min handling per ticket. Not measured.</td></tr>
-          <tr><td>Total time saved</td><td id="roi-hours">—</td><td class="src">Calculated — tickets that save time × 10 min</td></tr>
+          <tr><td>Weeks 1–2 — Engineering work</td><td>$0 ROI</td><td class="src">Plan — building, no handover yet</td></tr>
+          <tr><td>Weeks 3–4 — Shadowing</td><td>$0 ROI</td><td class="src">Plan — agents shadow the system, no handover yet</td></tr>
+          <tr><td>Weeks 5–6 — Handover / ROI starts</td><td>ROI kicks in</td><td class="src">Plan — tasks actually handed over to employees</td></tr>
+          <tr><td>Ingestion nightly starts</td><td>Week 2</td><td class="src">Plan — nightly batch ingestion from Week 2</td></tr>
+          <tr><td>Tickets processed, Weeks 5–6</td><td id="roi-tickets">—</td><td class="src">Plan (Block 17 timeline) — 24,997 in Week 5 + 24,997 in Week 6</td></tr>
+          <tr><td>Tickets closed, Weeks 5–6</td><td id="roi-save-tickets">—</td><td class="src">Calculated — processed × 63% auto-closeable × 98% approval</td></tr>
+          <tr><td>Backlog, Weeks 5–6</td><td id="roi-backlog">—</td><td class="src">Plan (Block 17 timeline) — tasks coming down, not just processed</td></tr>
+          <tr><td>Handling time saved per closed ticket</td><td>10 min</td><td class="src">Assumption, derived — 12 agents, ~48 tickets/agent/day to stand still, 8-hour day → 480 ÷ 48 = 10 min handling per ticket. Not measured.</td></tr>
+          <tr><td>Total time saved, Weeks 5–6</td><td id="roi-hours">—</td><td class="src">Calculated — tickets closed × 10 min</td></tr>
           <tr><td>Staff cost per hour</td><td>$30/hr</td><td class="src">Assumption — no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
-          <tr><td>Gross staff-time value</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $30/hr</td></tr>
-          <tr><td>Model cost so far</td><td id="roi-cost">—</td><td class="src">Estimated — range shown; midpoint used (recorded $1.40–$1.96, simulated $8.79–$12.31)</td></tr>
-          <tr class="total"><td>Estimated ROI</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost</td></tr>
+          <tr><td>Gross staff-time value, Weeks 5–6</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $30/hr</td></tr>
+          <tr><td>Model cost, Weeks 5–6</td><td id="roi-cost">—</td><td class="src">Estimated — 49,994 tickets × $0.0025–$0.0035/ticket; midpoint used</td></tr>
+          <tr class="total"><td>Projected ROI after 6 weeks</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost (Weeks 5–6 only)</td></tr>
         </tbody>
       </table>
-      <p class="note">Per auto-closeable ticket: 10 min × $30/hr = $5.00 of staff time,
-        minus about $0.003 of model cost = <b>$4.997 net</b>. With the timeline's
-        98% approval assumption instead of 100%, the tickets that save time fall to
-        <span id="roi-approval">—</span> and the ROI to <span id="roi-approval-net">—</span>.</p>
-      <p class="note"><b>Annualised potential — separate line, not recorded:</b>
-        reducible about 21,000–30,000 tickets/year, same per-ticket maths
-        (63% auto-closeable, 10 min, $30/hr, ~$0.003 model cost):
-        <b id="roi-annual">—</b> per year. That is the size of the prize if the
-        pilot ramps, not what has happened so far.</p>
+      <p class="note">Per closed ticket: 10 min × $30/hr = $5.00 of staff time,
+        minus about $0.003 of model cost = <b>$4.997 net</b>. The closed count
+        already includes the 98% approval assumption — it is not applied twice.</p>
+      <p class="note"><b>So far / demo data — separate line, not the headline:</b>
+        on the recorded + simulated jobs in this dashboard so far (4,078 tickets),
+        the same per-ticket maths gives <b id="roi-sofar">—</b>, and on the
+        recorded jobs only (561 tickets) it gives <b id="roi-sofar-recorded">—</b>.
+        That is what has been recorded and simulated so far — not the 6-week
+        projection above. Block 17 also assumes status/routine tickets close after
+        user confirmation within a 10/5 day window; that is unmeasured.</p>
       <div class="s-actions">
         <button type="button" class="primary" id="roi-close">Close</button>
       </div>
@@ -1241,43 +1250,62 @@ document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB
 document.getElementById("s-tickets-sub").textContent =
   recordedTickets.toLocaleString("en-GB")+" recorded · "+simulatedTickets.toLocaleString("en-GB")+" simulated";
 
-/* ---- Estimated ROI ----
-   ROI = (tickets that save time × minutes saved × staff cost per minute) − model cost.
-   Only tickets and model cost are recorded; handling time and staff rate are
+/* ---- Projected ROI after 6 weeks ----
+   Headline figure is the Weeks 5–6 handover projection only:
+   ROI = (tickets closed in Weeks 5–6 × minutes saved × staff cost per minute)
+         − model cost for Weeks 5–6.
+   ROI is $0 in Weeks 1–4 (engineering + shadowing, no handover yet).
+   Only the plan numbers are fixed; handling time and staff rate are
    labelled assumptions in the popup, never presented as measured. */
+var ROI_W5_PROCESSED = 24997;    /* Plan (Block 17 timeline) */
+var ROI_W6_PROCESSED = 24997;    /* Plan (Block 17 timeline) */
+var ROI_W5_BACKLOG_START = 64827;/* Plan (Block 17 timeline) */
+var ROI_W6_BACKLOG_END = 41960;  /* Plan (Block 17 timeline) */
 var ROI_SHARE = 0.63;            /* 30% duplicate/stale + 11% status + 22% routine */
+var ROI_APPROVAL = 0.98;         /* Plan (Block 17 timeline) */
 var ROI_MINUTES = 10;            /* assumption, derived: 48 tickets/agent/day, 8h day */
 var ROI_STAFF_HOUR = 30;         /* assumption: no staff rate in the repo */
 var ROI_MODEL_MID = (PER_TICKET_LOW + PER_TICKET_HIGH) / 2;
 function roiMoney(v){ return "$" + Math.round(v).toLocaleString("en-GB"); }
-var roiTickets = tickets * ROI_SHARE;
-var roiHours = roiTickets * ROI_MINUTES / 60;
+var roiProcessed = ROI_W5_PROCESSED + ROI_W6_PROCESSED;
+var roiClosed = roiProcessed * ROI_SHARE * ROI_APPROVAL;
+var roiHours = roiClosed * ROI_MINUTES / 60;
 var roiGross = roiHours * ROI_STAFF_HOUR;
-var roiCostMid = (total[0] + total[1]) / 2;
+var roiCostMid = roiProcessed * ROI_MODEL_MID;
+var roiCostLow = roiProcessed * PER_TICKET_LOW;
+var roiCostHigh = roiProcessed * PER_TICKET_HIGH;
 var roiNet = roiGross - roiCostMid;
-var roiPerTicketNet = ROI_MINUTES / 60 * ROI_STAFF_HOUR - ROI_MODEL_MID;
-function roiAnnual(n){ return n * ROI_SHARE * roiPerTicketNet; }
-var roiApprovalTickets = roiTickets * 0.98;
-var roiApprovalNet = roiApprovalTickets * ROI_MINUTES / 60 * ROI_STAFF_HOUR - roiCostMid;
+/* So-far line, kept separate from the headline: same per-ticket maths on
+   the recorded + simulated totals in this dashboard, and recorded only.
+   Approval is NOT applied here, matching how the old so-far figure was built. */
+function roiSoFar(n, costMid){
+  return n * ROI_SHARE * ROI_MINUTES / 60 * ROI_STAFF_HOUR - costMid;
+}
+var roiSoFarNet = roiSoFar(tickets, (total[0] + total[1]) / 2);
+var roiRecordedCostMid = (estRange(recordedTickets)[0] + estRange(recordedTickets)[1]) / 2;
+var roiSoFarRecordedNet = roiSoFar(recordedTickets, roiRecordedCostMid);
 document.getElementById("s-roi").textContent = roiMoney(roiNet);
 document.getElementById("roi-big").textContent = "$" + roiNet.toFixed(2);
-document.getElementById("roi-tickets").textContent = tickets.toLocaleString("en-GB");
+document.getElementById("roi-tickets").textContent =
+  roiProcessed.toLocaleString("en-GB") + " (24,997 + 24,997)";
 document.getElementById("roi-save-tickets").textContent =
-  roiTickets.toFixed(1) + " (≈ " + Math.round(roiTickets).toLocaleString("en-GB") + ")";
+  roiClosed.toFixed(1) + " (≈ " + Math.round(roiClosed).toLocaleString("en-GB") + ")";
+document.getElementById("roi-backlog").textContent =
+  ROI_W5_BACKLOG_START.toLocaleString("en-GB") + " → " +
+  ROI_W6_BACKLOG_END.toLocaleString("en-GB") + " (−" +
+  (ROI_W5_BACKLOG_START - ROI_W6_BACKLOG_END).toLocaleString("en-GB") + ")";
 document.getElementById("roi-hours").textContent =
-  roiHours.toFixed(1) + " hours (" + roiTickets.toFixed(1) + " × 10 min = " +
-  Math.round(roiTickets * ROI_MINUTES).toLocaleString("en-GB") + " min)";
+  roiHours.toFixed(1) + " hours (" + roiClosed.toFixed(1) + " × 10 min = " +
+  Math.round(roiClosed * ROI_MINUTES).toLocaleString("en-GB") + " min)";
 document.getElementById("roi-gross").textContent = "$" + roiGross.toFixed(2);
 document.getElementById("roi-cost").textContent =
-  money(total[0]) + "–" + money(total[1]) + " (midpoint $" + roiCostMid.toFixed(2) + " used)";
+  money(roiCostLow) + "–" + money(roiCostHigh) + " (midpoint $" + roiCostMid.toFixed(2) + " used)";
 document.getElementById("roi-net").textContent =
   "$" + roiGross.toFixed(2) + " − $" + roiCostMid.toFixed(2) + " = $" + roiNet.toFixed(2);
-document.getElementById("roi-approval").textContent =
-  roiApprovalTickets.toFixed(1) + " tickets";
-document.getElementById("roi-approval-net").textContent = roiMoney(roiApprovalNet);
-document.getElementById("roi-annual").textContent =
-  roiMoney(roiAnnual(21000)) + "–" + roiMoney(roiAnnual(30000)) +
-  " (midpoint ≈ " + roiMoney(roiAnnual(25500)) + ")";
+document.getElementById("roi-sofar").textContent =
+  roiMoney(roiSoFarNet) + " (" + tickets.toLocaleString("en-GB") + " tickets)";
+document.getElementById("roi-sofar-recorded").textContent =
+  roiMoney(roiSoFarRecordedNet) + " (" + recordedTickets.toLocaleString("en-GB") + " tickets)";
 function openRoi(){
   document.getElementById("roi-back").classList.add("open");
 }
