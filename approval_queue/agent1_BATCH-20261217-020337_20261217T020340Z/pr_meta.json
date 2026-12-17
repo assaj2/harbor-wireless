@@ -1,0 +1,15 @@
+{
+  "title": "agent1 triage BATCH-20261217-020337 (500 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent1/BATCH-20261217-020337",
+  "base": "main",
+  "body_path": "/agent/repos/harbor-wireless/approval_queue/agent1_BATCH-20261217-020337_20261217T020340Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/harbor-wireless/approval_queue/agent1_BATCH-20261217-020337_20261217T020340Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-17T02:03:40.102734+00:00",
+  "status": "OPEN_AWAITING_HUMAN",
+  "batch_id": "BATCH-20261217-020337",
+  "total_tickets": 500,
+  "succeeded_count": 500,
+  "failed_count": 0
+}
