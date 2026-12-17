@@ -3,9 +3,9 @@
 Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 **ticket_id:** `INC100064`  
-**batch_id:** `BATCH-GROK25`  
-**batch manifest:** [`batches/BATCH-GROK25.manifest.json`](../../batches/BATCH-GROK25.manifest.json)  
-**approval queue:** [`approval_queue/BATCH-GROK25/`](../../approval_queue/BATCH-GROK25/)  
+**batch_id:** `BATCH-20261217-020337`  
+**batch manifest:** [`batches/BATCH-20261217-020337.manifest.json`](../../batches/BATCH-20261217-020337.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-20261217-020337/`](../../approval_queue/BATCH-20261217-020337/)  
 **human approval status:** `OPEN_AWAITING_HUMAN`
 
 ## 0. Model pinning (exact model used per step)
@@ -18,8 +18,8 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 ## 1. Intake source and timestamp
 
-- **intake_source:** `/agent/repos/tmp-eb43bff448da2f0e/data/tickets.csv`
-- **intake_timestamp:** `2026-12-16T15:12:50.560135+00:00`
+- **intake_source:** `/agent/repos/harbor-wireless/data/tickets.csv`
+- **intake_timestamp:** `2026-12-17T02:03:37.913510+00:00`
 
 ## 2. PII scrub result
 
@@ -62,22 +62,22 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
   "requires_approval": true,
   "proposed_text": "Ticket age 188d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
   "evidence": [
-    "age_days=187.7",
+    "age_days=188.1",
     "threshold=90"
   ],
   "auto_close_eligible": false,
-  "batch_id": "BATCH-GROK25"
+  "batch_id": "BATCH-20261217-020337"
 }
 ```
 
 - **action:** `propose_close_stale`
 - **confidence:** `0.9000`
-- **batch_id:** `BATCH-GROK25`
+- **batch_id:** `BATCH-20261217-020337`
 - **human_approval_status:** `OPEN_AWAITING_HUMAN`
 
 ## 7. Links back to original set of tasks
 
 - Ticket ID: `INC100064`
-- Batch ID: `BATCH-GROK25`
-- Manifest: `batches/BATCH-GROK25.manifest.json`
-- Approval queue: `approval_queue/BATCH-GROK25/` (ACTION_REPORT.md + actions.json)
+- Batch ID: `BATCH-20261217-020337`
+- Manifest: `batches/BATCH-20261217-020337.manifest.json`
+- Approval queue: `approval_queue/BATCH-20261217-020337/` (ACTION_REPORT.md + actions.json)

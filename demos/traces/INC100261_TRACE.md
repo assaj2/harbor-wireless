@@ -2,51 +2,55 @@
 
 Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
-**batch_id:** `BATCH-DEMO-FRI18`  
-**Approval packet:** `approval_queue/BATCH-DEMO-FRI18/` (ACTION_REPORT.md + actions.json)  
-**Engine approval dir:** `/agent/repos/tmp-eb43bff448da2f0e/approval_queue/BATCH-DEMO-FRI18`
+**ticket_id:** `INC100261`  
+**batch_id:** `BATCH-20261217-020337`  
+**batch manifest:** [`batches/BATCH-20261217-020337.manifest.json`](../../batches/BATCH-20261217-020337.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-20261217-020337/`](../../approval_queue/BATCH-20261217-020337/)  
+**human approval status:** `OPEN_AWAITING_HUMAN`
 
-## 1. Input fields
+## 0. Model pinning (exact model used per step)
 
-| Field | Value |
-|-------|-------|
-| ticket_id | `INC100261` |
-| created_at | `2026-11-11T03:04:37.482129+00:00` |
-| requester | `user905@harbor-wireless.example` |
-| channel | `email` |
-| system | `Exchange` |
-| error_code | `` |
-| related_ticket | `INC900000` |
-| subject | Status check INC900000 |
-| body | STATUS CHECK: What is the status of ticket INC900000? |
-| priority | `medium` |
-| truth_segment | `status` |
-| truth_status_live | `Resolved` |
+- **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
+- **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
+- **router_layer_2:** `grok-4.3` (pinned: `grok-4.3`)
+- **triage_layer_3:** `not_called` (pinned: `synthetic_grok_v1`)
+- **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
 
-## 2. Scrubbed (PII chain)
+## 1. Intake source and timestamp
+
+- **intake_source:** `/agent/repos/harbor-wireless/data/tickets.csv`
+- **intake_timestamp:** `2026-12-17T02:03:37.913510+00:00`
+
+## 2. PII scrub result
 
 - **subject scrubbed:** `Status check INC900000`
 - **body scrubbed:** `STATUS CHECK: What is the status of ticket INC900000?`
-- **vault_id (body):** `vault_8ef5968c3354054d`
+- **vault_id:** `vault_8ef5968c3354054d`
 - **findings:** 0
 - **quarantined:** `False`
+- **layer_1_model:** `null`
+- **layer_1b_model:** `grok-4.1-fast-reasoning`
 
-## 3. Rules / DistilBERT
+## 3. Deterministic rules checked
+
+- status_rule
+- status_rule=matched
+
+## 4. Grok 4.3 router decision and confidence
 
 - **pred_segment:** `status`
-- **confidence:** `0.6973`
-- **route:** `human_borderline`
-- **router backend:** `distilbert`
-- **rules path:** status rule → `reply_with_status` (live status for `INC900000`)
+- **confidence:** `0.9900`
+- **route:** `model`
+- **backend / model:** `grok-4.3`
+- **structured:** `{}`
 
-## 4. Grok proposal (if eligible)
+## 5. Grok triage assist call (Layer 3, if any)
 
-- **eligible:** `False`
-- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist"}`
+- **eligible / called:** `False`
+- **model:** `null`
+- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist", "model": null, "pinned_model": "synthetic_grok_v1"}`
 
-INC100261 is resolved by the **status rule** with authoritative live status, so Grok assist is **not** invoked (rules first; LLM only for ambiguous/low-conf).
-
-## 5. Final proposed action
+## 6. Proposed action + confidence + batch_id
 
 ```json
 {
@@ -61,20 +65,18 @@ INC100261 is resolved by the **status rule** with authoritative live status, so 
     "source=readonly_cache"
   ],
   "auto_close_eligible": false,
-  "batch_id": "BATCH-DEMO-FRI18",
-  "autonomy": "batch_review",
-  "agent": "agent1",
-  "run_id": "BATCH-DEMO-FRI18"
+  "batch_id": "BATCH-20261217-020337"
 }
 ```
 
 - **action:** `reply_with_status`
-- **batch_id:** `BATCH-DEMO-FRI18`
-- **requires_approval:** `True`
-- **auto_close_eligible:** `False`
+- **confidence:** `0.9300`
+- **batch_id:** `BATCH-20261217-020337`
+- **human_approval_status:** `OPEN_AWAITING_HUMAN`
 
-## 6. Approval queue artifacts
+## 7. Links back to original set of tasks
 
-- `approval_queue/BATCH-DEMO-FRI18/ACTION_REPORT.md`
-- `approval_queue/BATCH-DEMO-FRI18/actions.json`
-- `batches/BATCH-DEMO-FRI18.manifest.json`
+- Ticket ID: `INC100261`
+- Batch ID: `BATCH-20261217-020337`
+- Manifest: `batches/BATCH-20261217-020337.manifest.json`
+- Approval queue: `approval_queue/BATCH-20261217-020337/` (ACTION_REPORT.md + actions.json)

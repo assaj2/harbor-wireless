@@ -1,0 +1,83 @@
+# Input→output TRACE — `INC100065`
+
+Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
+
+**ticket_id:** `INC100065`  
+**batch_id:** `BATCH-20261217-020337`  
+**batch manifest:** [`batches/BATCH-20261217-020337.manifest.json`](../../batches/BATCH-20261217-020337.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-20261217-020337/`](../../approval_queue/BATCH-20261217-020337/)  
+**human approval status:** `OPEN_AWAITING_HUMAN`
+
+## 0. Model pinning (exact model used per step)
+
+- **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
+- **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
+- **router_layer_2:** `grok-4.3` (pinned: `grok-4.3`)
+- **triage_layer_3:** `not_called` (pinned: `synthetic_grok_v1`)
+- **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
+
+## 1. Intake source and timestamp
+
+- **intake_source:** `/agent/repos/harbor-wireless/data/tickets.csv`
+- **intake_timestamp:** `2026-12-17T02:03:37.913510+00:00`
+
+## 2. PII scrub result
+
+- **subject scrubbed:** `[Other] Cafeteria Pos Glitch`
+- **body scrubbed:** `Cafeteria POS declined my badge twice at lunch.`
+- **vault_id:** `vault_d02c44153c1524b6`
+- **findings:** 0
+- **quarantined:** `False`
+- **layer_1_model:** `null`
+- **layer_1b_model:** `grok-4.1-fast-reasoning`
+
+## 3. Deterministic rules checked
+
+- status_rule
+- stale_rule
+- stale_rule=matched
+
+## 4. Grok 4.3 router decision and confidence
+
+- **pred_segment:** `other`
+- **confidence:** `0.9900`
+- **route:** `model`
+- **backend / model:** `grok-4.3`
+- **structured:** `{}`
+
+## 5. Grok triage assist call (Layer 3, if any)
+
+- **eligible / called:** `False`
+- **model:** `null`
+- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist", "model": null, "pinned_model": "synthetic_grok_v1"}`
+
+## 6. Proposed action + confidence + batch_id
+
+```json
+{
+  "ticket_id": "INC100065",
+  "action": "propose_close_stale",
+  "segment": "stale",
+  "confidence": 0.9,
+  "requires_approval": true,
+  "proposed_text": "Ticket age 92d \u2265 90d. Propose wait-then-close after final customer ping. Auto-close blocked until eval gate + Harbor write-back.",
+  "evidence": [
+    "age_days=92.4",
+    "threshold=90"
+  ],
+  "auto_close_eligible": false,
+  "batch_id": "BATCH-20261217-020337"
+}
+```
+
+- **action:** `propose_close_stale`
+- **confidence:** `0.9000`
+- **batch_id:** `BATCH-20261217-020337`
+- **human_approval_status:** `OPEN_AWAITING_HUMAN`
+
+## 7. Links back to original set of tasks
+
+- Ticket ID: `INC100065`
+- Batch ID: `BATCH-20261217-020337`
+- Manifest: `batches/BATCH-20261217-020337.manifest.json`
+- Approval queue: `approval_queue/BATCH-20261217-020337/` (ACTION_REPORT.md + actions.json)
