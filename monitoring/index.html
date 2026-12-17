@@ -223,13 +223,7 @@
   .m-stats .k{color:var(--faint);font-size:11px;line-height:1.35}
   .model .m-note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
   .scatter{width:100%;height:auto;display:block}
-  /* ---- discoverability CTA + jump nav ---- */
-  .evals-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    background:var(--panel);border:1px solid var(--violet);border-radius:12px;padding:14px 16px;margin-bottom:14px}
-  .evals-cta .t{font-weight:700;font-size:15.5px}
-  .evals-cta .d{color:var(--muted);font-size:13px;margin-top:2px;max-width:560px}
-  .evals-cta button{min-height:42px;padding:9px 18px;border-radius:999px;border:none;cursor:pointer;
-    background:var(--violet);color:#fff;font:inherit;font-weight:700;font-size:14px;white-space:nowrap}
+  /* ---- discoverability jump nav ---- */
   .jumpnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
   .jumpnav button{min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;
     background:var(--panel);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px}
@@ -393,7 +387,6 @@
     .mx-row{grid-template-columns:1fr 1fr}
     .mx-row .mx-uc,.mx-row .mx-status{grid-column:1/-1}
     .mx-cell[data-l]::before{content:attr(data-l);display:block;color:var(--faint);font-size:11px}
-    .evals-cta button{width:100%}
   }
 </style>
 </head>
@@ -410,15 +403,6 @@
   </div>
 
   <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor">
-  <div class="evals-cta">
-    <div>
-      <div class="t">Technical monitoring — models, evals, promotion &amp; demotion</div>
-      <div class="d">The model × use-case comparison matrix and every use case's current
-        promotion step are on the second tab: 2 promoted · 1 in gate review ·
-        2 suggest-only · 1 held by policy · 1 demoted.</div>
-    </div>
-    <button id="goto-evals" type="button">Open technical monitoring →</button>
-  </div>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
       <div class="s">estimate, see Cost per job</div></div>
@@ -1705,9 +1689,6 @@ function showTab(which, scrollTop){
 }
 document.getElementById("tabbtn-monitor").addEventListener("click", function(){ showTab("monitor"); });
 document.getElementById("tabbtn-evals").addEventListener("click", function(){ showTab("evals"); });
-document.getElementById("goto-evals").addEventListener("click", function(){
-  showTab("evals", true);
-});
 document.querySelectorAll("[data-jump]").forEach(function(b){
   b.addEventListener("click", function(){
     var el = document.getElementById(b.dataset.jump);
