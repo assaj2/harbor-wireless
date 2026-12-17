@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Harbor Monitoring</title>
+<style>
+  :root{
+    --bg:#12101c; --panel:#1b1830; --panel2:#221e3a; --line:#322c52;
+    --ink:#eceaf6; --muted:#a49ec4; --faint:#7c76a3;
+    --green:#2ecc71; --green-dim:rgba(46,204,113,.14);
+    --red:#ff5c5c; --red-dim:rgba(255,92,92,.13);
+    --amber:#f5b942; --amber-dim:rgba(245,185,66,.13);
+    --violet:#8b7cf0; --cyan:#38b6c9;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 2px;font-weight:650}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .sub a{color:var(--violet);text-decoration:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .n{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+  .stat .s{color:var(--faint);font-size:11.5px;margin-top:4px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .panel h2{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:600;
+    text-transform:uppercase;letter-spacing:.06em}
+  .note{color:var(--faint);font-size:12.5px;margin:10px 0 0}
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;
+    gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .chart-head h2{margin:0}
+  .period-total{text-align:right}
+  .period-total .amt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+  .period-total .cap{color:var(--faint);font-size:12px}
+  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);
+    border-radius:999px;padding:3px;gap:2px;margin:8px 0 14px}
+  .seg button{min-height:32px;padding:5px 16px;border-radius:999px;cursor:pointer;
+    background:transparent;border:none;color:var(--muted);font-size:13.5px;font:inherit}
+  .seg button[aria-pressed="true"]{background:var(--violet);color:#fff;font-weight:600}
+  .chart{position:relative;padding-left:44px}
+  .grid{position:absolute;left:44px;right:0;top:0;height:170px;pointer-events:none}
+  .grid .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+  .grid .gl span{position:absolute;left:-44px;top:-8px;width:36px;text-align:right;
+    color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:170px;position:relative}
+  .col{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;
+    justify-content:flex-end;align-items:center;background:none;border:none;
+    padding:0;cursor:pointer;font:inherit}
+  .col .stack{width:100%;max-width:44px;display:flex;flex-direction:column;
+    justify-content:flex-end;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px}
+  .col .seg-ok{background:var(--green);width:100%}
+  .col .seg-fail{background:var(--red);width:100%}
+  .col .empty{width:100%;max-width:44px;height:2px;background:var(--line);border-radius:2px}
+  .col .pend{width:9px;height:9px;border-radius:50%;background:var(--amber);
+    margin-bottom:5px;flex:none}
+  .col:hover .stack,.col:focus-visible .stack{outline:2px solid var(--violet);outline-offset:1px}
+  .col[aria-pressed="true"] .stack,.col[aria-pressed="true"] .empty{
+    outline:2px solid #fff;outline-offset:1px}
+  .xlabels{display:flex;gap:3px;margin-top:7px}
+  .xlabels span{flex:1 1 0;min-width:0;text-align:center;color:var(--faint);
+    font-size:11px;white-space:nowrap;overflow:hidden}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:12px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .bucket-info{margin-top:12px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:11px 14px;font-size:13.5px;display:none}
+  .bucket-info.show{display:block}
+  .bucket-info b{font-variant-numeric:tabular-nums}
+  .bucket-info button{margin-left:10px;min-height:30px;padding:3px 12px;border-radius:999px;
+    cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px}
+  .call-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .call-summary .cs{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .call-summary .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .call-summary .l{color:var(--muted);font-size:12px;margin-top:2px}
+  .stack-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:4px 0 8px}
+  .stack-bar .router{background:var(--violet)}
+  .stack-bar .other{background:var(--cyan)}
+  .stack-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .stack-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .call-row{display:grid;grid-template-columns:26px 1fr auto;gap:4px 12px;align-items:baseline;
+    padding:10px 0;border-top:1px solid var(--line)}
+  .call-row .step{width:22px;height:22px;border-radius:50%;background:var(--panel2);
+    border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;align-self:center}
+  .call-row .name{font-weight:650}
+  .call-row .desc{color:var(--muted);font-size:13px;display:block}
+  .call-row .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+  .call-row .amt small{display:block;color:var(--faint);font-weight:400;font-size:11.5px}
+  .call-row.total{border-top:2px solid var(--line)}
+  .job-costs{margin-top:16px}
+  .job-costs h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
+  .jc-head,.jc-row{display:grid;gap:4px 12px;align-items:baseline;
+    grid-template-columns:1fr 70px 92px 104px 118px 118px}
+  .jc-head{color:var(--faint);font-size:11.5px;padding:0 0 6px}
+  .jc-row{padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .jc-head span:not(:first-child),.jc-row span:not(:first-child){
+    text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .jc-row .jname{font-weight:600;overflow-wrap:anywhere}
+  .jc-row.total{border-top:2px solid var(--line);font-weight:700}
+  .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .filters button{min-height:36px;padding:6px 16px;border-radius:999px;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  .filters button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+  .tl{position:relative;margin-left:9px;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .job{position:relative;margin-bottom:10px}
+  .dot{position:absolute;left:-33px;top:16px;width:16px;height:16px;border-radius:50%;
+    border:3px solid var(--bg)}
+  .dot.ok{background:var(--green)} .dot.fail{background:var(--red)} .dot.wait{background:var(--amber)}
+  .card{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px;cursor:pointer;color:var(--ink);font:inherit;display:block;min-height:36px}
+  .card:hover{border-color:var(--violet)}
+  a.card{text-decoration:none}
+  .open-hint{color:var(--violet);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .detail-toggle{width:100%;text-align:left;background:none;border:none;color:var(--faint);
+    font:inherit;font-size:12.5px;padding:6px 15px 2px;cursor:pointer;min-height:32px}
+  .detail-toggle:hover{color:var(--violet)}
+  .detail a{color:var(--violet);text-decoration:none;overflow-wrap:anywhere}
+  .jc-row .jname a{color:inherit;text-decoration:none}
+  .jc-row .jname a:hover{color:var(--violet);text-decoration:underline}
+  .row1{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .title{font-weight:650;font-size:15px}
+  .when{color:var(--faint);font-size:12.5px;white-space:nowrap}
+  .meta{color:var(--muted);font-size:13px;margin-top:3px;display:block}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;
+    margin-right:7px;vertical-align:1px}
+  .badge.ok{background:var(--green-dim);color:var(--green)}
+  .badge.fail{background:var(--red-dim);color:var(--red)}
+  .badge.wait{background:var(--amber-dim);color:var(--amber)}
+  .detail{display:none;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:14px 15px;font-size:13.5px;margin-top:2px}
+  .job.open .detail{display:block}
+  .detail dl{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;margin:0 0 10px}
+  .detail dt{color:var(--faint)} .detail dd{margin:0}
+  .detail p{margin:0;color:var(--muted)}
+  .chev{color:var(--faint);font-size:12px}
+  footer{color:var(--faint);font-size:12.5px;margin-top:18px;line-height:1.7}
+  footer a{color:var(--violet);text-decoration:none}
+  footer code{font-family:var(--mono);font-size:12px}
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr 1fr}
+    .detail dl{grid-template-columns:104px 1fr}
+    .seg button{padding:5px 13px}
+    .period-total .amt{font-size:19px}
+    .call-summary{grid-template-columns:1fr 1fr}
+    .call-summary .cs:last-child{grid-column:1/-1}
+    .jc-head{display:none}
+    .jc-row{grid-template-columns:1fr 1fr;font-size:13px}
+    .jc-row .jname{grid-column:1/-1}
+    .jc-row span:not(:first-child){text-align:left;white-space:normal}
+    .jc-row span[data-l]::before{content:attr(data-l) " ";color:var(--faint);font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Harbor Wireless — job monitor</h1>
+  <p class="sub">Call history from the completed-tasks repository
+    <a href="https://github.com/assaj2/harbor-wireless">assaj2/harbor-wireless</a> ·
+    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only</p>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
+      <div class="s">estimate, see cost panel</div></div>
+    <div class="stat"><div class="n" id="s-jobs">—</div><div class="l">Jobs recorded</div>
+      <div class="s" id="s-jobs-sub"></div></div>
+    <div class="stat"><div class="n" id="s-rate">—</div><div class="l">Ticket success rate</div>
+      <div class="s" id="s-rate-sub"></div></div>
+    <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
+      <div class="s">across all jobs below</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="chart-head">
+      <h2>Estimated cost over time</h2>
+      <div class="period-total">
+        <div class="amt" id="period-total">—</div>
+        <div class="cap" id="period-cap"></div>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Time breakdown">
+      <button data-p="week" aria-pressed="true">Week</button>
+      <button data-p="month" aria-pressed="false">Month</button>
+      <button data-p="six" aria-pressed="false">6 months</button>
+    </div>
+    <div class="chart">
+      <div class="grid" id="grid"></div>
+      <div class="bars" id="bars"></div>
+      <div class="xlabels" id="xlabels"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Succeeded tickets</span>
+      <span><i style="background:var(--red)"></i>Failed tickets</span>
+      <span><i style="background:var(--amber);border-radius:50%"></i>Pending job</span>
+      <span>Tap a bar to see that period's jobs below</span>
+    </div>
+    <div class="bucket-info" id="bucket-info"></div>
+    <p class="note" id="cost-note"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Per-call cost breakdown</h2>
+    <div class="call-summary">
+      <div class="cs"><div class="n" id="pc-per-ticket">—</div>
+        <div class="l">estimated cost per ticket, all calls in</div></div>
+      <div class="cs"><div class="n">up to 3</div>
+        <div class="l">model calls per ticket, fixed script, no model-chosen loop</div></div>
+      <div class="cs"><div class="n" id="pc-per-call">—</div>
+        <div class="l">average per model call, if all 3 calls run</div></div>
+    </div>
+
+    <div class="stack-bar" role="img"
+      aria-label="Cost split per ticket: router about 28 percent, catch-net and triage combined about 72 percent, at the midpoint estimate">
+      <div class="router" id="pc-bar-router"></div>
+      <div class="other" id="pc-bar-other"></div>
+    </div>
+    <div class="stack-legend">
+      <span><i style="background:var(--violet)"></i>Router call</span>
+      <span><i style="background:var(--cyan)"></i>Catch-net + triage calls combined</span>
+      <span>Deterministic steps: $0, no model</span>
+    </div>
+
+    <div id="call-rows"></div>
+
+    <div class="job-costs">
+      <h3>Per job: tickets, calls and unit cost</h3>
+      <div class="jc-head">
+        <span>Job</span><span>Tickets</span><span>Max calls</span>
+        <span>Est. total</span><span>Per ticket</span><span>Avg per call</span>
+      </div>
+      <div id="job-cost-rows"></div>
+    </div>
+
+    <p class="note">Only the router call is priced separately in the repo
+      (≈ $0.00083/ticket). The manifests do not log tokens per call yet, so the
+      PII catch-net and triage calls are shown as one combined remainder
+      ($0.00167–$0.00267/ticket) rather than a made-up split. Call counts are
+      the maximum the fixed script allows: a ticket that fails closed or goes
+      suggest-only makes fewer calls, so the real average per call is higher
+      than shown. The golden-set eval and the pending nightly run are excluded.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter jobs">
+    <button data-f="all" aria-pressed="true">All jobs</button>
+    <button data-f="ok" aria-pressed="false">Success</button>
+    <button data-f="fail" aria-pressed="false">Failures</button>
+    <button data-f="wait" aria-pressed="false">Pending</button>
+  </div>
+
+  <p class="note" style="margin:0 0 12px">Tap a job to open its task file on GitHub.
+    “Details” expands the summary here instead.</p>
+  <div class="tl" id="tl"></div>
+  <p class="note" id="tl-empty" style="display:none">No jobs in this selection.</p>
+
+  <footer>
+    Sources: batch manifests, <code>approval_queue/&lt;batch_id&gt;/ACTION_REPORT.md</code>,
+    per-ticket traces in <code>demos/traces/</code> and the eval report in the repo.<br>
+    Automations:
+    <a href="https://cursor.com/automations/4a6ad6cf-9889-4039-a2d1-aeefd1a68411">Agent 1 — Nightly Backlog</a> ·
+    <a href="https://cursor.com/automations/3659fd62-babb-4818-9393-f825f0a078a8">Agent 2 — New Ticket Triage</a>
+  </footer>
+</div>
+
+<script>
+var PER_TICKET_LOW = 0.0025, PER_TICKET_HIGH = 0.0035;
+var ROUTER_PER_TICKET = 0.00083;      /* priced separately in the repo */
+var MAX_CALLS_PER_TICKET = 3;         /* catch-net + router + triage */
+
+var JOBS = [
+ {status:"wait", when:"Thu 17 Dec · 02:00 GMT",
+  title:"Agent 1 — first nightly backlog run",
+  path:".cursor/automations/agent1-nightly-backlog.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/.cursor/automations/agent1-nightly-backlog.md",
+  openLabel:"Open automation file on GitHub",
+  meta:"Scheduled run · outcome not yet verified",
+  tickets:0, ok:0, fail:0,
+  detail:[
+   ["Automation","Agent 1 — Nightly Backlog (daily 02:00 GMT)"],
+   ["Expected","Batch manifest, approval packet and per-ticket traces in the repo"],
+   ["Status","Not checked yet. Open the automation to see the run, then this entry can be marked green or red with its batch_id and counts."]
+  ],
+  note:"Nothing is claimed here until the run is checked in Cursor Automations."},
+
+ {status:"ok", when:"Wed 16 Dec · afternoon",
+  title:"BATCH-GROK25 — first Grok 4.3 router batch",
+  path:"approval_queue/BATCH-GROK25/ACTION_REPORT.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/BATCH-GROK25/ACTION_REPORT.md",
+  openLabel:"Open task file on GitHub",
+  meta:"25 tickets · 25 succeeded · 0 failed",
+  tickets:25, ok:25, fail:0,
+  detail:[
+   ["Router","Grok 4.3, structured JSON (DistilBERT retired, commit 38ff3bf)"],
+   ["Eval gate","PASS on synthetic golden set: promote precision 100% (gate &gt;95%), overturn 0% — 0 of 35 (gate &lt;2%)"],
+   ["Segments","Promote allowed: status, routine, new, complex. Suggest-only: access, other, protected"],
+   ["Cost","Routing ≈ $0.00083/ticket (Grok 4.3: $1.25 / 1M input, $2.50 / 1M output, $0.20 cached)"]
+  ],
+  note:"Perfect scores are synthetic, templated data — not a production claim."},
+
+ {status:"ok", when:"Wed 16 Dec · ~15:03 GMT",
+  title:"BATCH-PIN-DRY10 — model-pinning dry run",
+  path:"config/model_allowlist.json", url:"https://github.com/assaj2/harbor-wireless/blob/main/config/model_allowlist.json",
+  openLabel:"Open model allowlist on GitHub",
+  meta:"10 tickets · 10 succeeded · 0 failed",
+  tickets:10, ok:10, fail:0,
+  detail:[
+   ["Check","Every step pinned in config/model_allowlist.json and verified at run start"],
+   ["PII scrub","Layer 1 deterministic regex (no model) · Layer 1b catch-net grok-4.1-fast-reasoning, flag-only"],
+   ["On mismatch","Ticket fails closed to human_review with a model-mismatch trace entry. No silent fallback."]
+  ],
+  note:"Verified by dry run only — both automations still showed 0 live runs at this point."},
+
+ {status:"fail", when:"Wed 16 Dec · ~15:03 GMT",
+  title:"BATCH-DRYRUN-FAIL25 — failure-isolation test",
+  path:"demos/traces/INC-MALFORMED-001_TRACE.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC-MALFORMED-001_TRACE.md",
+  openLabel:"Open failed-ticket trace on GitHub",
+  meta:"25 tickets · 24 succeeded · 1 failed (deliberate)",
+  tickets:25, ok:24, fail:1,
+  detail:[
+   ["Failed ticket","INC-MALFORMED-001 (deliberately malformed)"],
+   ["Failed step","rules_and_action"],
+   ["Error","ValueError: hour must be in 0..23"],
+   ["Behaviour","Later tickets still ran — one bad ticket no longer fails the whole batch. The FAILED_TICKETS report sits at the top of ACTION_REPORT.md with ticket ID, failed step, error, causing input and human check."]
+  ],
+  note:"This red is the test working as designed. Its manifest and approval-queue artifacts were dry-run output, not committed to main."},
+
+ {status:"ok", when:"Wed 16 Dec · 12:48 GMT",
+  title:"Agent 2 — INC-NEW-EXEC-001 single ticket",
+  path:"approval_queue/agent2_INBOX-EXEC-NEW2_20261216T124716Z/ACTION_REPORT.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent2_INBOX-EXEC-NEW2_20261216T124716Z/ACTION_REPORT.md",
+  openLabel:"Open task file on GitHub",
+  meta:"1 ticket · resolved · reply_with_status",
+  tickets:1, ok:1, fail:0,
+  detail:[
+   ["Flow","Intake → PII scrub/catch-net → rules → router → triage → proposed action, fixed script, once per ticket"],
+   ["Result","reply_with_status, Resolved"],
+   ["Trace","demos/traces/&lt;ticket_id&gt;_TRACE.md, linked from the batch ACTION_REPORT.md"]
+  ],
+  note:"Agent 2 runs on a webhook trigger; no sender is wired yet and there is no live Slack."},
+
+ {status:"ok", when:"Wed 16 Dec · 12:48 GMT",
+  title:"BATCH-EXEC-500 — executable backlog batch",
+  path:"approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md",
+  openLabel:"Open task file on GitHub",
+  meta:"500 tickets · 511 proposed actions",
+  tickets:500, ok:500, fail:0,
+  detail:[
+   ["Build","Executable triage build, branch cursor/executable-triage-trace-6ea4, 4m 17s, 9 files changed"],
+   ["Also ran","Agent 1 dry run on 25 tickets; eval on golden 104"],
+   ["Example trace","INC100261: status question about INC900000, 0 PII findings, not quarantined, reply_with_status at 0.93 confidence, approval required, auto_close_eligible false, batch BATCH-DEMO-FRI18"],
+   ["Safety","Synthetic data only. No production writes, no auto-merge, no write-back."]
+  ],
+  note:"Run figures are the build agent's reported output; raw stdout could not be re-opened afterwards."},
+
+ {status:"fail", when:"Wed 16 Dec · 12:48 GMT", evalOnly:true,
+  title:"Eval — golden set 104 (DistilBERT router)",
+  path:"reports/eval_report.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/reports/eval_report.md",
+  openLabel:"Open eval report on GitHub",
+  meta:"Gate FAILED · promote precision 87.23% vs &gt;95% gate",
+  tickets:104, ok:0, fail:0,
+  detail:[
+   ["Promote precision","87.23% — below the &gt;95% gate, so promote stayed suggest-only"],
+   ["Lead overturn","1.92% (2 of 104); 11.34% historical"],
+   ["Outcome","Router replaced the same afternoon with Grok 4.3 — see BATCH-GROK25 above"],
+   ["Cost note","DistilBERT was ≈ $1.83 for the whole 80,000 backlog vs ≈ $66 Grok routing (≈ $24 with prompt caching)"]
+  ],
+  note:"Kept on the timeline as the honest before picture. Old figures are comparison only."}
+];
+
+JOBS.forEach(function(j){
+  j.date = j.title.indexOf("Agent 1 — first nightly") === 0 ? "2026-12-17" : "2026-12-16";
+});
+
+function money(v){ return v<0.01 ? "<$0.01" : "$" + v.toFixed(2); }
+function unit(v){ return "$" + v.toFixed(5).replace(/0+$/,"").replace(/\.$/,""); }
+function unitRange(lo,hi){ return unit(lo)+"–"+unit(hi); }
+function estRange(t){ return [t*PER_TICKET_LOW, t*PER_TICKET_HIGH]; }
+
+var tl = document.getElementById("tl");
+var badgeText = {ok:"SUCCESS", fail:"FAILED", wait:"PENDING"};
+
+JOBS.forEach(function(j){
+  var cost = j.tickets ? estRange(j.tickets) : null;
+  var el = document.createElement("div");
+  el.className = "job"; el.dataset.status = j.status; el.dataset.date = j.date;
+  var rows = '<dt>Task file</dt><dd><a href="'+j.url+'" target="_blank" rel="noopener">'+
+    j.path+' \u2197</a></dd>' + j.detail.map(function(d){
+    return "<dt>"+d[0]+"</dt><dd>"+d[1]+"</dd>";
+  }).join("");
+  var costRow = (cost && !j.evalOnly)
+    ? "<dt>Est. cost</dt><dd>"+money(cost[0])+" – "+money(cost[1])+
+      " ("+j.tickets+" tickets × $0.0025–$0.0035)</dd>" +
+      "<dt>Per call</dt><dd>up to "+(j.tickets*MAX_CALLS_PER_TICKET).toLocaleString("en-GB")+
+      " model calls · avg "+unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET,
+        PER_TICKET_HIGH/MAX_CALLS_PER_TICKET)+" per call if all 3 run per ticket</dd>"
+    : "<dt>Est. cost</dt><dd>—"+(j.evalOnly ? " (eval, excluded from cost totals)" : "")+"</dd>";
+  el.innerHTML =
+    '<span class="dot '+j.status+'"></span>' +
+    '<a class="card" href="'+j.url+'" target="_blank" rel="noopener" ' +
+      'aria-label="'+j.title+' — '+j.openLabel+'">' +
+      '<span class="row1"><span class="title"><span class="badge '+j.status+'">'+badgeText[j.status]+
+      '</span>'+j.title+'</span><span class="when">'+j.when+'</span></span>' +
+      '<span class="meta">'+j.meta+
+      ' &nbsp;<span class="open-hint">'+j.openLabel+' \u2197</span></span>' +
+    '</a>' +
+    '<button class="detail-toggle" aria-expanded="false">Details \u25be</button>' +
+    '<div class="detail"><dl>'+rows+costRow+'</dl><p>'+j.note+'</p></div>';
+  var btn = el.querySelector(".detail-toggle");
+  btn.addEventListener("click", function(){
+    var open = el.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Details \u25b4" : "Details \u25be";
+  });
+  tl.appendChild(el);
+});
+
+var statusFilter = "all", bucketFilter = null;
+function applyFilters(){
+  var visible = 0;
+  document.querySelectorAll(".job").forEach(function(el){
+    var show = (statusFilter==="all" || el.dataset.status===statusFilter) &&
+               (!bucketFilter || bucketFilter.test(el.dataset.date));
+    el.style.display = show ? "" : "none";
+    if (show) visible++;
+  });
+  document.getElementById("tl-empty").style.display = visible ? "none" : "";
+}
+document.querySelectorAll(".filters button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".filters button").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    statusFilter = b.dataset.f;
+    applyFilters();
+  });
+});
+
+var runJobs = JOBS.filter(function(j){ return !j.evalOnly; });
+var tickets = runJobs.reduce(function(s,j){ return s+j.tickets; },0);
+var okT = runJobs.reduce(function(s,j){ return s+j.ok; },0);
+var failT = runJobs.reduce(function(s,j){ return s+j.fail; },0);
+var total = estRange(tickets);
+document.getElementById("s-spend").textContent = money(total[0])+"–"+money(total[1]);
+document.getElementById("s-jobs").textContent = JOBS.length;
+document.getElementById("s-jobs-sub").textContent =
+  JOBS.filter(function(j){return j.status==="ok";}).length+" success · "+
+  JOBS.filter(function(j){return j.status==="fail";}).length+" failed · 1 pending";
+document.getElementById("s-rate").textContent =
+  (okT+failT) ? (100*okT/(okT+failT)).toFixed(1)+"%" : "—";
+document.getElementById("s-rate-sub").textContent = okT+" ok · "+failT+" failed (deliberate test)";
+document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB");
+
+/* ---- per-call breakdown ---- */
+var otherLow = PER_TICKET_LOW - ROUTER_PER_TICKET;
+var otherHigh = PER_TICKET_HIGH - ROUTER_PER_TICKET;
+document.getElementById("pc-per-ticket").textContent =
+  unitRange(PER_TICKET_LOW, PER_TICKET_HIGH);
+document.getElementById("pc-per-call").textContent =
+  unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET, PER_TICKET_HIGH/MAX_CALLS_PER_TICKET);
+var routerShare = 100*ROUTER_PER_TICKET/((PER_TICKET_LOW+PER_TICKET_HIGH)/2);
+document.getElementById("pc-bar-router").style.width = routerShare+"%";
+document.getElementById("pc-bar-other").style.width = (100-routerShare)+"%";
+
+var CALLS = [
+ {step:"1", name:"Deterministic PII scrub + rules",
+  desc:"Regex scrub and rule checks · no model call",
+  amt:"$0", sub:"free, runs on every ticket"},
+ {step:"2", name:"PII catch-net call",
+  desc:"grok-4.1-fast-reasoning · flag-only · up to 1 call per ticket",
+  amt:"combined ↓", sub:"not logged separately yet"},
+ {step:"3", name:"Router call",
+  desc:"Grok 4.3, structured JSON · exactly 1 call per ticket",
+  amt:"≈ "+unit(ROUTER_PER_TICKET)+" / ticket",
+  sub:"≈ "+money(tickets*ROUTER_PER_TICKET)+" across "+tickets.toLocaleString("en-GB")+
+      " tickets · "+Math.round(100*ROUTER_PER_TICKET/PER_TICKET_HIGH)+"–"+
+      Math.round(100*ROUTER_PER_TICKET/PER_TICKET_LOW)+"% of unit cost"},
+ {step:"4", name:"Triage / proposed-action call",
+  desc:"Pinned model · max 1 call, only when the router sends the ticket on",
+  amt:"combined ↓", sub:"not logged separately yet"},
+ {step:"+", name:"Catch-net + triage combined",
+  desc:"Remainder of the all-in estimate after routing",
+  amt:unitRange(otherLow, otherHigh)+" / ticket",
+  sub:money(tickets*otherLow)+"–"+money(tickets*otherHigh)+" so far"},
+ {step:"=", name:"Total per ticket", total:true,
+  desc:"Up to "+MAX_CALLS_PER_TICKET+" model calls · avg "+
+       unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET, PER_TICKET_HIGH/MAX_CALLS_PER_TICKET)+
+       " per call",
+  amt:unitRange(PER_TICKET_LOW, PER_TICKET_HIGH)+" / ticket",
+  sub:money(total[0])+"–"+money(total[1])+" across all recorded jobs"}
+];
+document.getElementById("call-rows").innerHTML = CALLS.map(function(c){
+  return '<div class="call-row'+(c.total?" total":"")+'">' +
+    '<span class="step">'+c.step+'</span>' +
+    '<span><span class="name">'+c.name+'</span>' +
+    '<span class="desc">'+c.desc+'</span></span>' +
+    '<span class="amt">'+c.amt+'<small>'+c.sub+'</small></span></div>';
+}).join("");
+
+function jobCostRow(name, t, isTotal, url){
+  var c = estRange(t);
+  return '<div class="jc-row'+(isTotal?" total":"")+'">' +
+    '<span class="jname">'+(url ? '<a href="'+url+'" target="_blank" rel="noopener">'+name+' \u2197</a>' : name)+'</span>' +
+    '<span data-l="Tickets">'+t.toLocaleString("en-GB")+'</span>' +
+    '<span data-l="Max calls">'+(t*MAX_CALLS_PER_TICKET).toLocaleString("en-GB")+'</span>' +
+    '<span data-l="Est. total">'+money(c[0])+'–'+money(c[1])+'</span>' +
+    '<span data-l="Per ticket">'+unitRange(PER_TICKET_LOW, PER_TICKET_HIGH)+'</span>' +
+    '<span data-l="Avg per call">'+
+      unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET, PER_TICKET_HIGH/MAX_CALLS_PER_TICKET)+
+    '</span></div>';
+}
+document.getElementById("job-cost-rows").innerHTML =
+  runJobs.filter(function(j){ return j.tickets > 0; })
+    .map(function(j){ return jobCostRow(j.title.split(" — ")[0], j.tickets, false, j.url); }).join("") +
+  jobCostRow("All recorded jobs", tickets, true);
+
+var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function iso(y,m,d){ return y+"-"+(m<10?"0":"")+m+"-"+(d<10?"0":"")+d; }
+
+function bucketsFor(period){
+  var out = [], i, d;
+  if (period === "week"){
+    for (i=6;i>=0;i--){
+      d = new Date(Date.UTC(2026,11,17-i));
+      (function(dt){
+        var key = iso(dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate());
+        out.push({key:key, label:DAY[dt.getUTCDay()]+" "+dt.getUTCDate(),
+          full:DAY[dt.getUTCDay()]+" "+dt.getUTCDate()+" "+MON[dt.getUTCMonth()]+" "+dt.getUTCFullYear(),
+          test:function(s){ return s===key; }});
+      })(d);
+    }
+  } else if (period === "month"){
+    for (i=1;i<=31;i++){
+      (function(day){
+        var key = iso(2026,12,day);
+        out.push({key:key, label:(day===1||day%5===0)?String(day):"",
+          full:day+" Dec 2026",
+          test:function(s){ return s===key; }});
+      })(i);
+    }
+  } else {
+    for (i=6;i<12;i++){
+      (function(m){
+        var key = "2026-"+(m+1<10?"0":"")+(m+1);
+        out.push({key:key, label:MON[m], full:MON[m]+" 2026",
+          test:function(s){ return s.indexOf(key)===0; }});
+      })(i);
+    }
+  }
+  return out;
+}
+var PERIOD_CAP = {
+  week:"total est. cost · 11–17 Dec 2026",
+  month:"total est. cost · Dec 2026",
+  six:"total est. cost · Jul–Dec 2026"
+};
+
+function renderChart(period){
+  var buckets = bucketsFor(period);
+  buckets.forEach(function(b){
+    b.jobs = JOBS.filter(function(j){ return b.test(j.date); });
+    var runs = b.jobs.filter(function(j){ return !j.evalOnly; });
+    b.tickets = runs.reduce(function(s,j){ return s+j.tickets; },0);
+    b.ok = runs.reduce(function(s,j){ return s+j.ok; },0);
+    b.fail = runs.reduce(function(s,j){ return s+j.fail; },0);
+    b.pending = b.jobs.filter(function(j){ return j.status==="wait"; }).length;
+    b.cost = estRange(b.tickets);
+  });
+  var maxT = Math.max.apply(null, buckets.map(function(b){ return b.tickets; }).concat([1]));
+  var periodTickets = buckets.reduce(function(s,b){ return s+b.tickets; },0);
+  var pc = estRange(periodTickets);
+  document.getElementById("period-total").textContent = money(pc[0])+"–"+money(pc[1]);
+  document.getElementById("period-cap").textContent =
+    PERIOD_CAP[period]+" · "+periodTickets.toLocaleString("en-GB")+" tickets";
+
+  var maxCost = maxT*PER_TICKET_HIGH;
+  document.getElementById("grid").innerHTML = [1,0.5,0].map(function(f){
+    return '<div class="gl" style="bottom:'+(f*100)+'%"><span>'+money(maxCost*f)+'</span></div>';
+  }).join("");
+
+  var barsEl = document.getElementById("bars");
+  barsEl.innerHTML = "";
+  document.getElementById("xlabels").innerHTML =
+    buckets.map(function(b){ return "<span>"+b.label+"</span>"; }).join("");
+
+  buckets.forEach(function(b){
+    var col = document.createElement("button");
+    col.className = "col"; col.setAttribute("aria-pressed","false");
+    col.setAttribute("aria-label", b.full+": "+b.jobs.length+" jobs, "+b.tickets+
+      " tickets, estimated cost "+money(b.cost[0])+" to "+money(b.cost[1]));
+    var inner = "";
+    if (b.pending) inner += '<span class="pend"></span>';
+    if (b.tickets > 0){
+      var okH = Math.max(b.ok ? 3 : 0, 170*b.ok/maxT);
+      var failH = b.fail ? Math.max(3, 170*b.fail/maxT) : 0;
+      inner += '<span class="stack">' +
+        (failH ? '<span class="seg-fail" style="height:'+failH+'px"></span>' : "") +
+        '<span class="seg-ok" style="height:'+okH+'px"></span></span>';
+    } else {
+      inner += '<span class="empty"></span>';
+    }
+    col.innerHTML = inner;
+    col.addEventListener("click", function(){
+      var was = bucketFilter === b;
+      barsEl.querySelectorAll(".col").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      var info = document.getElementById("bucket-info");
+      if (was){
+        bucketFilter = null;
+        info.className = "bucket-info"; info.innerHTML = "";
+      } else {
+        bucketFilter = b;
+        col.setAttribute("aria-pressed","true");
+        info.className = "bucket-info show";
+        info.innerHTML = "<b>"+b.full+"</b> · "+b.jobs.length+" job"+(b.jobs.length===1?"":"s")+
+          " · "+b.tickets.toLocaleString("en-GB")+" tickets ("+b.ok+" ok, "+b.fail+" failed"+
+          (b.pending ? ", "+b.pending+" pending" : "")+") · est. cost <b>"+
+          money(b.cost[0])+"–"+money(b.cost[1])+"</b>" +
+          '<button id="bucket-clear">Show all jobs</button>';
+        document.getElementById("bucket-clear").addEventListener("click", function(){
+          bucketFilter = null;
+          barsEl.querySelectorAll(".col").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+          info.className = "bucket-info"; info.innerHTML = "";
+          applyFilters();
+        });
+      }
+      applyFilters();
+    });
+    barsEl.appendChild(col);
+  });
+}
+
+document.querySelectorAll(".seg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".seg button").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    bucketFilter = null;
+    var info = document.getElementById("bucket-info");
+    info.className = "bucket-info"; info.innerHTML = "";
+    applyFilters();
+    renderChart(b.dataset.p);
+  });
+});
+renderChart("week");
+
+document.getElementById("cost-note").textContent =
+  "Actual billed spend is not logged in the repo manifests yet, so this is the recorded estimate: " +
+  "$0.0025–$0.0035 per ticket all-in (routing ≈ $0.00083). At the Week 6 rate of 3,571 tickets/day " +
+  "that projects to about $8.93–$12.50/day, $62–$87/week, $268–$375/month, excluding human time, " +
+  "Cursor and integrations. Check Grok / Cursor usage for the real billed figure. " +
+  "Every recorded job so far falls on 16–17 Dec, so the week, month and 6-month totals " +
+  "currently match; they will separate as new runs land. The golden-set eval is on the " +
+  "timeline below but excluded from cost, as it processed no live tickets.";
+</script>
+</body>
+</html>
