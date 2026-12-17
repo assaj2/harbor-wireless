@@ -267,6 +267,77 @@
     .uc-tools label{margin-left:0}
     .m-stats{grid-template-columns:repeat(2,1fr)}
   }
+
+  /* ---- ticket-format UI (output quality plan) ---- */
+  .ticket-note{color:var(--faint);font-size:12.5px;margin:10px 0 0}
+  .tq-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .tq-filters button{min-height:34px;padding:5px 14px;border-radius:999px;cursor:pointer;
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px}
+  .tq-filters button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+  .tq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tq-card{text-align:left;background:var(--panel2);border:1px solid var(--line);
+    border-left:4px solid var(--violet);border-radius:10px;padding:12px 13px;cursor:pointer;
+    color:var(--ink);font:inherit;display:block;width:100%}
+  .tq-card:hover{border-color:var(--violet)}
+  .tq-card .tq-id{font-family:var(--mono);font-size:12.5px;font-weight:700}
+  .tq-card .tq-head{font-weight:700;font-size:14px;margin:3px 0 2px}
+  .tq-card .tq-desc{color:var(--muted);font-size:13px;margin:0}
+  .tq-card .tq-foot{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tq-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .tq-tag.st-ready{background:var(--green-dim);color:var(--green)}
+  .tq-tag.st-failed{background:var(--red-dim);color:var(--red)}
+  .tq-tag.st-malformed{background:rgba(255,122,184,.16);color:#ff7ab8}
+  .tq-tag.st-risky{background:rgba(255,140,66,.16);color:#ff8c42}
+  .tq-tag.st-protected{background:rgba(139,124,240,.18);color:#b3a6ff}
+  .tq-tag.st-approval{background:var(--amber-dim);color:var(--amber)}
+  .tq-tag.st-duplicate{background:rgba(56,182,201,.14);color:var(--cyan)}
+  .tq-tag.st-pending{background:rgba(56,120,255,.16);color:#7aa8ff}
+  .tq-tag.st-shadow{background:rgba(124,118,163,.18);color:var(--muted)}
+  .tq-card.st-ready{border-left-color:var(--green)}
+  .tq-card.st-failed{border-left-color:var(--red)}
+  .tq-card.st-malformed{border-left-color:#ff7ab8}
+  .tq-card.st-risky{border-left-color:#ff8c42}
+  .tq-card.st-protected{border-left-color:var(--violet)}
+  .tq-card.st-approval{border-left-color:var(--amber)}
+  .tq-card.st-duplicate{border-left-color:var(--cyan)}
+  .tq-card.st-pending{border-left-color:#7aa8ff}
+  .tq-card.st-shadow{border-left-color:#7c76a3}
+  .tq-ill{font-size:11px;color:var(--faint)}
+  .exc-lane{border:1px solid var(--red);border-radius:12px;padding:14px 15px;margin-top:14px;
+    background:rgba(255,92,92,.05)}
+  .exc-lane h3{margin:0 0 4px;font-size:13.5px;color:var(--red)}
+  .exc-lane p{margin:0 0 12px;color:var(--muted);font-size:13px}
+  /* detail sheet */
+  .sheet-back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;
+    align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}
+  .sheet-back.open{display:flex}
+  .sheet{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--violet);
+    border-radius:14px;max-width:640px;width:100%;padding:18px 20px;margin:auto}
+  .sheet.st-ready{border-top-color:var(--green)}
+  .sheet.st-failed{border-top-color:var(--red)}
+  .sheet.st-malformed{border-top-color:#ff7ab8}
+  .sheet.st-risky{border-top-color:#ff8c42}
+  .sheet.st-protected{border-top-color:var(--violet)}
+  .sheet.st-approval{border-top-color:var(--amber)}
+  .sheet.st-duplicate{border-top-color:var(--cyan)}
+  .sheet.st-pending{border-top-color:#7aa8ff}
+  .sheet.st-shadow{border-top-color:#7c76a3}
+  .sheet h2{margin:2px 0 2px;font-size:18px}
+  .sheet .s-id{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .sheet dl{display:grid;grid-template-columns:150px 1fr;gap:7px 12px;margin:14px 0;font-size:13.5px}
+  .sheet dt{color:var(--faint)} .sheet dd{margin:0}
+  .sheet .s-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .sheet .s-actions button,.sheet .s-actions a{min-height:38px;padding:8px 16px;border-radius:999px;
+    cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    font:inherit;font-size:13.5px;text-decoration:none;display:inline-block}
+  .sheet .s-actions .primary{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+  .sheet pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:12px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .sheet pre[hidden]{display:none}
+  @media (max-width:640px){
+    .tq-grid{grid-template-columns:1fr}
+    .sheet dl{grid-template-columns:118px 1fr}
+  }
   @media (max-width:640px){
     .stats{grid-template-columns:1fr 1fr}
     .detail dl{grid-template-columns:104px 1fr}
@@ -392,6 +463,52 @@
       the maximum the fixed script allows: a ticket that fails closed or goes
       suggest-only makes fewer calls, so the real average per call is higher
       than shown. The golden-set eval and the pending nightly run are excluded.</p>
+  </div>
+
+
+  <div class="panel" id="ticket-queue">
+    <h2>Ticket view — click a ticket for the full explanation</h2>
+    <p class="note" style="margin:0 0 12px">Same ticket format as the output quality plan:
+      tag, headline, human-readable description, one clear recommendation, proposed action,
+      evidence, confidence with its reason, and next owner. Colours: green ready, red failed,
+      pink malformed, orange risky, purple protected hold, amber needs approval / send to human,
+      cyan duplicate, blue pending, grey shadow.</p>
+    <div class="tq-filters" role="group" aria-label="Filter tickets">
+      <button data-tq="all" aria-pressed="true">All tickets</button>
+      <button data-tq="ready" aria-pressed="false">Ready</button>
+      <button data-tq="approval" aria-pressed="false">Needs approval</button>
+      <button data-tq="exceptions" aria-pressed="false">Exceptions</button>
+    </div>
+    <div class="tq-grid" id="tq-grid"></div>
+    <div class="exc-lane" id="exceptions-lane">
+      <h3>Exceptions — separate from normal results</h3>
+      <p>Malformed, failed, low-confidence and risky tickets live here, not mixed into the
+        normal approval queue. An entry leaves this lane only when a human records the decision.
+        Source: <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/EXCEPTIONS.md">exceptions/EXCEPTIONS.md</a>
+        (committed locally, awaiting push) and <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/exceptions.json">exceptions.json</a>.</p>
+      <div class="tq-grid" id="exc-grid"></div>
+    </div>
+    <p class="ticket-note">Recorded examples are shown as-is: INC100261, INC-NEW-EXEC-001 and
+      INC-MALFORMED-001. Every other ticket below is labelled
+      <b>Illustrative V1 example</b> — a design mock for the walkthrough, not live project data.
+      Deep link for any ticket: this page + <code>#ticket/&lt;ticket-id-lowercase&gt;</code>,
+      e.g. <code>#ticket/inc-malformed-001</code> — opening that link shows that ticket straight away.</p>
+  </div>
+
+  <div class="sheet-back" id="sheet-back">
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <span class="s-id" id="sheet-id"></span>
+      <h2 id="sheet-title"></h2>
+      <div id="sheet-tags"></div>
+      <dl id="sheet-fields"></dl>
+      <div class="s-actions">
+        <button type="button" id="sheet-json-btn">View as JSON</button>
+        <button type="button" id="sheet-link-btn">Copy deep link</button>
+        <a id="sheet-github" href="#" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        <button type="button" class="primary" id="sheet-close">Close</button>
+      </div>
+      <pre id="sheet-json" hidden></pre>
+    </div>
   </div>
 
   <div class="filters" role="group" aria-label="Filter jobs">
@@ -1208,6 +1325,264 @@ document.getElementById("matrix-rows").innerHTML = MATRIX.map(function(m){
       '</span><small>' + m.status + '</small></span></div>';
 }).join("");
 
+
+/* ---- ticket-format UI (output quality plan) ----
+   Recorded examples as-is; the rest are labelled illustrative V1 examples.
+   Status colours: ready green, failed red, malformed pink, risky orange,
+   protected purple, approval amber, duplicate cyan, pending blue, shadow grey. */
+var TICKETS = [
+ {id:"INC100261", use_case:"status", status:"ready", tag:"STATUS UPDATE",
+  headline:"Status check on INC900000 — it is Resolved",
+  description:"The requester asked for the status of ticket INC900000. The authoritative live status is Resolved.",
+  recommendation:"Reply with the status. Do not close anything.",
+  proposed_action:"reply_with_status", evidence:["live_status=Resolved","source=readonly_cache","PII findings: 0, not quarantined"],
+  confidence:0.93, confidence_reason:"Status rule matched and the live status lookup agreed; Grok assist was not needed.",
+  next_owner:"Human approver (batch review)", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC100261_TRACE.md"},
+ {id:"INC-NEW-EXEC-001", use_case:"status", status:"ready", tag:"STATUS UPDATE",
+  headline:"New ticket, status check on INC900000 — Resolved",
+  description:"Single-ticket run through Agent 2. Same status question as INC100261, answered from the live status lookup.",
+  recommendation:"Reply with the status. Do not close anything.",
+  proposed_action:"reply_with_status", evidence:["live_status=Resolved","Agent 2 webhook run, 16 Dec 12:48 GMT"],
+  confidence:0.93, confidence_reason:"Status rule matched; live status lookup agreed.",
+  next_owner:"Human approver (batch review)", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent2_INBOX-EXEC-NEW2_20261216T124716Z/ACTION_REPORT.md"},
+ {id:"INC-ROUTINE-001", use_case:"routine", status:"ready", tag:"ACTION PLAN",
+  headline:"Routine request — standard step-by-step plan proposed",
+  description:"A routine request with a known fix. The system proposes the standard steps, in order, for a human to approve.",
+  recommendation:"Approve the plan, then run the steps in order.",
+  proposed_action:"propose_routine_plan", evidence:["Matches the routine playbook","No PII found","No protected data involved"],
+  confidence:0.96, confidence_reason:"Routine pattern matches the playbook on every field.",
+  next_owner:"Human approver", illustrative:true, github:null},
+ {id:"INC-ACCESS-001", use_case:"access", status:"approval", tag:"RECOMMENDATION",
+  headline:"Access request — recommend granting, after a human check",
+  description:"An access request for a named system. The system recommends granting it, but access is never granted automatically.",
+  recommendation:"A human checks who asked and what they need, then approves or declines.",
+  proposed_action:"suggest_only", evidence:["Requester and system named","No protected data in the request"],
+  confidence:0.94, confidence_reason:"Access pattern is clear, but the decision is a human one by policy.",
+  next_owner:"Human approver (access)", illustrative:true, github:null},
+ {id:"INC-NEW-001", use_case:"new", status:"approval", tag:"ACTION PLAN",
+  headline:"New request — needs a named owner before anything is done",
+  description:"A new request that does not fit an existing playbook. The system proposes an action plan and a suggested owner.",
+  recommendation:"A human names the owner, then the plan goes ahead.",
+  proposed_action:"propose_action_plan", evidence:["No matching playbook","Request is complete and readable"],
+  confidence:0.88, confidence_reason:"Request is clear, but there is no playbook to score it against.",
+  next_owner:"Human triage lead", illustrative:true, github:null},
+ {id:"INC-COMPLEX-001", use_case:"complex", status:"approval", tag:"ACTION PLAN",
+  headline:"Complex, multi-step request — split it before starting",
+  description:"A multi-step request. The system proposes splitting it into sub-steps, each with its own owner and check.",
+  recommendation:"A human splits it into sub-steps and approves the order.",
+  proposed_action:"propose_action_plan", evidence:["More than one system involved","Overturn is over the 2% limit for this use case"],
+  confidence:0.85, confidence_reason:"Multi-step requests score lower; the plan is a proposal, not a decision.",
+  next_owner:"Human triage lead", illustrative:true, github:null},
+ {id:"INC-OTHER-001", use_case:"other", status:"shadow", tag:"SEND TO HUMAN",
+  headline:"Unclassified request — no category fits yet",
+  description:"The router returned 'other'. Nothing is auto-routed or auto-closed; a human names the intent or adds it to the taxonomy.",
+  recommendation:"A human names the intent. Do not guess a category.",
+  proposed_action:"human_review", evidence:["Router returned 'other'","No playbook matched"],
+  confidence:0.42, confidence_reason:"No category fits, so confidence is low by design.",
+  next_owner:"Human triage lead", illustrative:true, github:null},
+ {id:"INC-DUP-001", use_case:"duplicate", status:"duplicate", tag:"DUPLICATE",
+  headline:"Duplicate of an earlier ticket — link it, do not work it twice",
+  description:"This ticket is a duplicate of an earlier one. The recommendation is to link it to the original and work the original only.",
+  recommendation:"Link to the original ticket and close this one as a duplicate, after a human approves.",
+  proposed_action:"link_duplicate", evidence:["Same subject and requester as the original","Same system and error"],
+  confidence:0.97, confidence_reason:"Duplicate rule matched on subject, requester and system.",
+  next_owner:"Human approver", illustrative:true, github:null},
+ {id:"INC-MALFORMED-001", use_case:"exception", status:"malformed", tag:"FAILED — MALFORMED",
+  headline:"Malformed ticket — created_at is impossible, so it cannot be processed",
+  description:"The ticket's created_at is 2026-06-15T99:99:99+00:00. The pipeline failed at rules_and_action with ValueError: hour must be in 0..23. The batch continued; this ticket alone went to human review.",
+  recommendation:"Fix or discard the malformed created_at, then re-queue this ticket alone. Do not re-run the whole batch.",
+  proposed_action:"human_review", evidence:["created_at='2026-06-15T99:99:99+00:00'","failed_step=rules_and_action","error=ValueError: hour must be in 0..23","batch BATCH-DRYRUN-FAIL25: 24 of 25 ran"],
+  confidence:0.0, confidence_reason:"Not scored — the ticket could not be processed at all.",
+  next_owner:"Human — fix the input, then re-queue", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC-MALFORMED-001_TRACE.md"},
+ {id:"INC-LOWCONF-DEMO", use_case:"exception", status:"approval", tag:"SEND TO HUMAN",
+  headline:"Too vague to act on — ask the requester what they mean",
+  description:"The request is ambiguous: 'Need something regarding the thing from before about access or maybe status of the wifi cafeteria?' The system drafted clarifying questions instead of guessing.",
+  recommendation:"Ask the clarifying questions, then re-triage by hand.",
+  proposed_action:"human_review", evidence:["Router confidence 0.37","Draft clarifying questions in the trace"],
+  confidence:0.37, confidence_reason:"Router confidence is below the threshold, so it goes to a human.",
+  next_owner:"Human — ask the requester", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC-LOWCONF-DEMO_TRACE.md"},
+ {id:"INC100148", use_case:"access", status:"approval", tag:"SEND TO HUMAN",
+  headline:"Low-confidence access request — confirm what is actually being asked",
+  description:"From BATCH-EXEC-500. Router confidence 0.18, so it was not acted on.",
+  recommendation:"Manual triage — confirm what access is actually being asked for.",
+  proposed_action:"human_review", evidence:["Router confidence 0.18","Batch BATCH-EXEC-500"],
+  confidence:0.18, confidence_reason:"Confidence is far below the threshold.",
+  next_owner:"Human triage lead", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
+ {id:"INC100114", use_case:"new", status:"approval", tag:"SEND TO HUMAN",
+  headline:"Low-confidence new request — confirm what is being requested",
+  description:"From BATCH-EXEC-500. Router confidence 0.18, so it was not acted on.",
+  recommendation:"Manual triage — confirm what new thing is being requested.",
+  proposed_action:"human_review", evidence:["Router confidence 0.18","Batch BATCH-EXEC-500"],
+  confidence:0.18, confidence_reason:"Confidence is far below the threshold.",
+  next_owner:"Human triage lead", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
+ {id:"INC100166", use_case:"new", status:"approval", tag:"SEND TO HUMAN",
+  headline:"Low-confidence new request — confirm what is being requested",
+  description:"From BATCH-EXEC-500. Router confidence 0.16, so it was not acted on.",
+  recommendation:"Manual triage — confirm what new thing is being requested.",
+  proposed_action:"human_review", evidence:["Router confidence 0.16","Batch BATCH-EXEC-500"],
+  confidence:0.16, confidence_reason:"Confidence is far below the threshold.",
+  next_owner:"Human triage lead", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
+ {id:"INC100201", use_case:"protected", status:"protected", tag:"PROTECTED HOLD",
+  headline:"Protected ticket — held by policy, a human always decides",
+  description:"From BATCH-EXEC-500. Protected / sensitive ticket. The gate is met, but protected tickets never promote past suggest-only.",
+  recommendation:"A human decides. Never auto-close, never auto-act.",
+  proposed_action:"suggest_only", evidence:["Segment: protected","Batch BATCH-EXEC-500, 20 protected tickets in total"],
+  confidence:0.86, confidence_reason:"Router is confident, but the decision is held by policy, not by score.",
+  next_owner:"Human — protected channel", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
+ {id:"INC100219", use_case:"protected", status:"protected", tag:"PROTECTED HOLD",
+  headline:"Protected ticket — held by policy, a human always decides",
+  description:"From BATCH-EXEC-500. Protected / sensitive ticket, held by policy.",
+  recommendation:"A human decides. Never auto-close, never auto-act.",
+  proposed_action:"suggest_only", evidence:["Segment: protected","Batch BATCH-EXEC-500"],
+  confidence:0.87, confidence_reason:"Router is confident, but the decision is held by policy, not by score.",
+  next_owner:"Human — protected channel", illustrative:false,
+  github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"}
+];
+var STATUS_LABEL = {ready:"READY", failed:"FAILED", malformed:"MALFORMED", risky:"RISKY",
+  protected:"PROTECTED HOLD", approval:"NEEDS APPROVAL", duplicate:"DUPLICATE",
+  pending:"PENDING", shadow:"SHADOW"};
+function ticketJSON(t){
+  return {ticket_id:t.id, use_case:t.use_case, output_tag:t.tag, headline:t.headline,
+    description:t.description, recommendation:t.recommendation,
+    proposed_action:t.proposed_action, evidence:t.evidence,
+    confidence:t.confidence, confidence_reason:t.confidence_reason,
+    next_owner:t.next_owner, illustrative_v1_example:t.illustrative,
+    deep_link:"#ticket/"+t.id.toLowerCase(),
+    github_source:t.github || null};
+}
+function ticketCard(t){
+  return '<button type="button" class="tq-card st-'+t.status+'" data-ticket="'+t.id+'">' +
+    '<span class="tq-id">'+t.id+'</span> ' +
+    '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span>' +
+    '<span class="tq-head" style="display:block">'+t.headline+'</span>' +
+    '<p class="tq-desc">'+t.description+'</p>' +
+    '<span class="tq-foot"><span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>' +
+    '<span style="color:var(--muted);font-size:12.5px">confidence '+(t.confidence*100).toFixed(0)+'%</span>' +
+    (t.illustrative ? '<span class="tq-ill">Illustrative V1 example</span>' : '<span class="tq-ill">Recorded example</span>') +
+    '</span></button>';
+}
+var tqFilter = "all";
+function renderTickets(){
+  var LOWCONF = ["INC100148","INC100114","INC100166"];
+  var isExc = function(t){ return t.use_case === "exception" || t.status === "malformed" ||
+    t.status === "protected" || LOWCONF.indexOf(t.id) !== -1; };
+  var main = TICKETS.filter(function(t){ return !isExc(t); });
+  var exc = TICKETS.filter(isExc);
+  var show = function(t){
+    if (tqFilter === "ready") return t.status === "ready";
+    if (tqFilter === "approval") return t.status === "approval";
+    if (tqFilter === "exceptions") return false;
+    return true;
+  };
+  document.getElementById("tq-grid").innerHTML = main.filter(show).map(ticketCard).join("") ||
+    '<p class="note">No tickets in this selection.</p>';
+  document.getElementById("exc-grid").innerHTML = exc.map(ticketCard).join("");
+  document.getElementById("exceptions-lane").style.display =
+    (tqFilter === "ready" || tqFilter === "approval") ? "none" : "";
+  document.querySelectorAll("[data-ticket]").forEach(function(el){
+    el.addEventListener("click", function(){ openTicket(el.dataset.ticket, true); });
+  });
+}
+document.querySelectorAll("[data-tq]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-tq]").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    tqFilter = b.dataset.tq; renderTickets();
+  });
+});
+renderTickets();
+function openTicket(id, pushHash){
+  var t = null;
+  TICKETS.forEach(function(x){ if (x.id.toLowerCase() === String(id).toLowerCase()) t = x; });
+  if (!t) return false;
+  showTab("monitor");
+  var sheet = document.getElementById("sheet");
+  sheet.className = "sheet st-" + t.status;
+  document.getElementById("sheet-id").textContent = t.id + " · " + t.use_case +
+    (t.illustrative ? " · Illustrative V1 example" : " · Recorded example");
+  document.getElementById("sheet-title").textContent = t.headline;
+  document.getElementById("sheet-tags").innerHTML =
+    '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span> ' +
+    '<span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>';
+  document.getElementById("sheet-fields").innerHTML =
+    "<dt>Description</dt><dd>"+t.description+"</dd>" +
+    "<dt>Recommendation</dt><dd><b>"+t.recommendation+"</b></dd>" +
+    "<dt>Proposed action</dt><dd><code>"+t.proposed_action+"</code></dd>" +
+    "<dt>Evidence</dt><dd>"+t.evidence.join("<br>")+"</dd>" +
+    "<dt>Confidence</dt><dd>"+(t.confidence*100).toFixed(0)+"% — "+t.confidence_reason+"</dd>" +
+    "<dt>Next owner</dt><dd>"+t.next_owner+"</dd>";
+  var pre = document.getElementById("sheet-json");
+  pre.textContent = JSON.stringify(ticketJSON(t), null, 2);
+  pre.hidden = true;
+  document.getElementById("sheet-json-btn").textContent = "View as JSON";
+  var gh = document.getElementById("sheet-github");
+  if (t.github){ gh.href = t.github; gh.style.display = ""; }
+  else { gh.style.display = "none"; }
+  document.getElementById("sheet-back").classList.add("open");
+  if (pushHash){
+    try { history.replaceState(null, "", "#ticket/" + t.id.toLowerCase()); } catch(e){}
+  }
+  return true;
+}
+function closeTicket(){
+  document.getElementById("sheet-back").classList.remove("open");
+  try { history.replaceState(null, "", "#monitor"); } catch(e){}
+}
+document.getElementById("sheet-close").addEventListener("click", closeTicket);
+document.getElementById("sheet-back").addEventListener("click", function(e){
+  if (e.target === this) closeTicket();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeTicket();
+});
+document.getElementById("sheet-json-btn").addEventListener("click", function(){
+  var pre = document.getElementById("sheet-json");
+  pre.hidden = !pre.hidden;
+  this.textContent = pre.hidden ? "View as JSON" : "Hide JSON";
+});
+document.getElementById("sheet-link-btn").addEventListener("click", function(){
+  var link = location.origin + location.pathname + "#ticket/" +
+    document.getElementById("sheet-id").textContent.split(" ")[0].toLowerCase();
+  var btn = this;
+  function done(txt){ btn.textContent = txt; setTimeout(function(){ btn.textContent = "Copy deep link"; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ done("Copied"); }, function(){ done("Link: " + link); });
+  } else { done("Link: " + link); }
+});
+/* Job timeline cards: add a ticket-view link in each job's detail panel. */
+var JOB_TICKET = {"BATCH-GROK25":"INC100261","BATCH-DRYRUN-FAIL25":"INC-MALFORMED-001",
+  "Agent 2":"INC-NEW-EXEC-001","BATCH-EXEC-500":"INC100201","BATCH-PIN-DRY10":"INC-LOWCONF-DEMO"};
+document.querySelectorAll(".job").forEach(function(jobEl){
+  var title = jobEl.querySelector(".title").textContent;
+  var tid = null;
+  Object.keys(JOB_TICKET).forEach(function(k){ if (title.indexOf(k) !== -1) tid = JOB_TICKET[k]; });
+  if (!tid) return;
+  var dl = jobEl.querySelector(".detail dl");
+  if (!dl) return;
+  var dt = document.createElement("dt"); dt.textContent = "Ticket view";
+  var dd = document.createElement("dd");
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = "Open " + tid + " ticket card";
+  b.style.cssText = "min-height:32px;padding:4px 14px;border-radius:999px;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px";
+  b.addEventListener("click", function(){ openTicket(tid, true); });
+  dd.appendChild(b); dl.appendChild(dt); dl.appendChild(dd);
+});
+/* Deep link: #ticket/<id> opens that ticket straight away. */
+function openTicketFromHash(){
+  var m = location.hash.match(/^#ticket\/([a-z0-9-]+)$/i);
+  if (m) openTicket(m[1], false);
+}
+window.addEventListener("hashchange", openTicketFromHash);
+
 /* tab switching */
 function showTab(which, scrollTop){
   ["monitor","evals"].forEach(function(k){
@@ -1229,6 +1604,7 @@ document.querySelectorAll("[data-jump]").forEach(function(b){
   });
 });
 if (location.hash === "#models-evals" || location.hash === "#evals") showTab("evals");
+openTicketFromHash();
 </script>
 </body>
 </html>
