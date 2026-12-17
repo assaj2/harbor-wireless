@@ -1,0 +1,39 @@
+{
+  "batch_id": "INBOX-20261216-152013",
+  "agent": "agent2",
+  "status": "FINISHED",
+  "created_at": "2026-12-16T15:20:13.408899+00:00",
+  "ticket_ids": [
+    "INC100261"
+  ],
+  "ticket_count": 1,
+  "total_tickets": 1,
+  "succeeded_count": 1,
+  "failed_count": 0,
+  "failed_tickets": [],
+  "model_allowlist": "/workspace/config/model_allowlist.json",
+  "model_pins": {
+    "pii_scrub_layer_1": null,
+    "pii_catch_net_layer_1b": "grok-4.1-fast-reasoning",
+    "router_layer_2": "grok-4.3",
+    "triage_layer_3": "synthetic_grok_v1",
+    "automation_runner": "UI-only: Grok 4.7 High Fast"
+  },
+  "reversed": false,
+  "reversal": null,
+  "finished_at": "2026-12-16T15:20:13.538355+00:00",
+  "actions_count": 1,
+  "approval_dir": "/workspace/approval_queue/agent2_INBOX-20261216-152013_20261216T152013Z",
+  "approval_queue_stable": "approval_queue/INBOX-20261216-152013/",
+  "results_csv": "/workspace/reports/triage_results_INBOX-20261216-152013.csv",
+  "auto_merge": false,
+  "trace_index": [
+    {
+      "ticket_id": "INC100261",
+      "trace_path": "demos/traces/INC100261_TRACE.md",
+      "proposed_action": "reply_with_status",
+      "status": "succeeded",
+      "failure": ""
+    }
+  ]
+}
