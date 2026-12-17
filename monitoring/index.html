@@ -86,7 +86,7 @@
   .job-costs{margin-top:4px}
   .job-costs h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
   .jc-head,.jc-row{display:grid;gap:4px 12px;align-items:baseline;
-    grid-template-columns:1fr 70px 92px 104px 118px 118px}
+    grid-template-columns:1fr 70px 92px 104px 118px 118px 132px}
   .jc-head{color:var(--faint);font-size:11.5px;padding:0 0 6px}
   .jc-row{padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
   .jc-head span:not(:first-child),.jc-row span:not(:first-child){
@@ -223,14 +223,13 @@
   .jumpnav button{min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;
     background:var(--panel);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px}
   .jumpnav button:hover{border-color:var(--violet);color:var(--ink)}
-  /* ---- per-ticket breakdown inside the per-job table ---- */
-  .jc-toggle{background:none;border:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;
-    padding:2px 0;text-align:left;min-height:32px}
-  .jc-toggle .chev{display:inline-block;width:16px;color:var(--violet);font-weight:700}
-  .jc-toggle:hover{color:var(--violet)}
-  .jc-breakdown{grid-column:1/-1;background:var(--panel2);border:1px solid var(--line);
-    border-radius:10px;padding:6px 12px 10px;margin:4px 0 6px}
-  .jc-breakdown[hidden]{display:none}
+  /* ---- cost breakdown button + popup (per-ticket breakdown lives in the popup, not in the table) ---- */
+  .jc-cost-btn{min-height:34px;padding:6px 14px;border-radius:999px;cursor:pointer;
+    background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .jc-cost-btn:hover{border-color:var(--violet);color:var(--violet)}
+  #cost-sheet .bd-head,#cost-sheet .bd-row{grid-template-columns:minmax(0,1fr) 76px 132px 132px 56px}
+  #cost-sheet .bd-title{padding-top:2px}
   .bd-title{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;
     letter-spacing:.05em;padding:8px 0 2px}
   .bd-head,.bd-row{display:grid;gap:3px 12px;align-items:baseline;
@@ -303,6 +302,21 @@
   .tq-card.st-pending{border-left-color:#7aa8ff}
   .tq-card.st-shadow{border-left-color:#7c76a3}
   .tq-ill{font-size:11px;color:var(--faint)}
+  /* ---- ticket timeline: same vertical line + dot style as the job timeline below,
+     newest first, top to bottom ---- */
+  .tq-item{position:relative;margin-bottom:10px}
+  .tq-dot{position:absolute;left:-33px;top:16px;width:16px;height:16px;border-radius:50%;
+    border:3px solid var(--bg);background:var(--violet)}
+  .tq-item.st-ready .tq-dot{background:var(--green)}
+  .tq-item.st-failed .tq-dot{background:var(--red)}
+  .tq-item.st-malformed .tq-dot{background:#ff7ab8}
+  .tq-item.st-risky .tq-dot{background:#ff8c42}
+  .tq-item.st-protected .tq-dot{background:var(--violet)}
+  .tq-item.st-approval .tq-dot{background:var(--amber)}
+  .tq-item.st-duplicate .tq-dot{background:var(--cyan)}
+  .tq-item.st-pending .tq-dot{background:#7aa8ff}
+  .tq-item.st-shadow .tq-dot{background:#7c76a3}
+  .tq-when{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
   .exc-lane{border:1px solid var(--red);border-radius:12px;padding:14px 15px;margin-top:14px;
     background:rgba(255,92,92,.05)}
   .exc-lane h3{margin:0 0 4px;font-size:13.5px;color:var(--red)}
@@ -350,6 +364,11 @@
     .jc-row .jname{grid-column:1/-1}
     .jc-row span:not(:first-child){text-align:left;white-space:normal}
     .jc-row span[data-l]::before{content:attr(data-l) " ";color:var(--faint);font-size:11.5px}
+    .jc-row .jc-cost{grid-column:1/-1}
+    #cost-sheet .bd-head{display:none}
+    #cost-sheet .bd-row{grid-template-columns:1fr 1fr}
+    #cost-sheet .bd-row span:not(:first-child){text-align:left;white-space:normal}
+    #cost-sheet .bd-row span[data-l]::before{content:attr(data-l) " ";color:var(--faint);font-size:11.5px}
     .bd-head{display:none}
     .bd-row{grid-template-columns:1fr 1fr}
     .bd-row .bd-name{grid-column:1/-1}
@@ -405,9 +424,9 @@
       </div>
     </div>
     <div class="seg" role="group" aria-label="Time breakdown">
-      <button data-p="week" aria-pressed="true">Week</button>
+      <button data-p="day" aria-pressed="true">Day</button>
+      <button data-p="week" aria-pressed="false">Week</button>
       <button data-p="month" aria-pressed="false">Month</button>
-      <button data-p="six" aria-pressed="false">6 months</button>
     </div>
     <div class="chart">
       <div class="grid" id="grid"></div>
@@ -425,7 +444,7 @@
   </div>
 
   <div class="panel">
-    <h2>Cost per job — expand a row for its per-ticket breakdown</h2>
+    <h2>Cost per job</h2>
     <div class="call-summary">
       <div class="cs"><div class="n" id="pc-per-ticket">—</div>
         <div class="l">estimated cost per ticket, all calls in</div></div>
@@ -447,11 +466,12 @@
     </div>
 
     <div class="job-costs">
-      <h3>Per job: tickets, calls and unit cost — tap ▸ on a job to break its
-        per-ticket cost down by call, inside this table</h3>
+      <h3>Per job: tickets, calls and unit cost — click “Cost breakdown” on a job
+        for its per-ticket breakdown by call, in a popup</h3>
       <div class="jc-head">
         <span>Job</span><span>Tickets</span><span>Max calls</span>
         <span>Est. total</span><span>Per ticket</span><span>Avg per call</span>
+        <span>Cost breakdown</span>
       </div>
       <div id="job-cost-rows"></div>
     </div>
@@ -470,7 +490,8 @@
     <h2>Ticket view — click a ticket for the full explanation</h2>
     <p class="note" style="margin:0 0 12px">Same ticket format as the output quality plan:
       tag, headline, human-readable description, one clear recommendation, proposed action,
-      evidence, confidence with its reason, and next owner. Colours: green ready, red failed,
+      evidence, confidence with its reason, and next owner. A vertical timeline, newest first,
+      top to bottom — same style as the job timeline below. Colours: green ready, red failed,
       pink malformed, orange risky, purple protected hold, amber needs approval / send to human,
       cyan duplicate, blue pending, grey shadow.</p>
     <div class="tq-filters" role="group" aria-label="Filter tickets">
@@ -479,18 +500,20 @@
       <button data-tq="approval" aria-pressed="false">Needs approval</button>
       <button data-tq="exceptions" aria-pressed="false">Exceptions</button>
     </div>
-    <div class="tq-grid" id="tq-grid"></div>
+    <div class="tl" id="tq-grid"></div>
     <div class="exc-lane" id="exceptions-lane">
       <h3>Exceptions — separate from normal results</h3>
       <p>Malformed, failed, low-confidence and risky tickets live here, not mixed into the
         normal approval queue. An entry leaves this lane only when a human records the decision.
         Source: <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/EXCEPTIONS.md">exceptions/EXCEPTIONS.md</a>
-        (committed locally, awaiting push) and <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/exceptions.json">exceptions.json</a>.</p>
-      <div class="tq-grid" id="exc-grid"></div>
+        and <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/exceptions.json">exceptions.json</a>.</p>
+      <div class="tl" id="exc-grid"></div>
     </div>
     <p class="ticket-note">Recorded examples are shown as-is: INC100261, INC-NEW-EXEC-001 and
       INC-MALFORMED-001. Every other ticket below is labelled
       <b>Illustrative V1 example</b> — a design mock for the walkthrough, not live project data.
+      Tickets are ordered newest first, top to bottom; illustrative examples have no recorded
+      time, so they sit at the end of the timeline.
       Deep link for any ticket: this page + <code>#ticket/&lt;ticket-id-lowercase&gt;</code>,
       e.g. <code>#ticket/inc-malformed-001</code> — opening that link shows that ticket straight away.</p>
   </div>
@@ -508,6 +531,24 @@
         <button type="button" class="primary" id="sheet-close">Close</button>
       </div>
       <pre id="sheet-json" hidden></pre>
+    </div>
+  </div>
+
+  <div class="sheet-back" id="cost-back">
+    <div class="sheet" id="cost-sheet" role="dialog" aria-modal="true" aria-labelledby="cost-title">
+      <span class="s-id" id="cost-id"></span>
+      <h2 id="cost-title"></h2>
+      <div id="cost-body"></div>
+      <p class="note">Only the router call is priced separately in the repo
+        (≈ $0.00083/ticket). The manifests do not log tokens per call yet, so the
+        PII catch-net and triage calls are shown as one combined remainder
+        ($0.00167–$0.00267/ticket) rather than a made-up split. Call counts are
+        the maximum the fixed script allows: a ticket that fails closed or goes
+        suggest-only makes fewer calls, so the real average per call is higher
+        than shown.</p>
+      <div class="s-actions">
+        <button type="button" class="primary" id="cost-close">Close</button>
+      </div>
     </div>
   </div>
 
@@ -860,8 +901,52 @@ var routerShare = 100*ROUTER_PER_TICKET/((PER_TICKET_LOW+PER_TICKET_HIGH)/2);
 document.getElementById("pc-bar-router").style.width = routerShare+"%";
 document.getElementById("pc-bar-other").style.width = (100-routerShare)+"%";
 
-/* Per-ticket breakdown lives INSIDE the per-job table: each job row expands
-   to sub-rows breaking that job's per-ticket cost down by call. */
+/* Per-ticket breakdown lives in a popup: each job row has a "Cost breakdown"
+   button that opens that job's breakdown by call. No inline expanding rows. */
+var COST_JOBS = [];
+function jobCostRow(name, t, isTotal, url){
+  var c = estRange(t);
+  var idx = COST_JOBS.length;
+  COST_JOBS.push({name:name, tickets:t});
+  return '<div class="jc-row' + (isTotal ? " total" : "") + '">' +
+    '<span class="jname">' + name +
+      (url ? ' <a href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name +
+        ' task file on GitHub">↗</a>' : "") + '</span>' +
+    '<span data-l="Tickets">' + t.toLocaleString("en-GB") + '</span>' +
+    '<span data-l="Max calls">' + (t*MAX_CALLS_PER_TICKET).toLocaleString("en-GB") + '</span>' +
+    '<span data-l="Est. total">' + money(c[0]) + '–' + money(c[1]) + '</span>' +
+    '<span data-l="Per ticket">' + unitRange(PER_TICKET_LOW, PER_TICKET_HIGH) + '</span>' +
+    '<span data-l="Avg per call">' +
+      unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET, PER_TICKET_HIGH/MAX_CALLS_PER_TICKET) +
+    '</span>' +
+    '<span class="jc-cost"><button type="button" class="jc-cost-btn" data-cost="' + idx + '">' +
+      'Cost breakdown</button></span></div>';
+}
+document.getElementById("job-cost-rows").innerHTML =
+  runJobs.filter(function(j){ return j.tickets > 0; })
+    .map(function(j){
+      return jobCostRow(j.title.split(" — ")[0], j.tickets, false, j.url);
+    }).join("") +
+  jobCostRow("All recorded jobs", tickets, true, null);
+function openCost(idx){
+  var job = COST_JOBS[idx];
+  if (!job) return;
+  document.getElementById("cost-id").textContent = job.name + " · " +
+    job.tickets.toLocaleString("en-GB") + " tickets";
+  document.getElementById("cost-title").textContent = "Cost breakdown — " + job.name;
+  document.getElementById("cost-body").innerHTML = breakdownRows(job.name, job.tickets);
+  document.getElementById("cost-back").classList.add("open");
+}
+function closeCost(){
+  document.getElementById("cost-back").classList.remove("open");
+}
+document.querySelectorAll(".jc-cost-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){ openCost(+btn.dataset.cost); });
+});
+document.getElementById("cost-close").addEventListener("click", closeCost);
+document.getElementById("cost-back").addEventListener("click", function(e){
+  if (e.target === this) closeCost();
+});
 function totalFmt(v){ return v < 0.01 ? unit(v) : money(v); }
 function totalRange(lo, hi){ return totalFmt(lo) + "–" + totalFmt(hi); }
 function breakdownRows(name, t){
@@ -901,47 +986,14 @@ function breakdownRows(name, t){
         '<span data-l="Share">' + r.share + '</span></div>';
     }).join("");
 }
-function jobCostRow(name, t, isTotal, url, expanded){
-  var c = estRange(t);
-  return '<div class="jc-row' + (isTotal ? " total" : "") + '">' +
-    '<span class="jname"><button type="button" class="jc-toggle" aria-expanded="' +
-      (expanded ? "true" : "false") + '" aria-label="Toggle per-ticket breakdown for ' + name + '">' +
-      '<span class="chev">' + (expanded ? "▾" : "▸") + '</span>' + name + '</button>' +
-      (url ? ' <a href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name +
-        ' task file on GitHub">↗</a>' : "") + '</span>' +
-    '<span data-l="Tickets">' + t.toLocaleString("en-GB") + '</span>' +
-    '<span data-l="Max calls">' + (t*MAX_CALLS_PER_TICKET).toLocaleString("en-GB") + '</span>' +
-    '<span data-l="Est. total">' + money(c[0]) + '–' + money(c[1]) + '</span>' +
-    '<span data-l="Per ticket">' + unitRange(PER_TICKET_LOW, PER_TICKET_HIGH) + '</span>' +
-    '<span data-l="Avg per call">' +
-      unitRange(PER_TICKET_LOW/MAX_CALLS_PER_TICKET, PER_TICKET_HIGH/MAX_CALLS_PER_TICKET) +
-    '</span>' +
-    '<div class="jc-breakdown"' + (expanded ? "" : " hidden") + '>' +
-      breakdownRows(name, t) + '</div></div>';
-}
-document.getElementById("job-cost-rows").innerHTML =
-  runJobs.filter(function(j){ return j.tickets > 0; })
-    .map(function(j, i){
-      return jobCostRow(j.title.split(" — ")[0], j.tickets, false, j.url, i === 0);
-    }).join("") +
-  jobCostRow("All recorded jobs", tickets, true, null, false);
-document.querySelectorAll(".jc-toggle").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var bd = btn.closest(".jc-row").querySelector(".jc-breakdown");
-    var open = bd.hidden;
-    bd.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.querySelector(".chev").textContent = open ? "▾" : "▸";
-  });
-});
-
 var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function iso(y,m,d){ return y+"-"+(m<10?"0":"")+m+"-"+(d<10?"0":"")+d; }
 
 function bucketsFor(period){
   var out = [], i, d;
-  if (period === "week"){
+  if (period === "day"){
+    /* Day: one bar per day, last 7 days (11–17 Dec 2026). */
     for (i=6;i>=0;i--){
       d = new Date(Date.UTC(2026,11,17-i));
       (function(dt){
@@ -951,16 +1003,18 @@ function bucketsFor(period){
           test:function(s){ return s===key; }});
       })(d);
     }
-  } else if (period === "month"){
-    for (i=1;i<=31;i++){
-      (function(day){
-        var key = iso(2026,12,day);
-        out.push({key:key, label:(day===1||day%5===0)?String(day):"",
-          full:day+" Dec 2026",
-          test:function(s){ return s===key; }});
-      })(i);
-    }
+  } else if (period === "week"){
+    /* Week: one bar per week, last 4 weeks (23 Nov–20 Dec 2026). */
+    [["2026-11-23","2026-11-29","23–29 Nov"],["2026-11-30","2026-12-06","30 Nov–6 Dec"],
+     ["2026-12-07","2026-12-13","7–13 Dec"],["2026-12-14","2026-12-20","14–20 Dec"]]
+    .forEach(function(w){
+      (function(lo, hi, label){
+        out.push({key:lo, label:label, full:label+" 2026",
+          test:function(s){ return s>=lo && s<=hi; }});
+      })(w[0], w[1], w[2]);
+    });
   } else {
+    /* Month: one bar per month, Jul–Dec 2026. */
     for (i=6;i<12;i++){
       (function(m){
         var key = "2026-"+(m+1<10?"0":"")+(m+1);
@@ -972,9 +1026,9 @@ function bucketsFor(period){
   return out;
 }
 var PERIOD_CAP = {
-  week:"total est. cost · 11–17 Dec 2026",
-  month:"total est. cost · Dec 2026",
-  six:"total est. cost · Jul–Dec 2026"
+  day:"total est. cost · 11–17 Dec 2026",
+  week:"total est. cost · 23 Nov–20 Dec 2026",
+  month:"total est. cost · Jul–Dec 2026"
 };
 
 function renderChart(period){
@@ -1063,14 +1117,14 @@ document.querySelectorAll(".seg button[data-p]").forEach(function(b){
     renderChart(b.dataset.p);
   });
 });
-renderChart("week");
+renderChart("day");
 
 document.getElementById("cost-note").textContent =
   "Actual billed spend is not logged in the repo manifests yet, so this is the recorded estimate: " +
   "$0.0025–$0.0035 per ticket all-in (routing ≈ $0.00083). At the Week 6 rate of 3,571 tickets/day " +
   "that projects to about $8.93–$12.50/day, $62–$87/week, $268–$375/month, excluding human time, " +
   "Cursor and integrations. Check Grok / Cursor usage for the real billed figure. " +
-  "Every recorded job so far falls on 16–17 Dec, so the week, month and 6-month totals " +
+  "Every recorded job so far falls on 16–17 Dec, so the day, week and month totals " +
   "currently match; they will separate as new runs land. The golden-set eval is on the " +
   "timeline below but excluded from cost, as it processed no live tickets.";
 
@@ -1458,16 +1512,42 @@ function ticketJSON(t){
     deep_link:"#ticket/"+t.id.toLowerCase(),
     github_source:t.github || null};
 }
+/* Recorded run times for the timeline, from the repo evidence (manifests / traces).
+   Illustrative V1 examples have no recorded time and sit at the end, newest first. */
+var TICKET_WHEN = {
+ "INC100261":{when:"Wed 16 Dec · 15:12 GMT", ts:"2026-12-16T15:12"},
+ "INC-NEW-EXEC-001":{when:"Wed 16 Dec · 12:48 GMT", ts:"2026-12-16T12:48"},
+ "INC100148":{when:"Wed 16 Dec · 12:46 GMT", ts:"2026-12-16T12:46"},
+ "INC100114":{when:"Wed 16 Dec · 12:46 GMT", ts:"2026-12-16T12:46"},
+ "INC100166":{when:"Wed 16 Dec · 12:46 GMT", ts:"2026-12-16T12:46"},
+ "INC100201":{when:"Wed 16 Dec · 12:46 GMT", ts:"2026-12-16T12:46"},
+ "INC100219":{when:"Wed 16 Dec · 12:46 GMT", ts:"2026-12-16T12:46"},
+ "INC-LOWCONF-DEMO":{when:"Wed 16 Dec", ts:"2026-12-16T00:00"},
+ "INC-MALFORMED-001":{when:"Thu 17 Dec · 16:31 GMT", ts:"2026-12-17T16:31"}
+};
+function ticketTime(t){
+  return TICKET_WHEN[t.id] || {when:"No recorded time", ts:null};
+}
+function byTimeDesc(a, b){
+  var ta = ticketTime(a).ts, tb = ticketTime(b).ts;
+  if (!ta && !tb) return 0;
+  if (!ta) return 1;
+  if (!tb) return -1;
+  return ta < tb ? 1 : (ta > tb ? -1 : 0);
+}
 function ticketCard(t){
-  return '<button type="button" class="tq-card st-'+t.status+'" data-ticket="'+t.id+'">' +
+  var w = ticketTime(t);
+  return '<div class="tq-item st-'+t.status+'"><span class="tq-dot" aria-hidden="true"></span>' +
+    '<button type="button" class="tq-card st-'+t.status+'" data-ticket="'+t.id+'">' +
     '<span class="tq-id">'+t.id+'</span> ' +
     '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span>' +
+    '<span class="tq-when" style="float:right">'+w.when+'</span>' +
     '<span class="tq-head" style="display:block">'+t.headline+'</span>' +
     '<p class="tq-desc">'+t.description+'</p>' +
     '<span class="tq-foot"><span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>' +
     '<span style="color:var(--muted);font-size:12.5px">confidence '+(t.confidence*100).toFixed(0)+'%</span>' +
     (t.illustrative ? '<span class="tq-ill">Illustrative V1 example</span>' : '<span class="tq-ill">Recorded example</span>') +
-    '</span></button>';
+    '</span></button></div>';
 }
 var tqFilter = "all";
 function renderTickets(){
@@ -1482,9 +1562,9 @@ function renderTickets(){
     if (tqFilter === "exceptions") return false;
     return true;
   };
-  document.getElementById("tq-grid").innerHTML = main.filter(show).map(ticketCard).join("") ||
+  document.getElementById("tq-grid").innerHTML = main.filter(show).sort(byTimeDesc).map(ticketCard).join("") ||
     '<p class="note">No tickets in this selection.</p>';
-  document.getElementById("exc-grid").innerHTML = exc.map(ticketCard).join("");
+  document.getElementById("exc-grid").innerHTML = exc.sort(byTimeDesc).map(ticketCard).join("");
   document.getElementById("exceptions-lane").style.display =
     (tqFilter === "ready" || tqFilter === "approval") ? "none" : "";
   document.querySelectorAll("[data-ticket]").forEach(function(el){
@@ -1542,7 +1622,7 @@ document.getElementById("sheet-back").addEventListener("click", function(e){
   if (e.target === this) closeTicket();
 });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape") closeTicket();
+  if (e.key === "Escape"){ closeTicket(); closeCost(); }
 });
 document.getElementById("sheet-json-btn").addEventListener("click", function(){
   var pre = document.getElementById("sheet-json");
