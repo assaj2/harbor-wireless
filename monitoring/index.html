@@ -208,6 +208,30 @@
   .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
   .bar .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;border-radius:2px}
   .gate .g-cap{color:var(--faint);font-size:11.5px}
+  /* ---- output quality panel (top of Technical monitoring) ---- */
+  .quality-verdict{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+    background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:12px}
+  .quality-verdict .qv-badge{font-size:22px;font-weight:800;letter-spacing:.04em;
+    padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .qv-badge.review{background:var(--amber-dim);color:var(--amber)}
+  .qv-badge.pass{background:var(--green-dim);color:var(--green)}
+  .qv-badge.fail{background:var(--red-dim);color:var(--red)}
+  .quality-verdict .qv-reason{font-size:14px;color:var(--ink);flex:1;min-width:220px}
+  .quality-verdict .qv-reason small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+  .q-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .q-check{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .q-check .qc-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .q-check .qc-name{font-weight:700;font-size:13.5px}
+  .q-check .qc-val{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .q-check .qc-bar{color:var(--faint);font-size:12px;margin-top:2px}
+  .q-check .qc-src{color:var(--faint);font-size:11.5px;margin-top:6px;line-height:1.45}
+  .q-check .qc-src b{color:var(--muted)}
+  .q-table{width:100%;border-collapse:collapse;font-size:13px}
+  .q-table th,.q-table td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .q-table th{color:var(--faint);font-size:11.5px;border-top:none}
+  .q-table td:first-child{white-space:normal;font-weight:600}
+  @media (max-width:760px){.q-checks{grid-template-columns:1fr}}
   .uc-meta{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:10px}
   .uc-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
   .uc-next{margin-top:10px;background:var(--panel2);border:1px solid var(--line);
@@ -618,6 +642,21 @@
       <span class="v1-tag">Illustrative V1 values</span>
       <span style="color:var(--faint)">— design mock for the walkthrough, not linked to live project data.</span></p>
 
+
+    <div class="panel" id="eval-quality">
+      <h2>Output quality — is it good enough?</h2>
+      <div class="quality-verdict" id="quality-verdict" aria-live="polite"></div>
+      <div class="q-checks" id="quality-checks"></div>
+      <h3 style="font-size:12px;margin:2px 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Per use case — own gate, own verdict</h3>
+      <div style="overflow-x:auto">
+      <table class="q-table" aria-label="Per use case quality against the promotion gate">
+        <thead><tr><th>Use case</th><th>Precision <span style="font-weight:400">(illustrative)</span></th><th>Overturn <span style="font-weight:400">(illustrative)</span></th><th>Gate &gt;95% / &lt;2%</th><th>Status</th><th>Eval set</th></tr></thead>
+        <tbody id="quality-table"></tbody>
+      </table>
+      </div>
+      <p class="note"><b style="color:var(--ink)">How to read this:</b> quality is high enough only when precision is at least 95% <b>and</b> overturn is under 2% <b>and</b> that use case's own gate passes <b>and</b> low-confidence and exception tickets are cleared by a human. A single 100% on the synthetic golden set is not enough on its own — it is templated data, and the per-use-case evals below still fail the gate for access, complex and Other. Recorded checks (golden 104, BATCH-EXEC-500, BATCH-GROK25, BATCH-DRYRUN-FAIL25) are labelled Recorded; per-use-case precision and overturn below are the tab's Illustrative V1 values, not measured production scores.</p>
+    </div>
+
     <div class="stats">
       <div class="stat"><div class="n">2 / 7</div><div class="l">Use cases promoted</div>
         <div class="s">auto-propose, approval packet still required</div></div>
@@ -630,6 +669,7 @@
     </div>
 
     <nav class="jumpnav" aria-label="Models and evals sections">
+      <button type="button" data-jump="eval-quality">Output quality</button>
       <button type="button" data-jump="eval-matrix">Model × use case matrix</button>
       <button type="button" data-jump="eval-pipeline">Promotion pipeline</button>
       <button type="button" data-jump="eval-usecases">Per use case evals</button>
@@ -1601,6 +1641,69 @@ document.querySelectorAll("[data-uf]").forEach(function(b){
 document.getElementById("uc-sort").addEventListener("change", function(){
   ucSort = this.value; renderUseCases();
 });
+
+/* ---- Output quality panel: verdict computed from the per-use-case gates ---- */
+/* Recorded values only: golden 104 (reports/eval_metrics.json, Grok 4.3),
+   BATCH-EXEC-500 (511 actions, 0 FAILED), BATCH-GROK25 (25/25),
+   BATCH-DRYRUN-FAIL25 (1 deliberate failure), exceptions/exceptions.json.
+   Per-use-case precision/overturn are the tab's Illustrative V1 values. */
+var QUALITY_CHECKS = [
+ {name:"Golden-set precision", value:"100%", bar:"Gate: above 95% · n = 104, all 7 segments 1.0",
+  verdict:"pass", verdictLabel:"PASS",
+  src:"<b>Recorded</b> — reports/eval_metrics.json, Grok 4.3. Synthetic, templated data: a perfect score here is inflated, not a production claim."},
+ {name:"Golden-set overturn", value:"0% · 0 of 35", bar:"Gate: below 2% · 35 reviewed, 0 overturned",
+  verdict:"pass", verdictLabel:"PASS",
+  src:"<b>Recorded</b> — reports/eval_metrics.json. Same synthetic caveat: 0% overturn on templated data does not prove 0% in production."},
+ {name:"Low-confidence / human review", value:"3 of 500 · 0.6%", bar:"Bar: every low-confidence ticket goes to a human, none auto-acted",
+  verdict:"pass", verdictLabel:"PASS",
+  src:"<b>Recorded</b> — BATCH-EXEC-500: INC100148 access 0.18, INC100114 new 0.18, INC100166 new 0.16, all human_review. Plus INC-LOWCONF-DEMO 0.37, human_review."},
+ {name:"Malformed / failed", value:"1 failed · batch continued", bar:"Bar: one bad ticket fails alone, never the whole batch",
+  verdict:"pass", verdictLabel:"PASS",
+  src:"<b>Recorded</b> — BATCH-DRYRUN-FAIL25: INC-MALFORMED-001, ValueError hour must be in 0..23, 24 of 25 ran, human_review. 0 FAILED actions in BATCH-EXEC-500 (511) and BATCH-GROK25 (25). Deliberate test, not a live failure."},
+ {name:"Protected / risky handling", value:"20 of 20 suggest-only", bar:"Bar: protected tickets never auto-close, never auto-act",
+  verdict:"pass", verdictLabel:"PASS",
+  src:"<b>Recorded</b> — BATCH-EXEC-500: 20 protected tickets, all suggest_only (e.g. INC100201 0.86, INC100219 0.87). PII quarantine bucket empty in the committed batches."},
+ {name:"Confidence — average", value:"No average recorded", bar:"Bar: no average is claimed, because none is recorded",
+  verdict:"review", verdictLabel:"NO AVERAGE",
+  src:"<b>Recorded examples only</b> — INC100261 0.93, INC100201 0.86, INC100219 0.87, low-confidence 0.16–0.18. Manifests do not log an average confidence, so this panel does not invent one."}
+];
+function renderQuality(){
+  var passing = USECASES.filter(function(u){ return u.precision>95 && u.overturn<2; });
+  var failing = USECASES.filter(function(u){ return !(u.precision>95 && u.overturn<2); });
+  var allSafetyPass = QUALITY_CHECKS.filter(function(c){ return c.verdict==="pass"; }).length === 5;
+  var verdict, cls, reason;
+  if (passing.length === USECASES.length && allSafetyPass){
+    verdict = "PASS"; cls = "pass";
+    reason = "All " + USECASES.length + " use cases pass both gates and every recorded safety check passes.";
+  } else if (passing.length === 0){
+    verdict = "FAIL"; cls = "fail";
+    reason = "No use case passes both gates — output is not good enough yet.";
+  } else {
+    verdict = "REVIEW"; cls = "review";
+    reason = passing.length + " of " + USECASES.length + " use cases pass both gates; " +
+      failing.map(function(u){ return u.name; }).join(", ") + " do not. " +
+      "The golden 100% is synthetic, so it cannot override those failures.";
+  }
+  document.getElementById("quality-verdict").innerHTML =
+    '<span class="qv-badge ' + cls + '">' + verdict + '</span>' +
+    '<span class="qv-reason">' + reason +
+    '<small>Computed from the per-use-case gates below (precision &gt;95% and overturn &lt;2% each) plus the recorded safety checks. ' +
+    'Passing both gates: ' + passing.map(function(u){ return u.name; }).join(", ") + '.</small></span>';
+  document.getElementById("quality-checks").innerHTML = QUALITY_CHECKS.map(function(c){
+    return '<div class="q-check"><div class="qc-top"><span class="qc-name">' + c.name + '</span>' +
+      '<span class="qc-val">' + c.value + ' <span class="' + (c.verdict==="pass"?"pass":"miss") + '">' + c.verdictLabel + '</span></span></div>' +
+      '<div class="qc-bar">' + c.bar + '</div><div class="qc-src">' + c.src + '</div></div>';
+  }).join("");
+  document.getElementById("quality-table").innerHTML = USECASES.map(function(u){
+    var gatePass = u.precision>95 && u.overturn<2;
+    return '<tr><td>' + u.name + '</td><td>' + u.precision.toFixed(1) + '%</td><td>' +
+      u.overturn.toFixed(1) + '%</td><td><span class="' + (gatePass?"pass":"miss") + '">' +
+      (gatePass?"PASS":"MISS") + '</span></td><td><span class="pill ' + u.state + '">' +
+      STATE_LABEL[u.state] + '</span></td><td>' + u.evalN + ' tickets</td></tr>';
+  }).join("");
+}
+renderQuality();
+
 renderUseCases();
 
 document.getElementById("pipe").innerHTML = STAGES.map(function(st,i){
