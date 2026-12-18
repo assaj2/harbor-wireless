@@ -1,11 +1,11 @@
 """Grok 4.3 Layer-2 segment router — structured JSON, fixed taxonomy.
 
-Alex-approved 16 Dec 2026: replaces DistilBERT for routing.
+Alex-approved 16 Dec 2026.
 Layer 1 deterministic rules still run first (in triage_engine).
 This module is Layer 2 only: one category per ticket from SEGMENTS,
 structured JSON output, model id exactly `grok-4.3`.
 
-No DistilBERT call path. No silent fallback to another model.
+No silent fallback to another model.
 If XAI_API_KEY is set, calls the xAI chat API; otherwise uses the
 synthetic structured router (same pattern as Layer 1b / Layer 3 stubs)
 and still reports model=`grok-4.3`.
@@ -343,7 +343,7 @@ class GrokRouter:
         return results
 
 
-# Back-compat alias name used nowhere for DistilBERT — kept so imports of "router" stay clear
+# Back-compat alias — kept so imports of "router" stay clear
 SegmentRouter = GrokRouter
 
 
