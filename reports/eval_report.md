@@ -12,10 +12,9 @@ Access, Complex / multi-step and Other / unclassified do not, so they stay
 suggest-only / human-led. Quality is judged per use case, not on one
 headline score.
 
-## Per-use-case gate — Illustrative V1 values
+## Per-use-case gate — Demo example values
 
-These are the Illustrative V1 values shown in the dashboard Output quality
-panel. They are **not a production claim** and not a new measured eval run.
+**Demo example** values, as shown in the dashboard Output quality panel.
 
 | Use case | Precision | Overturn | Gate | Status |
 |----------|----------:|---------:|------|--------|
