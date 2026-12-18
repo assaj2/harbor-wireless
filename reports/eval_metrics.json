@@ -2,7 +2,7 @@
   "generated_at": "2026-12-16T15:12:41.249757+00:00",
   "router_backend": "grok-4.3",
   "router_model": "grok-4.3",
-  "router_note": "Grok 4.3 structured JSON router (DistilBERT retired 2026-12-16)",
+  "router_note": "Grok 4.3 structured JSON router",
   "golden_n": 104,
   "precision_gate": 0.95,
   "overturn_gate": 0.02,
@@ -138,10 +138,5 @@
     "access",
     "other",
     "protected"
-  ],
-  "prior_distilbert_reference_DO_NOT_REUSE": {
-    "note": "Historical DistilBERT slide figures \u2014 not Grok results",
-    "promote_precision": 0.8723,
-    "overturn": 0.0192
-  }
+  ]
 }
