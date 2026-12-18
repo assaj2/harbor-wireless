@@ -172,7 +172,7 @@
   .chip:hover{border-color:var(--violet)}
   .chip .dot2{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
   .chip small{display:block;color:var(--faint);font-size:11px;margin-left:15px}
-  .chip.demoted{border-color:var(--red)} .chip.held{border-color:var(--amber)}
+  .chip.demoted{border-color:var(--red)}
   .uc-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
   .uc-tools .filters{margin:0}
   .uc-tools label{color:var(--muted);font-size:13px;margin-left:auto}
@@ -189,7 +189,6 @@
   .pill.suggest{background:var(--amber-dim);color:var(--amber)}
   .pill.shadow{background:rgba(56,182,201,.14);color:var(--cyan)}
   .pill.demoted{background:var(--red-dim);color:var(--red)}
-  .pill.held{background:var(--amber-dim);color:var(--amber)}
   .stepper{display:flex;align-items:flex-start;margin:14px 0 4px}
   .stepper .stp{flex:1;text-align:center;position:relative;color:var(--faint);font-size:11px;line-height:1.3}
   .stepper .stp::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:2px;background:var(--line)}
@@ -1685,7 +1684,7 @@ var STAGES = [
  {name:"3 · Next steps suggestion", desc:"System suggests the next steps. A human chooses and executes."},
  {name:"4 · Automated action", desc:"Approved actions run automatically. Still gated per use case."}
 ];
-/* step: 1-4 current stage. state: promoted|review|suggest|shadow|demoted|held */
+/* step: 1-4 current stage. state: promoted|review|suggest|shadow|demoted */
 var USECASES = [
  {id:"status", name:"Status questions", segment:"status", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:98.6, overturn:0.4, evalN:412, readiness:100,
@@ -1707,19 +1706,19 @@ var USECASES = [
   model:"Grok 4.3 router + triage", precision:93.8, overturn:2.6, evalN:231, readiness:68,
   trend:"-0.4 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
   next:"<b>Next:</b> shadowing for now. Overturn is over the 2% limit; splitting multi-step tickets into sub-steps before re-evaluating."},
- {id:"protected", name:"Protected / sensitive", segment:"protected", step:1, state:"held",
+ {id:"protected", name:"Protected / sensitive", segment:"protected", step:1, state:"shadow",
   model:"Grok 4.3 router + human", precision:99.1, overturn:0.2, evalN:188, readiness:100,
   trend:"flat, at ceiling", lastEval:"16 Dec", nextEval:"23 Dec",
-  next:"<b>Held in shadowing by policy:</b> gate is met, but protected tickets start in shadowing and stay there. A human always decides."},
+  next:"<b>Next:</b> shadowing for now. Held by policy: gate is met, but protected tickets start in shadowing and stay there. A human always decides."},
  {id:"other", name:"Other / unclassified", segment:"other", step:1, state:"shadow",
   model:"Grok 4.3 router (shadowing)", precision:89.2, overturn:4.8, evalN:340, readiness:41,
   trend:"-3.6 pts, back to shadowing 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
   next:"<b>Shadowing:</b> overturn spiked to 4.8% on 14 Dec. Stays in shadowing until two consecutive evals pass; new clusters get split into named use cases first."}
 ];
 var STATE_LABEL = {promoted:"PROMOTED", review:"GATE REVIEW", suggest:"SUGGEST-ONLY",
-  shadow:"SHADOWING", demoted:"DEMOTED", held:"HELD BY POLICY"};
+  shadow:"SHADOWING", demoted:"DEMOTED"};
 var STATE_COLOR = {promoted:"var(--green)", review:"#b3a6ff", suggest:"var(--amber)",
-  shadow:"var(--cyan)", demoted:"var(--red)", held:"var(--amber)"};
+  shadow:"var(--cyan)", demoted:"var(--red)"};
 
 function gateBar(label, value, gate, pass, scaleMax, cap){
   var pct = Math.min(100, 100*value/scaleMax), mark = 100*gate/scaleMax;
@@ -1740,7 +1739,7 @@ function stepper(u){
 }
 function ucCard(u){
   var readyColor = u.state==="demoted" ? "var(--red)" :
-    (u.readiness>=100 && u.state!=="held" ? "var(--green)" : "var(--violet)");
+    (u.readiness>=100 ? "var(--green)" : "var(--violet)");
   return '<article class="uc" id="uc-'+u.id+'">' +
     '<div class="uc-top"><span><span class="uc-name">'+u.name+'</span> ' +
     '<span class="uc-model">segment: '+u.segment+' · '+u.model+'</span></span>' +
@@ -1752,7 +1751,7 @@ function ucCard(u){
     '</div>' +
     '<div class="readiness"><span>Progress to promotion</span><span class="bar">' +
       '<span class="fill" style="width:'+u.readiness+'%;background:'+readyColor+'"></span></span>' +
-      '<b>'+(u.state==="held" ? "gate met · policy hold" : u.readiness+"%")+'</b></div>' +
+      '<b>'+u.readiness+'%</b></div>' +
     '<div class="uc-meta"><span>Eval set <b>'+u.evalN+' tickets</b></span>' +
       '<span>Trend <b>'+u.trend+'</b></span><span>Last eval <b>'+u.lastEval+'</b></span>' +
       '<span>Next eval <b>'+u.nextEval+'</b></span></div>' +
@@ -1762,7 +1761,7 @@ var ucFilter = "all", ucSort = "readiness";
 function renderUseCases(){
   var list = USECASES.filter(function(u){
     if (ucFilter==="suggest") return u.state==="suggest";
-    if (ucFilter==="shadow") return u.state==="shadow" || u.state==="demoted" || u.state==="held";
+    if (ucFilter==="shadow") return u.state==="shadow" || u.state==="demoted";
     return true;
   }).slice();
   list.sort(function(a,b){
@@ -1949,7 +1948,7 @@ document.getElementById("pipe").innerHTML = STAGES.map(function(st,i){
     '<span class="st-count">'+here.length+' use case'+(here.length===1?"":"s")+'</span></div>' +
     '<p class="st-desc">'+st.desc+'</p>' +
     here.map(function(u){
-      return '<button class="chip'+(u.state==="demoted"?" demoted":u.state==="held"?" held":"")+
+      return '<button class="chip'+(u.state==="demoted"?" demoted":"")+
         '" data-goto="'+u.id+'"><span class="dot2" style="background:'+STATE_COLOR[u.state]+
         '"></span>'+u.name+'<small>'+STATE_LABEL[u.state].toLowerCase()+' · '+u.precision.toFixed(1)+
         '% precision · '+u.overturn.toFixed(1)+'% overturn</small></button>';
