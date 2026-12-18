@@ -29,7 +29,7 @@ python -m src.eval.harness --quick
 | `data/golden_set.csv` | Golden subset for gates (**104** rows, never 100) |
 | `src/pii/` | Deterministic scrub + vault + quarantine |
 | `src/rules/` | Duplicates / status / stale |
-| `src/classifier/` | Grok 4.3 structured JSON router (DistilBERT retired) |
+| `src/classifier/` | Grok 4.3 structured JSON router |
 | `src/agent1/` | Backlog batch → PR |
 | `src/agent2/` | Slack-style webhook → PR |
 | `src/eval/` | Precision/recall + overturn harness |
