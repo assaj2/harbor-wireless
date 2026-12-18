@@ -386,6 +386,11 @@
   .ba-col dl{display:grid;grid-template-columns:104px 1fr;gap:5px 10px;margin:0;font-size:12.5px}
   .ba-col dt{color:var(--faint)} .ba-col dd{margin:0;overflow-wrap:anywhere}
   .ba-value{margin:0 0 4px;font-size:13.5px}
+  .original-task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);margin-top:12px}
+  .original-task[hidden]{display:none}
+  .original-task h3{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .original-task dl{margin:0}
+  .original-opens{color:var(--muted);font-size:12.5px;margin:10px 0 0}
   .ba-value b{color:var(--green)}
   @media (max-width:640px){ .ba{grid-template-columns:1fr} }
   .sheet .s-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -540,7 +545,17 @@
         <button type="button" id="sheet-link-btn">Copy deep link</button>
         <a id="sheet-github" href="#" target="_blank" rel="noopener">Open on GitHub ↗</a>
         <a id="sheet-trace" href="#" target="_blank" rel="noopener">View trace ↗</a>
+        <button type="button" id="sheet-original-btn" aria-expanded="false" aria-controls="sheet-original">Show original task</button>
         <button type="button" class="primary" id="sheet-close">Close</button>
+      </div>
+      <p class="original-opens" id="sheet-original-count" aria-live="polite"></p>
+      <div class="original-task" id="sheet-original" hidden>
+        <h3>Original task — as received</h3>
+        <div id="sheet-original-body"></div>
+        <p class="note">This is the unprocessed task the person received. Opening it is logged
+          on this device (demo logging) so we can tell whether the processed task above is
+          enough on its own, or whether people still need to rely on the old task data to
+          finish their job.</p>
       </div>
       <pre id="sheet-json" hidden></pre>
     </div>
@@ -693,6 +708,24 @@
       </table>
       </div>
       <p class="note"><b style="color:var(--ink)">How to read this:</b> quality is high enough only when precision is at least 95% <b>and</b> overturn is under 2% <b>and</b> that use case's own gate passes <b>and</b> low-confidence and exception tickets are cleared by a human. A single 100% on the synthetic golden set is not enough on its own — it is templated data, and the per-use-case evals below still fail the gate for access, complex and Other. Recorded checks (golden 104, BATCH-EXEC-500, BATCH-GROK25, BATCH-DRYRUN-FAIL25) are labelled Recorded; per-use-case precision and overturn below are the tab's Illustrative V1 values, not measured production scores.</p>
+    </div>
+
+    <div class="panel" id="original-task-opens">
+      <h2>Original-task opens — is the processed task enough?</h2>
+      <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px">
+        <div class="stat"><div class="n" id="original-opens-total">0</div><div class="l">Original-task opens</div>
+          <div class="s">logged on this device</div></div>
+        <div class="stat"><div class="n" id="original-opens-unique">0</div><div class="l">Unique tickets opened</div>
+          <div class="s" id="original-opens-by-type">No opens logged yet</div></div>
+      </div>
+      <p class="note"><b style="color:var(--ink)">How to read this:</b> every click on
+        “Show original task” in a ticket sheet logs an event with the ticket id, timestamp
+        and task type. If people rarely open the original, the processed task is enough on
+        its own. If they open it often for a type, that type's processed output is missing
+        something people need, and it should not promote yet. <b>Demo / on-device logging
+        only:</b> in this static dashboard the events are stored in this browser's
+        localStorage, not on a server. In production the same event would be sent to
+        monitoring per user, ticket and type.</p>
     </div>
 
     <div class="stats">
@@ -2143,6 +2176,54 @@ document.querySelectorAll("[data-tq]").forEach(function(b){
   });
 });
 renderTickets();
+/* Original-task opens: demo/on-device logging in localStorage.
+   Production would send each event to monitoring per user/ticket/type. */
+var ORIGINAL_OPENS_KEY = "harbor_original_task_opens";
+function originalOpens(){
+  try {
+    var raw = localStorage.getItem(ORIGINAL_OPENS_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch(e){ return []; }
+}
+function logOriginalOpen(t){
+  var events = originalOpens();
+  events.push({ticket_id: t.id, timestamp: new Date().toISOString(),
+    type: t.use_case, segment: t.use_case});
+  try { localStorage.setItem(ORIGINAL_OPENS_KEY, JSON.stringify(events)); } catch(e){}
+  renderOriginalOpens();
+  return events;
+}
+function originalOpensFor(id){
+  return originalOpens().filter(function(e){ return e.ticket_id === id; }).length;
+}
+function renderOriginalOpens(){
+  var events = originalOpens();
+  var unique = {};
+  var byType = {};
+  events.forEach(function(e){
+    unique[e.ticket_id] = true;
+    var type = e.type || e.segment || "unknown";
+    byType[type] = (byType[type] || 0) + 1;
+  });
+  var totalEl = document.getElementById("original-opens-total");
+  var uniqueEl = document.getElementById("original-opens-unique");
+  var byTypeEl = document.getElementById("original-opens-by-type");
+  if (totalEl) totalEl.textContent = String(events.length);
+  if (uniqueEl) uniqueEl.textContent = String(Object.keys(unique).length);
+  if (byTypeEl){
+    var parts = Object.keys(byType).sort().map(function(k){ return k + ": " + byType[k]; });
+    byTypeEl.textContent = parts.length ? parts.join(" · ") : "No opens logged yet";
+  }
+}
+var currentTicket = null;
+function updateOriginalCount(){
+  var el = document.getElementById("sheet-original-count");
+  if (!el || !currentTicket) return;
+  var n = originalOpensFor(currentTicket.id);
+  el.textContent = "Original task opened " + n + " time(s) on this device" +
+    " · demo/on-device logging, not server-side.";
+}
 function openTicket(id, pushHash){
   var t = null;
   TICKETS.forEach(function(x){ if (x.id.toLowerCase() === String(id).toLowerCase()) t = x; });
@@ -2191,6 +2272,14 @@ function openTicket(id, pushHash){
   gh.href = t.github || traceURL(t); gh.style.display = "";
   var tr = document.getElementById("sheet-trace");
   tr.href = traceURL(t); tr.style.display = "";
+  currentTicket = t;
+  var origBtn = document.getElementById("sheet-original-btn");
+  origBtn.textContent = "Show original task";
+  origBtn.setAttribute("aria-expanded", "false");
+  document.getElementById("sheet-original").hidden = true;
+  document.getElementById("sheet-original-body").innerHTML =
+    "<dl>" + baRows(beforePairs) + "</dl>";
+  updateOriginalCount();
   document.getElementById("sheet-back").classList.add("open");
   if (pushHash){
     try { history.replaceState(null, "", "#ticket/" + t.id.toLowerCase()); } catch(e){}
@@ -2212,6 +2301,17 @@ document.getElementById("sheet-json-btn").addEventListener("click", function(){
   var pre = document.getElementById("sheet-json");
   pre.hidden = !pre.hidden;
   this.textContent = pre.hidden ? "View as JSON" : "Hide JSON";
+});
+document.getElementById("sheet-original-btn").addEventListener("click", function(){
+  var panel = document.getElementById("sheet-original");
+  var opening = panel.hidden;
+  panel.hidden = !opening;
+  this.textContent = opening ? "Hide original task" : "Show original task";
+  this.setAttribute("aria-expanded", opening ? "true" : "false");
+  if (opening && currentTicket){
+    logOriginalOpen(currentTicket);
+    updateOriginalCount();
+  }
 });
 document.getElementById("sheet-link-btn").addEventListener("click", function(){
   var link = location.origin + location.pathname + "#ticket/" +
@@ -2246,6 +2346,7 @@ document.querySelectorAll("[data-jump]").forEach(function(b){
     if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
   });
 });
+renderOriginalOpens();
 if (location.hash === "#models-evals" || location.hash === "#evals") showTab("evals");
 openTicketFromHash();
 </script>
