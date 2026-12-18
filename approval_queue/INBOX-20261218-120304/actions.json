@@ -1,0 +1,28 @@
+[
+  {
+    "ticket_id": "INC-DEMO-001",
+    "action": "human_review",
+    "segment": "other",
+    "confidence": 0.42,
+    "requires_approval": true,
+    "proposed_text": "Low/borderline confidence \u2014 human review. [Synthetic Grok draft] Ticket INC-DEMO-001 looks ambiguous (router segment=other, conf=0.42). Suggested clarifying questions for the requester based on scrubbed text: subject='VPN drops after password change'; body='Hi, I changed my password this morning and now GlobalProtect VPN disconnects after about a minute with authentication fa'. Do not auto-act \u2014 queue for human review.",
+    "evidence": [
+      "route=human_low_confidence",
+      "batch_id=INBOX-20261218-120304",
+      "grok=synthetic_grok_v1"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "INBOX-20261218-120304",
+    "grok": {
+      "eligible": true,
+      "backend": "synthetic_grok_v1",
+      "model": "synthetic_grok_v1",
+      "pinned_model": "synthetic_grok_v1",
+      "draft": "[Synthetic Grok draft] Ticket INC-DEMO-001 looks ambiguous (router segment=other, conf=0.42). Suggested clarifying questions for the requester based on scrubbed text: subject='VPN drops after password change'; body='Hi, I changed my password this morning and now GlobalProtect VPN disconnects after about a minute with authentication fa'. Do not auto-act \u2014 queue for human review.",
+      "used_as_primary_classifier": false
+    },
+    "autonomy": "batch_review",
+    "agent": "agent2",
+    "run_id": "INBOX-20261218-120304"
+  }
+]
