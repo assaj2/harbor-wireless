@@ -1,0 +1,9 @@
+{
+  "ticket_id": "INC-DEMO-001",
+  "subject": "VPN drops after password change",
+  "body": "Hi, I changed my password this morning and now GlobalProtect VPN disconnects after about a minute with authentication failed. I can sign in to email fine. Please help.",
+  "requester": "demo.user@harbor.example",
+  "channel": "portal",
+  "priority": "medium",
+  "created_at": "2026-12-18T12:00:00Z"
+}

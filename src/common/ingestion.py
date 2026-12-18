@@ -60,18 +60,34 @@ def ingest_dataframe(
 
 
 def structured_from_slack(payload: dict[str, Any]) -> dict[str, Any]:
-    """Agent 2: Slack-style message → structured ticket fields (pre-scrub)."""
+    """Agent 2: Slack-style or portal JSON → structured ticket fields (pre-scrub).
+
+    Slack payloads use ``text`` / ``user``. Portal webhooks use ``subject`` /
+    ``body`` / ``requester``. Explicit subject/body win when present so a portal
+    ticket is not replaced with the empty-text placeholder ``Slack intake``.
+    """
     text = str(payload.get("text") or "")
-    user = str(payload.get("user") or "unknown")
+    subject = str(payload.get("subject") or "")
+    body = str(payload.get("body") or "")
+    user = str(payload.get("user") or payload.get("requester") or "unknown")
     channel = str(payload.get("channel") or "slack")
     ts = str(payload.get("ts") or "")
+    if not subject and not body:
+        subject = text[:80] or "Slack intake"
+        body = text
+    else:
+        if not subject:
+            subject = (text or body)[:80] or "Slack intake"
+        if not body:
+            body = text or subject
+    source = "portal_webhook" if (payload.get("subject") or payload.get("body")) else "slack_webhook"
     return {
-        "source": "slack_webhook",
+        "source": source,
         "requester": user,
         "channel": channel,
         "slack_ts": ts,
-        "subject": text[:80] or "Slack intake",
-        "body": text,
+        "subject": subject,
+        "body": body,
         "system": str(payload.get("system") or ""),
         "error_code": str(payload.get("error_code") or ""),
         "related_ticket": str(payload.get("related_ticket") or ""),
