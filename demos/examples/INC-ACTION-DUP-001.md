@@ -1,6 +1,6 @@
 # INC-ACTION-DUP-001 — Action flow: duplicate merged into an in-process task
 
-**Illustrative V1 example — not a recorded run.** This task result was generated as an example, not by running the automation live. It shows the clean duplicate path of the action flow (`scripts/action_flow.py`, definition `.cursor/automations/action-flow.md`): a duplicate task merged into a parent task already in process, under one action plan a human approves. No real PII; requester details are placeholders.
+**Demo example**
 
 ## Before — as received
 
@@ -8,13 +8,13 @@
 - **Subject:** Email is down again??
 - **Channel:** email
 - **Priority:** medium
-- **Requester:** illustrative example requester (placeholder, scrubbed)
+- **Requester:** demo example requester (placeholder, scrubbed)
 
 > Hi, Outlook won't send any of my emails this morning, I keep getting the same error as everyone else in my team. Is email down again?
 
 Classification: none yet — unclassified. Proposed action: none yet.
 
-**In-process parent task:** INC-PARENT-OUTLOOK (illustrative), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
+**In-process parent task:** INC-PARENT-OUTLOOK (demo example), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
 
 ## After — triaged, action plan proposed
 
@@ -67,7 +67,7 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
   "ticket_id": "INC-ACTION-DUP-001",
   "segment": "duplicate",
   "status": "OPEN_AWAITING_HUMAN",
-  "illustrative": true,
+  "demo_example": true,
   "headline": "\"Email is down again??\" — duplicate of the in-process Outlook outage, merge into parent",
   "proposed_action": "action_flow_merge_then_tool_call",
   "parent_ticket_id": "INC-PARENT-OUTLOOK",

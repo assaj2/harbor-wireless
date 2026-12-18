@@ -1,6 +1,6 @@
 # INC-ACTION-001 — Action flow: merge duplicate, then call a tool
 
-**Illustrative V1 example — not a recorded run.** This file is a realistic example task result for the Harbor Wireless dashboard, showing the action flow: merge a duplicate into an in-process task, then call a tool, under one action plan a human approves. It was not recorded from a live batch. No real PII is in this example; requester details are placeholders.
+**Demo example**
 
 ## One automation, one hard-coded flow
 
@@ -16,13 +16,13 @@ Yes, this is one automation, not two. The flow is hard-coded and sequential, the
 - **Subject:** Email is down again??
 - **Channel:** email
 - **Priority:** medium
-- **Requester:** illustrative example requester (placeholder, scrubbed)
+- **Requester:** demo example requester (placeholder, scrubbed)
 
 > Hi, Outlook won't send any of my emails this morning, I keep getting the same error as everyone else in my team. Is email down again?
 
 Classification: none yet — unclassified. Proposed action: none yet.
 
-**In-process parent task:** INC-PARENT-OUTLOOK (illustrative), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
+**In-process parent task:** INC-PARENT-OUTLOOK (demo example), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
 
 ## After — triaged
 
@@ -85,7 +85,7 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
   "ticket_id": "INC-ACTION-001",
   "segment": "duplicate",
   "status": "OPEN_AWAITING_HUMAN",
-  "illustrative": true,
+  "demo_example": true,
   "headline": "\"Email is down again??\" — duplicate of the in-process Outlook outage, merge and send parent status",
   "proposed_action": "action_flow_merge_then_tool_call",
   "parent_ticket_id": "INC-PARENT-OUTLOOK",

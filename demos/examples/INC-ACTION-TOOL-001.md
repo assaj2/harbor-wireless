@@ -1,6 +1,6 @@
 # INC-ACTION-TOOL-001 — Action flow: one tool call
 
-**Illustrative V1 example — not a recorded run.** This task result was generated as an example, not by running the automation live. It shows the clean single-tool path of the action flow (`scripts/action_flow.py`, definition `.cursor/automations/action-flow.md`): no duplicate, so the action plan is one allowlisted tool call a human approves. Mostly one tool is enough; a tool set is allowed only when one tool cannot complete the action. No real PII; requester details are placeholders.
+**Demo example**
 
 ## Before — as received
 
@@ -8,7 +8,7 @@
 - **Subject:** VPN keeps dropping since I changed my password
 - **Channel:** portal
 - **Priority:** medium
-- **Requester:** illustrative example requester (placeholder, scrubbed)
+- **Requester:** demo example requester (placeholder, scrubbed)
 
 > Hi, since I changed my password yesterday GlobalProtect connects and then drops after about a minute saying authentication failed. It worked fine before. Can you fix it?
 
@@ -52,7 +52,7 @@ One step, one tool. Nothing executes before human approval in V1. The step has a
   "ticket_id": "INC-ACTION-TOOL-001",
   "segment": "routine",
   "status": "OPEN_AWAITING_HUMAN",
-  "illustrative": true,
+  "demo_example": true,
   "headline": "VPN drops after password change — reset stale cached credential",
   "proposed_action": "action_flow_tool_call",
   "action_plan": [

@@ -1,6 +1,6 @@
 # INC-ACCESS-001 — Can't open the Finance shared drive
 
-**Illustrative V1 example — not a recorded run.** This file is a realistic example ticket and its proposed resolution, for the Harbor Wireless dashboard. It was not recorded from a live batch.
+**Demo example**
 
 ## Before — as received
 
