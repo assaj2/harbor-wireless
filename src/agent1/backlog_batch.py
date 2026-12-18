@@ -8,7 +8,7 @@ from typing import Any
 
 import pandas as pd
 
-from src.classifier.router import DistilBERTRouter, texts_from_frame
+from src.classifier.router import GrokRouter, texts_from_frame
 from src.common.approval_queue import enqueue_actions
 from src.common.config import DATA_DIR, MODEL_DIR, REPORTS_DIR, SUGGEST_ONLY
 from src.common.ingestion import ingest_dataframe
@@ -46,9 +46,9 @@ def run_backlog_batch(
     df = ingest_dataframe(raw)
     load_live_status_from_truth(df)
 
-    # Fit / load DistilBERT router on scrubbed text (exclude quarantined from training)
+    # Load Grok 4.3 router (no training; fit/load are no-ops)
     train_df = df[~df["pii_quarantined"].astype(bool)].copy()
-    router = DistilBERTRouter()
+    router = GrokRouter()
     if train_router or not (MODEL_DIR / "meta.json").exists():
         texts = texts_from_frame(train_df)
         labels = train_df["truth_segment"].astype(str).tolist()
