@@ -534,6 +534,7 @@
         <button type="button" id="sheet-json-btn">View as JSON</button>
         <button type="button" id="sheet-link-btn">Copy deep link</button>
         <a id="sheet-github" href="#" target="_blank" rel="noopener">Open on GitHub ↗</a>
+        <a id="sheet-trace" href="#" target="_blank" rel="noopener">View trace ↗</a>
         <button type="button" class="primary" id="sheet-close">Close</button>
       </div>
       <pre id="sheet-json" hidden></pre>
@@ -2018,6 +2019,7 @@ var BEFORE_AFTER = {"INC100261": {"batch": "INBOX-20261217-163254", "approval": 
 var STATUS_LABEL = {ready:"READY", failed:"FAILED", malformed:"MALFORMED", risky:"RISKY",
   protected:"PROTECTED HOLD", approval:"NEEDS APPROVAL", duplicate:"DUPLICATE",
   pending:"PENDING", shadow:"SHADOW"};
+function traceURL(t){ return "https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/" + t.id + "_TRACE.md"; }
 function ticketJSON(t){
   return {ticket_id:t.id, use_case:t.use_case, output_tag:t.tag, headline:t.headline,
     description:t.description, recommendation:t.recommendation,
@@ -2025,7 +2027,7 @@ function ticketJSON(t){
     confidence:t.confidence, confidence_reason:t.confidence_reason,
     next_owner:t.next_owner, illustrative_v1_example:t.illustrative,
     deep_link:"#ticket/"+t.id.toLowerCase(),
-    github_source:t.github || null};
+    github_source:t.github || null, trace_url:traceURL(t)};
 }
 /* Recorded run times for the timeline, from the repo evidence (manifests / traces).
    Illustrative V1 examples have no recorded time and sit at the end, newest first. */
@@ -2118,7 +2120,7 @@ function openTicket(id, pushHash){
     ["Confidence", (t.confidence*100).toFixed(0)+"% — "+t.confidence_reason],
     ["Human approval", ba ? ba.approval : "Human approval required"],
     ["Batch", ba ? ba.batch : "—"],
-    ["Trace / example", t.github ? (t.illustrative ? "Illustrative example file (Open on GitHub below)" : "Recorded trace (Open on GitHub below)") : "No recorded trace"]
+    ["Trace", t.illustrative ? "Illustrative example trace (View trace below)" : "Recorded trace (View trace below)"]
   ];
   var baValue = ba ? ba.value : "Illustrative example ticket, not a recorded run.";
   document.getElementById("sheet-ba").innerHTML =
@@ -2140,8 +2142,9 @@ function openTicket(id, pushHash){
   pre.hidden = true;
   document.getElementById("sheet-json-btn").textContent = "View as JSON";
   var gh = document.getElementById("sheet-github");
-  if (t.github){ gh.href = t.github; gh.style.display = ""; }
-  else { gh.style.display = "none"; }
+  gh.href = t.github || traceURL(t); gh.style.display = "";
+  var tr = document.getElementById("sheet-trace");
+  tr.href = traceURL(t); tr.style.display = "";
   document.getElementById("sheet-back").classList.add("open");
   if (pushHash){
     try { history.replaceState(null, "", "#ticket/" + t.id.toLowerCase()); } catch(e){}
