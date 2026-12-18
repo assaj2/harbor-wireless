@@ -2339,7 +2339,7 @@ function openTicket(id, pushHash){
   var t = null;
   TICKETS.forEach(function(x){ if (x.id.toLowerCase() === String(id).toLowerCase()) t = x; });
   if (!t) return false;
-  showTab("monitor");
+  showTab("monitor", false, true);
   var sheet = document.getElementById("sheet");
   sheet.className = "sheet st-" + t.status;
   document.getElementById("sheet-id").textContent = t.id + " · " + t.use_case +
@@ -2445,21 +2445,26 @@ document.getElementById("sheet-link-btn").addEventListener("click", function(){
   } else { done("Link: " + link); }
 });
 /* Deep link: #ticket/<id> opens that ticket straight away. */
-function openTicketFromHash(){
-  var m = location.hash.match(/^#ticket\/([a-z0-9-]+)$/i);
-  if (m) openTicket(m[1], false);
+function openTicketFromHash(hash){
+  var h = typeof hash === "string" ? hash : location.hash;
+  var m = h.match(/^#ticket\/([a-z0-9-]+)$/i);
+  if (m && !openTicket(m[1], false)){
+    try { history.replaceState(null, "", "#monitor"); } catch(e){}
+  }
 }
 window.addEventListener("hashchange", openTicketFromHash);
 
 /* tab switching */
 var currentTab = "evals";
-function showTab(which, scrollTop){
+function showTab(which, scrollTop, keepHash){
   currentTab = which;
   ["monitor","evals"].forEach(function(k){
     document.getElementById("tab-"+k).hidden = k !== which;
     document.getElementById("tabbtn-"+k).setAttribute("aria-selected", k===which ? "true" : "false");
   });
-  try { history.replaceState(null, "", which === "evals" ? "#models-evals" : "#monitor"); } catch(e){}
+  if (!keepHash){
+    try { history.replaceState(null, "", which === "evals" ? "#models-evals" : "#monitor"); } catch(e){}
+  }
   if (scrollTop) window.scrollTo({top:0, behavior:"smooth"});
 }
 document.getElementById("tabbtn-monitor").addEventListener("click", function(){ showTab("monitor"); });
@@ -2474,10 +2479,11 @@ renderOriginalOpens();
 /* Technical monitoring is the first/default tab. #monitor (or #executive)
    opens Executive summary; a #ticket/<id> deep link opens Executive summary
    behind the ticket sheet; #models-evals / #evals opens Technical monitoring. */
-if (location.hash === "#monitor" || location.hash === "#executive" ||
-    /^#ticket\//i.test(location.hash)) showTab("monitor");
+var initialHash = location.hash;
+if (initialHash === "#monitor" || initialHash === "#executive" ||
+    /^#ticket\//i.test(initialHash)) showTab("monitor", false, /^#ticket\//i.test(initialHash));
 else showTab("evals");
-openTicketFromHash();
+openTicketFromHash(initialHash);
 </script>
 </body>
 </html>
