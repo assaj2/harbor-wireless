@@ -150,7 +150,7 @@
   footer a{color:var(--violet);text-decoration:none}
   footer code{font-family:var(--mono);font-size:12px}
 
-  /* ---- tabs + technical monitoring (V1) ---- */
+  /* ---- tabs + technical monitoring ---- */
   .tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;padding:4px;margin:0 0 16px}
   .tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;
@@ -210,7 +210,7 @@
   .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
   .bar .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;border-radius:2px}
   .gate .g-cap{color:var(--faint);font-size:11.5px}
-  /* ---- output quality panel (top of Technical monitoring) ---- */
+  /* ---- output quality panel ---- */
   .quality-verdict{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
     background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:12px}
   .quality-verdict .qv-badge{font-size:22px;font-weight:800;letter-spacing:.04em;
@@ -244,7 +244,6 @@
   .readiness b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
   .model-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .model{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
-  .model.retired{opacity:.62}
   .model .m-name{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
   .model .m-role{color:var(--muted);font-size:12.5px;margin:1px 0 10px}
   .m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -437,16 +436,13 @@
 <body>
 <div class="wrap">
   <h1>Harbor Wireless — job monitor</h1>
-  <p class="sub">Call history from the completed-tasks repository
-    <a href="https://github.com/assaj2/harbor-wireless">assaj2/harbor-wireless</a> ·
-    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only · includes simulated 11–17 Dec data</p>
 
   <div class="tabs" role="tablist" aria-label="Monitor views">
-    <button role="tab" id="tabbtn-monitor" aria-selected="true" aria-controls="tab-monitor">1 · Executive summary<small>stats, ROI, tickets, cost</small></button>
-    <button role="tab" id="tabbtn-evals" aria-selected="false" aria-controls="tab-evals">2 · Technical monitoring<span class="v1-tag">V1</span><small>models, evals, promotion / demotion</small></button>
+    <button role="tab" id="tabbtn-evals" aria-selected="true" aria-controls="tab-evals">1 · Technical monitoring<small>error rate, models, evals, promotion</small></button>
+    <button role="tab" id="tabbtn-monitor" aria-selected="false" aria-controls="tab-monitor">2 · Executive summary<small>stats, ROI, tickets, cost</small></button>
   </div>
 
-  <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor">
+  <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor" hidden>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
       <div class="s">estimate, see Cost per job</div></div>
@@ -691,12 +687,38 @@
 
   </section>
 
-  <section class="tab-panel" id="tab-evals" role="tabpanel" aria-labelledby="tabbtn-evals" hidden>
-    <p class="sub" style="margin-bottom:14px">How each use case earns promotion, and how each model
-      performs against its eval set. One gate per use case, not one gate for everything.
-      <span class="v1-tag">Illustrative V1 values</span>
-      <span style="color:var(--faint)">— design mock for the walkthrough, not linked to live project data.</span></p>
+  <section class="tab-panel" id="tab-evals" role="tabpanel" aria-labelledby="tabbtn-evals">
 
+
+    <div class="panel" id="eval-error-rate">
+      <h2>Error rate</h2>
+      <div class="seg" role="group" aria-label="Error rate graph">
+        <button type="button" data-err="total" aria-pressed="true">Total error rate</button>
+        <button type="button" data-err="segment" aria-pressed="false">Per segment</button>
+      </div>
+      <div id="err-graph-total">
+        <svg class="scatter" id="err-total-svg" viewBox="0 0 640 300" role="img"
+          aria-label="Line graph: total cumulative error rate percent against total cumulative calls, 11 to 17 December, ending at 8 errors in 4,078 calls, about 0.20 percent. Includes simulated 11 to 17 December data."></svg>
+        <p class="note">Total error rate by total number of calls, cumulative 11–17 Dec.
+          Calls are tickets processed in this dashboard (4,078 total, 8 failed, about 0.20%).
+          Includes simulated 11–17 Dec data, marked simulated elsewhere in this dashboard;
+          recorded jobs alone are 561 tickets with 1 failure.</p>
+      </div>
+      <div id="err-graph-segment" hidden>
+        <svg class="scatter" id="err-segment-svg" viewBox="0 0 640 300" role="img"
+          aria-label="Bar graph: illustrative error rate percent per segment. Status 1.4, routine 2.6, new 3.9, access 5.3, complex 6.2, protected 0.9, other 10.8 percent."></svg>
+        <p class="note">Per segment error rate, illustrative values (100 minus illustrative
+          precision per use case). Each segment is a task type. Other is the highest at
+          10.8%, which is why it stays in shadow.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="eval-pipeline">
+      <h2>Promotion pipeline — where every use case sits now</h2>
+      <div class="pipe" id="pipe"></div>
+      <p class="note">Tap a use case to jump to its eval detail below. Promotion moves right only
+        when that use case's own gate passes; demotion moves it back left, automatically.</p>
+    </div>
 
     <div class="panel" id="eval-quality">
       <h2>Output quality — is it good enough?</h2>
@@ -731,20 +753,21 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="n">2 / 7</div><div class="l">Use cases promoted</div>
-        <div class="s">auto-propose, approval packet still required</div></div>
-      <div class="stat"><div class="n">1</div><div class="l">In gate review</div>
-        <div class="s">gate met, awaiting sign-off</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">Held at suggest-only</div>
-        <div class="s">2 below gate · 1 held by policy</div></div>
-      <div class="stat"><div class="n" style="color:var(--red)">1</div><div class="l">Demoted</div>
-        <div class="s">Other bucket, back to shadow</div></div>
+      <div class="stat"><div class="n">0 / 7</div><div class="l">Use cases promoted</div>
+        <div class="s">nothing promoted yet</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">In gate review</div>
+        <div class="s">no use case in gate review yet</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">At suggest-only</div>
+        <div class="s">status, routine, new, protected (policy)</div></div>
+      <div class="stat"><div class="n" style="color:var(--cyan)">3</div><div class="l">In shadow</div>
+        <div class="s">access, complex, Other</div></div>
     </div>
 
     <nav class="jumpnav" aria-label="Models and evals sections">
+      <button type="button" data-jump="eval-error-rate">Error rate</button>
+      <button type="button" data-jump="eval-pipeline">Promotion pipeline</button>
       <button type="button" data-jump="eval-quality">Output quality</button>
       <button type="button" data-jump="eval-matrix">Model × use case matrix</button>
-      <button type="button" data-jump="eval-pipeline">Promotion pipeline</button>
       <button type="button" data-jump="eval-usecases">Per use case evals</button>
       <button type="button" data-jump="eval-models">Per model</button>
       <button type="button" data-jump="eval-rules">Promotion / demotion rules</button>
@@ -767,14 +790,7 @@
         use case). The candidate router only shadow-evaluates: it cannot promote a use case, and
         swapping it in would send that use case back to shadow to re-earn promotion. Status on the
         right is that use case's own gate outcome — one gate per use case, so clean use cases
-        promote while Other stays demoted.</p>
-    </div>
-
-    <div class="panel" id="eval-pipeline">
-      <h2>Promotion pipeline — where every use case sits now</h2>
-      <div class="pipe" id="pipe"></div>
-      <p class="note">Tap a use case to jump to its eval detail below. Promotion moves right only
-        when that use case's own gate passes; demotion moves it back left, automatically.</p>
+        promote while Other stays in shadow.</p>
     </div>
 
     <div class="panel" id="eval-usecases" style="background:transparent;border:none;padding:0">
@@ -783,9 +799,8 @@
       <div class="uc-tools">
         <div class="filters" role="group" aria-label="Filter use cases" style="margin:0">
           <button data-uf="all" aria-pressed="true">All</button>
-          <button data-uf="promoted" aria-pressed="false">Promoted</button>
-          <button data-uf="progress" aria-pressed="false">In progress</button>
-          <button data-uf="held" aria-pressed="false">Held / demoted</button>
+          <button data-uf="suggest" aria-pressed="false">Suggest-only</button>
+          <button data-uf="shadow" aria-pressed="false">Shadow</button>
         </div>
         <label>Sort
           <select id="uc-sort" aria-label="Sort use cases">
@@ -819,7 +834,7 @@
     <div class="panel">
       <h2>Model selection — score vs cost per 1,000 tickets</h2>
       <svg class="scatter" id="scatter" viewBox="0 0 640 300" role="img"
-        aria-label="Scatter chart: model eval score against cost. The promotion gate is 95 percent. The candidate router scores above the gate at roughly half the incumbent router cost; the prior baseline sits well below the gate."></svg>
+        aria-label="Scatter chart: model eval score against cost. The promotion gate is 95 percent. The candidate router scores above the gate at roughly half the incumbent router cost."></svg>
       <div class="legend" id="scatter-legend"></div>
       <p class="note">Above the 95% line is promotable territory. The question per model is then
         cost and latency at that quality — which is why a cheaper candidate can win a use case
@@ -827,7 +842,7 @@
     </div>
 
     <div class="panel" id="eval-rules">
-      <h2>Promotion and demotion rules (V1)</h2>
+      <h2>Promotion and demotion rules</h2>
       <div class="rules">
         <div class="rule">
           <h3 style="color:var(--green)">Promote one step when</h3>
@@ -952,7 +967,7 @@ var JOBS = [
   note:"Run figures are the build agent's reported output; raw stdout could not be re-opened afterwards."},
 
  {status:"fail", when:"Wed 16 Dec · 12:48 GMT", evalOnly:true,
-  title:"Eval — golden set 104 (prior router)",
+  title:"Eval — golden set 104",
   path:"reports/eval_report.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/reports/eval_report.md",
   openLabel:"Open eval report on GitHub",
   meta:"Gate FAILED · promote precision 87.23% vs &gt;95% gate",
@@ -961,7 +976,6 @@ var JOBS = [
    ["Promote precision","87.23% — below the &gt;95% gate, so promote stayed suggest-only"],
    ["Lead overturn","1.92% (2 of 104); 11.34% historical"],
    ["Outcome","Router replaced the same afternoon with Grok 4.3 — see BATCH-GROK25 above"],
-   ["Cost note","Prior router was ≈ $1.83 for the whole 80,000 backlog vs ≈ $66 Grok routing (≈ $24 with prompt caching)"]
   ],
   note:"Kept on the timeline as the honest before picture. Old figures are comparison only."},
 
@@ -1658,7 +1672,7 @@ document.getElementById("cost-note").textContent =
   "totals now separate across 11–17 Dec. The golden-set eval is on the " +
   "job data but excluded from cost, as it processed no live tickets.";
 
-/* ---- Technical monitoring tab (V1, illustrative values) ---- */
+/* ---- Technical monitoring tab (illustrative values) ---- */
 var STAGES = [
  {name:"1 · Shadow", desc:"Offline eval only. Model runs, nobody sees its output."},
  {name:"2 · Suggest-only", desc:"Human approves every proposed action."},
@@ -1667,34 +1681,34 @@ var STAGES = [
 ];
 /* step: 1-4 current stage. state: promoted|review|suggest|shadow|demoted|held */
 var USECASES = [
- {id:"status", name:"Status questions", segment:"status", step:4, state:"promoted",
+ {id:"status", name:"Status questions", segment:"status", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:98.6, overturn:0.4, evalN:412, readiness:100,
   trend:"+1.2 pts over 4 evals", lastEval:"16 Dec", nextEval:"23 Dec",
-  next:"<b>Next:</b> hold at promoted. Candidate for auto-close review once overturn stays under 0.5% for two more evals."},
- {id:"routine", name:"Routine requests", segment:"routine", step:4, state:"promoted",
+  next:"<b>Next:</b> suggest-only for now, human approves every action. Candidate to enter gate review once overturn stays under 0.5% for two more evals."},
+ {id:"routine", name:"Routine requests", segment:"routine", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:97.4, overturn:0.9, evalN:386, readiness:100,
   trend:"+0.8 pts over 4 evals", lastEval:"16 Dec", nextEval:"23 Dec",
-  next:"<b>Next:</b> hold at promoted. Watch overturn — it is the metric closest to its limit."},
- {id:"new", name:"New ticket intake", segment:"new", step:3, state:"review",
+  next:"<b>Next:</b> suggest-only for now. Watch overturn — it is the metric closest to its limit."},
+ {id:"new", name:"New ticket intake", segment:"new", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:96.1, overturn:1.4, evalN:298, readiness:92,
   trend:"+2.1 pts over 4 evals", lastEval:"16 Dec", nextEval:"19 Dec",
-  next:"<b>Next:</b> one more passing eval (min 200 tickets), then sign-off in the approval packet to promote."},
- {id:"access", name:"Access requests", segment:"access", step:2, state:"suggest",
+  next:"<b>Next:</b> suggest-only for now. One more passing eval (min 200 tickets), then gate review and sign-off in the approval packet."},
+ {id:"access", name:"Access requests", segment:"access", step:1, state:"shadow",
   model:"Grok 4.3 router + triage", precision:94.7, overturn:1.8, evalN:264, readiness:84,
   trend:"+0.5 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
-  next:"<b>Next:</b> precision is 0.3 pts short of the gate. Adding 60 access-specific eval cases before the next run."},
- {id:"complex", name:"Complex / multi-step", segment:"complex", step:2, state:"suggest",
+  next:"<b>Next:</b> shadow for now. Precision is 0.3 pts short of the gate; adding 60 access-specific eval cases before the next run, then suggest-only."},
+ {id:"complex", name:"Complex / multi-step", segment:"complex", step:1, state:"shadow",
   model:"Grok 4.3 router + triage", precision:93.8, overturn:2.6, evalN:231, readiness:68,
   trend:"-0.4 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
-  next:"<b>Next:</b> overturn is over the 2% limit. Splitting multi-step tickets into sub-steps before re-evaluating."},
+  next:"<b>Next:</b> shadow for now. Overturn is over the 2% limit; splitting multi-step tickets into sub-steps before re-evaluating."},
  {id:"protected", name:"Protected / sensitive", segment:"protected", step:2, state:"held",
   model:"Grok 4.3 router + human", precision:99.1, overturn:0.2, evalN:188, readiness:100,
   trend:"flat, at ceiling", lastEval:"16 Dec", nextEval:"23 Dec",
   next:"<b>Held by policy:</b> gate is met, but protected tickets never promote past suggest-only. A human always decides."},
- {id:"other", name:"Other / unclassified", segment:"other", step:1, state:"demoted",
+ {id:"other", name:"Other / unclassified", segment:"other", step:1, state:"shadow",
   model:"Grok 4.3 router (shadow)", precision:89.2, overturn:4.8, evalN:340, readiness:41,
-  trend:"-3.6 pts, demoted 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
-  next:"<b>Demoted 14 Dec:</b> overturn spiked to 4.8%. Back to shadow until two consecutive evals pass; new clusters get split into named use cases first."}
+  trend:"-3.6 pts, back to shadow 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
+  next:"<b>Shadow:</b> overturn spiked to 4.8% on 14 Dec. Stays in shadow until two consecutive evals pass; new clusters get split into named use cases first."}
 ];
 var STATE_LABEL = {promoted:"PROMOTED", review:"GATE REVIEW", suggest:"SUGGEST-ONLY",
   shadow:"SHADOW", demoted:"DEMOTED", held:"HELD BY POLICY"};
@@ -1741,9 +1755,8 @@ function ucCard(u){
 var ucFilter = "all", ucSort = "readiness";
 function renderUseCases(){
   var list = USECASES.filter(function(u){
-    if (ucFilter==="promoted") return u.state==="promoted";
-    if (ucFilter==="progress") return u.state==="review" || u.state==="suggest";
-    if (ucFilter==="held") return u.state==="held" || u.state==="demoted";
+    if (ucFilter==="suggest") return u.state==="suggest" || u.state==="held";
+    if (ucFilter==="shadow") return u.state==="shadow" || u.state==="demoted";
     return true;
   }).slice();
   list.sort(function(a,b){
@@ -1827,6 +1840,71 @@ function renderQuality(){
       STATE_LABEL[u.state] + '</span></td><td>' + u.evalN + ' tickets</td></tr>';
   }).join("");
 }
+
+/* ---- Error rate graphs (toggle: total cumulative / per segment) ----
+   Daily tickets/failures 11-17 Dec from the jobs in this dashboard
+   (recorded + simulated, simulated marked elsewhere): totals 4,078 / 8 failed. */
+var ERR_DAYS = [
+ {day:"11 Dec", calls:502, fail:1}, {day:"12 Dec", calls:503, fail:1},
+ {day:"13 Dec", calls:502, fail:1}, {day:"14 Dec", calls:503, fail:1},
+ {day:"15 Dec", calls:502, fail:1}, {day:"16 Dec", calls:1064, fail:2},
+ {day:"17 Dec", calls:502, fail:1}
+];
+(function(){
+  var cumC=0, cumF=0;
+  var pts = ERR_DAYS.map(function(d){ cumC+=d.calls; cumF+=d.fail;
+    return {day:d.day, calls:cumC, rate:100*cumF/cumC}; });
+  var W=640,H=300,L=56,R=18,T=18,B=46, maxC=4200, maxR=0.30;
+  function X(c){ return L+(W-L-R)*c/maxC; }
+  function Y(r){ return T+(H-T-B)*(maxR-r)/maxR; }
+  var g="";
+  [0,0.1,0.2,0.3].forEach(function(v){
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#322c52" stroke-dasharray="2 4"/>'+
+       '<text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" fill="#7c76a3" font-size="11">'+v.toFixed(1)+'%</text>';
+  });
+  [0,1000,2000,3000,4000].forEach(function(c){
+    g+='<text x="'+X(c)+'" y="'+(H-B+18)+'" text-anchor="middle" fill="#7c76a3" font-size="11">'+c.toLocaleString("en-GB")+'</text>';
+  });
+  g+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">total number of calls (cumulative tickets processed)</text>';
+  g+='<text x="14" y="'+((T+H-B)/2)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5" transform="rotate(-90 14 '+((T+H-B)/2)+')">total error rate</text>';
+  g+='<polyline fill="none" stroke="#ff5c5c" stroke-width="2.5" points="'+
+     pts.map(function(p){ return X(p.calls).toFixed(1)+","+Y(p.rate).toFixed(1); }).join(" ")+'"/>';
+  pts.forEach(function(p){
+    g+='<circle cx="'+X(p.calls)+'" cy="'+Y(p.rate)+'" r="5" fill="#ff5c5c" stroke="#12101c" stroke-width="2"><title>'+
+       p.day+': '+p.calls.toLocaleString("en-GB")+' calls, error rate '+p.rate.toFixed(2)+'%</title></circle>'+
+       '<text x="'+X(p.calls)+'" y="'+(Y(p.rate)-11)+'" text-anchor="middle" fill="#eceaf6" font-size="11" font-weight="700">'+p.rate.toFixed(2)+'%</text>';
+  });
+  document.getElementById("err-total-svg").innerHTML=g;
+
+  var segs = USECASES.map(function(u){ return {name:u.segment, rate:+(100-u.precision).toFixed(1)}; });
+  var maxS=12, bw=(W-L-R)/segs.length;
+  var h="";
+  [0,3,6,9,12].forEach(function(v){
+    var y=T+(H-T-B)*(maxS-v)/maxS;
+    h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#322c52" stroke-dasharray="2 4"/>'+
+       '<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#7c76a3" font-size="11">'+v+'%</text>';
+  });
+  segs.forEach(function(sg,i){
+    var bh=(H-T-B)*sg.rate/maxS, x=L+i*bw+bw*0.18, w=bw*0.64, y=H-B-bh;
+    var col = sg.rate>=5 ? "#ff5c5c" : (sg.rate>=3 ? "#f5b942" : "#2ecc71");
+    h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="5" fill="'+col+'"><title>'+
+       sg.name+': '+sg.rate.toFixed(1)+'% illustrative error rate</title></rect>'+
+       '<text x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" fill="#eceaf6" font-size="11.5" font-weight="700">'+sg.rate.toFixed(1)+'%</text>'+
+       '<text x="'+(x+w/2)+'" y="'+(H-B+18)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">'+sg.name+'</text>';
+  });
+  h+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">segment (task type) · illustrative error rate</text>';
+  document.getElementById("err-segment-svg").innerHTML=h;
+})();
+document.querySelectorAll("[data-err]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-err]").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    document.getElementById("err-graph-total").hidden = b.dataset.err !== "total";
+    document.getElementById("err-graph-segment").hidden = b.dataset.err !== "segment";
+  });
+});
+
 renderQuality();
 
 renderUseCases();
@@ -1867,10 +1945,7 @@ var MODELS = [
   note:"Most expensive call and closest to its gate. First candidate for a cheaper model swap."},
  {name:"Grok 4.1 Fast", role:"Router candidate · shadow eval", state:"review", stateLabel:"CANDIDATE",
   score:95.9, scoreLabel:"routing precision", overturn:"1.1%", p50:"240 ms", cost:0.38,
-  note:"Above gate on the same dataset at about half the incumbent router cost. If promoted, it re-enters each use case at shadow."},
- {name:"Prior router", role:"Router · retired 16 Dec", state:"demoted", stateLabel:"RETIRED",
-  score:87.2, scoreLabel:"promote precision", overturn:"1.9%", p50:"35 ms", cost:0.02,
-  note:"Nearly free and fast, but 87.2% precision failed the 95% gate. Kept as the honest baseline."}
+  note:"Above gate on the same dataset at about half the incumbent router cost. If promoted, it re-enters each use case at shadow."}
 ];
 function renderModels(sortKey){
   var list = MODELS.slice().sort(function(a,b){
@@ -1879,7 +1954,7 @@ function renderModels(sortKey){
     return b.score-a.score;
   });
   document.getElementById("model-grid").innerHTML = list.map(function(m){
-    return '<div class="model'+(m.stateLabel==="RETIRED"?" retired":"")+'">' +
+    return '<div class="model">' +
       '<div class="uc-top"><span class="m-name">'+m.name+'</span>' +
       '<span class="pill '+m.state+'">'+m.stateLabel+'</span></div>' +
       '<div class="m-role">'+m.role+'</div>' +
@@ -1906,7 +1981,7 @@ renderModels("score");
   var W=640,H=300,L=52,R=18,T=16,B=42, maxCost=1.6, minScore=84, maxScore=100;
   function X(c){ return L + (W-L-R)*c/maxCost; }
   function Y(v){ return T + (H-T-B)*(maxScore-v)/(maxScore-minScore); }
-  var colors = ["#8b7cf0","#38b6c9","#f5b942","#2ecc71","#ff5c5c"];
+  var colors = ["#8b7cf0","#38b6c9","#f5b942","#2ecc71"];
   var g = "";
   [85,90,95,100].forEach(function(v){
     g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+
@@ -1937,19 +2012,19 @@ renderModels("score");
    Triage column matches each use case's gate precision in USECASES above. */
 var MATRIX = [
  {uc:"status",    router:98.9, catchnet:99.4, triage:98.6, candidate:97.8,
-  status:"▲ Step 4/4 · promoted, holding. Next eval 23 Dec."},
+  status:"● Step 2/4 · suggest-only. Human approves every action. Next eval 23 Dec."},
  {uc:"routine",   router:98.1, catchnet:99.3, triage:97.4, candidate:96.9,
-  status:"▲ Step 4/4 · promoted, holding. Watch overturn 0.9%."},
+  status:"● Step 2/4 · suggest-only. Watch overturn 0.9%."},
  {uc:"new",       router:97.0, catchnet:99.2, triage:96.1, candidate:95.9,
-  status:"● Step 3/4 · gate met, in gate review. One more passing eval + sign-off to promote."},
+  status:"● Step 2/4 · suggest-only. One more passing eval, then gate review."},
  {uc:"access",    router:95.8, catchnet:99.0, triage:94.7, candidate:94.1,
-  status:"● Step 2/4 · suggest-only. Triage 0.3 pts below gate; 60 new eval cases queued."},
+  status:"● Step 1/4 · shadow. Triage 0.3 pts below gate; 60 new eval cases queued."},
  {uc:"complex",   router:94.9, catchnet:98.7, triage:93.8, candidate:92.6,
-  status:"● Step 2/4 · suggest-only. Overturn 2.6% over the 2% limit — not promotable yet."},
+  status:"● Step 1/4 · shadow. Overturn 2.6% over the 2% limit — not promotable yet."},
  {uc:"protected", router:99.3, catchnet:99.6, triage:99.1, candidate:null,
   status:"■ Step 2/4 · held by policy. Gate met, never promotes past suggest-only."},
  {uc:"other",     router:91.4, catchnet:97.9, triage:89.2, candidate:88.5,
-  status:"▼ Step 1/4 · demoted 14 Dec to shadow. Overturn spiked to 4.8%; two passing evals to return."}
+  status:"▼ Step 1/4 · shadow since 14 Dec. Overturn spiked to 4.8%; two passing evals to return."}
 ];
 function mxCell(label, v){
   if (v === null) return '<span class="mx-cell" data-l="' + label + '"><span class="na">not run</span>' +
@@ -2294,7 +2369,7 @@ function openTicket(id, pushHash){
 }
 function closeTicket(){
   document.getElementById("sheet-back").classList.remove("open");
-  try { history.replaceState(null, "", "#monitor"); } catch(e){}
+  try { history.replaceState(null, "", currentTab === "evals" ? "#models-evals" : "#monitor"); } catch(e){}
 }
 document.getElementById("sheet-close").addEventListener("click", closeTicket);
 document.getElementById("sheet-back").addEventListener("click", function(e){
@@ -2343,7 +2418,9 @@ function openTicketFromHash(){
 window.addEventListener("hashchange", openTicketFromHash);
 
 /* tab switching */
+var currentTab = "evals";
 function showTab(which, scrollTop){
+  currentTab = which;
   ["monitor","evals"].forEach(function(k){
     document.getElementById("tab-"+k).hidden = k !== which;
     document.getElementById("tabbtn-"+k).setAttribute("aria-selected", k===which ? "true" : "false");
@@ -2360,7 +2437,12 @@ document.querySelectorAll("[data-jump]").forEach(function(b){
   });
 });
 renderOriginalOpens();
-if (location.hash === "#models-evals" || location.hash === "#evals") showTab("evals");
+/* Technical monitoring is the first/default tab. #monitor (or #executive)
+   opens Executive summary; a #ticket/<id> deep link opens Executive summary
+   behind the ticket sheet; #models-evals / #evals opens Technical monitoring. */
+if (location.hash === "#monitor" || location.hash === "#executive" ||
+    /^#ticket\//i.test(location.hash)) showTab("monitor");
+else showTab("evals");
 openTicketFromHash();
 </script>
 </body>
