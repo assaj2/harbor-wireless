@@ -1,0 +1,15 @@
+{
+  "title": "agent2 triage INBOX-20261218-171430 (1 tickets) \u2014 approval required, no auto-merge",
+  "head_branch": "triage/agent2/INBOX-20261218-171430",
+  "base": "main",
+  "body_path": "/agent/repos/harbor-wireless/approval_queue/agent2_INBOX-20261218-171430_20261218T171431Z/ACTION_REPORT.md",
+  "actions_path": "/agent/repos/harbor-wireless/approval_queue/agent2_INBOX-20261218-171430_20261218T171431Z/actions.json",
+  "approval_required": true,
+  "write_back": false,
+  "created_at": "2026-12-18T17:14:31.013969+00:00",
+  "status": "OPEN_AWAITING_HUMAN",
+  "batch_id": "INBOX-20261218-171430",
+  "total_tickets": 1,
+  "succeeded_count": 1,
+  "failed_count": 0
+}
