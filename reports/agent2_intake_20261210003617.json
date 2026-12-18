@@ -31,7 +31,7 @@
       "other": 0.02270863763988018,
       "protected": 0.023041754961013794
     },
-    "backend": "distilbert"
+    "backend": "router"
   },
   "actions": [
     {

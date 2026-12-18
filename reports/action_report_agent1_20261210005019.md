@@ -1590,7 +1590,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100002 — human_review
 
@@ -1598,7 +1598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100003 — reply_with_status
 
@@ -1614,7 +1614,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100005 — reply_with_status
 
@@ -1630,7 +1630,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100007 — human_review
 
@@ -1638,7 +1638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100008 — human_review
 
@@ -1646,7 +1646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100009 — human_review
 
@@ -1654,7 +1654,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100010 — reply_with_status
 
@@ -1670,7 +1670,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100012 — human_review
 
@@ -1678,7 +1678,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100013 — human_review
 
@@ -1686,7 +1686,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100014 — human_review
 
@@ -1694,7 +1694,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100015 — reply_with_status
 
@@ -1710,7 +1710,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100017 — reply_with_status
 
@@ -1726,7 +1726,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100019 — human_review
 
@@ -1734,7 +1734,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100020 — human_review
 
@@ -1742,7 +1742,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100021 — human_review
 
@@ -1750,7 +1750,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100022 — reply_with_status
 
@@ -1774,7 +1774,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100025 — human_review
 
@@ -1782,7 +1782,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100026 — human_review
 
@@ -1790,7 +1790,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100027 — reply_with_status
 
@@ -1806,7 +1806,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100029 — reply_with_status
 
@@ -1822,7 +1822,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100031 — human_review
 
@@ -1830,7 +1830,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100032 — human_review
 
@@ -1838,7 +1838,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100033 — human_review
 
@@ -1846,7 +1846,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100034 — reply_with_status
 
@@ -1862,7 +1862,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100036 — human_review
 
@@ -1870,7 +1870,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100037 — human_review
 
@@ -1878,7 +1878,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100038 — human_review
 
@@ -1886,7 +1886,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100039 — reply_with_status
 
@@ -1902,7 +1902,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100041 — reply_with_status
 
@@ -1918,7 +1918,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100043 — human_review
 
@@ -1926,7 +1926,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100044 — human_review
 
@@ -1934,7 +1934,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100045 — human_review
 
@@ -1942,7 +1942,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100046 — reply_with_status
 
@@ -1966,7 +1966,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100049 — human_review
 
@@ -1974,7 +1974,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100050 — human_review
 
@@ -1982,7 +1982,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100051 — reply_with_status
 
@@ -1998,7 +1998,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100053 — reply_with_status
 
@@ -2014,7 +2014,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100055 — human_review
 
@@ -2022,7 +2022,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100056 — human_review
 
@@ -2030,7 +2030,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100057 — human_review
 
@@ -2038,7 +2038,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100058 — reply_with_status
 
@@ -2062,7 +2062,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100061 — human_review
 
@@ -2070,7 +2070,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100062 — human_review
 
@@ -2078,7 +2078,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100063 — reply_with_status
 
@@ -2094,7 +2094,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100065 — reply_with_status
 
@@ -2110,7 +2110,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100067 — human_review
 
@@ -2118,7 +2118,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100068 — human_review
 
@@ -2126,7 +2126,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100069 — propose_close_stale
 
@@ -2150,7 +2150,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100072 — human_review
 
@@ -2158,7 +2158,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100073 — human_review
 
@@ -2166,7 +2166,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100074 — human_review
 
@@ -2174,7 +2174,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100075 — reply_with_status
 
@@ -2190,7 +2190,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100077 — reply_with_status
 
@@ -2206,7 +2206,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100079 — human_review
 
@@ -2214,7 +2214,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100080 — human_review
 
@@ -2222,7 +2222,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100081 — human_review
 
@@ -2230,7 +2230,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100082 — reply_with_status
 
@@ -2246,7 +2246,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100084 — human_review
 
@@ -2254,7 +2254,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100085 — human_review
 
@@ -2262,7 +2262,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100086 — human_review
 
@@ -2270,7 +2270,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100087 — reply_with_status
 
@@ -2286,7 +2286,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100089 — reply_with_status
 
@@ -2302,7 +2302,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100091 — human_review
 
@@ -2310,7 +2310,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100092 — human_review
 
@@ -2318,7 +2318,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100093 — human_review
 
@@ -2326,7 +2326,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100094 — reply_with_status
 
@@ -2342,7 +2342,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100096 — human_review
 
@@ -2350,7 +2350,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100097 — human_review
 
@@ -2358,7 +2358,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100098 — human_review
 
@@ -2366,7 +2366,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100099 — reply_with_status
 
@@ -2382,7 +2382,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100101 — reply_with_status
 
@@ -2398,7 +2398,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100103 — human_review
 
@@ -2406,7 +2406,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100104 — human_review
 
@@ -2414,7 +2414,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100105 — human_review
 
@@ -2422,7 +2422,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100106 — reply_with_status
 
@@ -2446,7 +2446,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100109 — human_review
 
@@ -2454,7 +2454,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100110 — human_review
 
@@ -2462,7 +2462,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100111 — reply_with_status
 
@@ -2478,7 +2478,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100113 — reply_with_status
 
@@ -2494,7 +2494,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100115 — human_review
 
@@ -2502,7 +2502,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100116 — human_review
 
@@ -2510,7 +2510,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100117 — human_review
 
@@ -2518,7 +2518,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100118 — reply_with_status
 
@@ -2542,7 +2542,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100121 — human_review
 
@@ -2550,7 +2550,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100122 — human_review
 
@@ -2558,7 +2558,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100123 — reply_with_status
 
@@ -2574,7 +2574,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100125 — reply_with_status
 
@@ -2590,7 +2590,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100127 — human_review
 
@@ -2598,7 +2598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100128 — human_review
 
@@ -2606,7 +2606,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100129 — human_review
 
@@ -2614,7 +2614,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100130 — reply_with_status
 
@@ -2638,7 +2638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100133 — human_review
 
@@ -2646,7 +2646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100134 — human_review
 
@@ -2654,7 +2654,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100135 — reply_with_status
 
@@ -2670,7 +2670,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100137 — human_review
 
@@ -2678,7 +2678,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100138 — human_review
 
@@ -2686,7 +2686,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100139 — human_review
 
@@ -2694,7 +2694,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100140 — human_review
 
@@ -2702,7 +2702,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100141 — human_review
 
@@ -2710,7 +2710,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100142 — reply_with_status
 
@@ -2734,7 +2734,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100145 — human_review
 
@@ -2742,7 +2742,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100146 — human_review
 
@@ -2750,7 +2750,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100147 — reply_with_status
 
@@ -2766,7 +2766,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100149 — reply_with_status
 
@@ -2782,7 +2782,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100151 — human_review
 
@@ -2790,7 +2790,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100152 — human_review
 
@@ -2798,7 +2798,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100153 — human_review
 
@@ -2806,7 +2806,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100154 — reply_with_status
 
@@ -2830,7 +2830,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100157 — human_review
 
@@ -2838,7 +2838,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100158 — human_review
 
@@ -2846,7 +2846,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100159 — reply_with_status
 
@@ -2862,7 +2862,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100161 — reply_with_status
 
@@ -2878,7 +2878,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100163 — human_review
 
@@ -2886,7 +2886,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100164 — human_review
 
@@ -2894,7 +2894,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100165 — human_review
 
@@ -2902,7 +2902,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100166 — reply_with_status
 
@@ -2918,7 +2918,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100168 — human_review
 
@@ -2926,7 +2926,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100169 — human_review
 
@@ -2934,7 +2934,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100170 — human_review
 
@@ -2942,7 +2942,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100171 — human_review
 
@@ -2950,7 +2950,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100172 — human_review
 
@@ -2958,7 +2958,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100173 — reply_with_status
 
@@ -2974,7 +2974,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100175 — human_review
 
@@ -2982,7 +2982,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100176 — human_review
 
@@ -2990,7 +2990,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100177 — human_review
 
@@ -2998,7 +2998,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100178 — reply_with_status
 
@@ -3014,7 +3014,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100180 — human_review
 
@@ -3022,7 +3022,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100181 — human_review
 
@@ -3030,7 +3030,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100182 — human_review
 
@@ -3038,7 +3038,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100183 — reply_with_status
 
@@ -3054,7 +3054,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100185 — reply_with_status
 
@@ -3070,7 +3070,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100187 — human_review
 
@@ -3078,7 +3078,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100188 — human_review
 
@@ -3086,7 +3086,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100189 — human_review
 
@@ -3094,7 +3094,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100190 — reply_with_status
 
@@ -3110,7 +3110,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100192 — human_review
 
@@ -3118,7 +3118,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100193 — human_review
 
@@ -3126,7 +3126,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100194 — human_review
 
@@ -3134,7 +3134,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100195 — reply_with_status
 
@@ -3150,7 +3150,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100197 — reply_with_status
 
@@ -3166,7 +3166,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100199 — human_review
 
@@ -3174,7 +3174,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100200 — human_review
 
@@ -3182,14 +3182,14 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100201 — suggest_only
 
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100202 — suggest_only
@@ -3197,7 +3197,7 @@ Evidence:
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100203 — suggest_only
@@ -3205,7 +3205,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100204 — suggest_only
@@ -3213,7 +3213,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100205 — suggest_only
@@ -3221,7 +3221,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100206 — suggest_only
@@ -3229,7 +3229,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100207 — suggest_only
@@ -3237,7 +3237,7 @@ Evidence:
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100208 — suggest_only
@@ -3245,7 +3245,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100209 — suggest_only
@@ -3253,7 +3253,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100210 — suggest_only
@@ -3261,7 +3261,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100211 — suggest_only
@@ -3269,7 +3269,7 @@ Evidence:
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100212 — suggest_only
@@ -3277,7 +3277,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100213 — suggest_only
@@ -3285,7 +3285,7 @@ Evidence:
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100214 — suggest_only
@@ -3293,7 +3293,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100215 — suggest_only
@@ -3301,7 +3301,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100216 — suggest_only
@@ -3309,7 +3309,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100217 — suggest_only
@@ -3317,7 +3317,7 @@ Evidence:
 Route to protected queue (confidence=0.87).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100218 — suggest_only
@@ -3325,7 +3325,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100219 — suggest_only
@@ -3333,7 +3333,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100220 — suggest_only
@@ -3341,7 +3341,7 @@ Evidence:
 Route to protected queue (confidence=0.88).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100221 — human_review
@@ -3350,7 +3350,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100222 — human_review
 
@@ -3358,7 +3358,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100223 — human_review
 
@@ -3366,7 +3366,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100224 — human_review
 
@@ -3374,7 +3374,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100225 — human_review
 
@@ -3382,7 +3382,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100226 — human_review
 
@@ -3390,7 +3390,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100227 — human_review
 
@@ -3398,7 +3398,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100228 — human_review
 
@@ -3406,7 +3406,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100229 — human_review
 
@@ -3414,7 +3414,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100230 — propose_close_stale
 
@@ -3446,7 +3446,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100234 — human_review
 
@@ -3454,7 +3454,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100235 — human_review
 
@@ -3462,7 +3462,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100236 — human_review
 
@@ -3470,7 +3470,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100237 — human_review
 
@@ -3478,7 +3478,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100238 — human_review
 
@@ -3486,7 +3486,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100239 — human_review
 
@@ -3494,7 +3494,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100240 — human_review
 
@@ -3502,7 +3502,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100241 — human_review
 
@@ -3510,7 +3510,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100242 — human_review
 
@@ -3518,7 +3518,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100243 — propose_close_stale
 
@@ -3534,7 +3534,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100245 — human_review
 
@@ -3542,7 +3542,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100246 — human_review
 
@@ -3550,7 +3550,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100247 — human_review
 
@@ -3558,7 +3558,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100248 — human_review
 
@@ -3566,7 +3566,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100249 — human_review
 
@@ -3574,7 +3574,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100250 — human_review
 
@@ -3582,7 +3582,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100251 — propose_close_stale
 
@@ -3598,7 +3598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100253 — human_review
 
@@ -3606,7 +3606,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100254 — propose_close_stale
 
@@ -3622,7 +3622,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100256 — propose_close_stale
 
@@ -3638,7 +3638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100258 — human_review
 
@@ -3646,7 +3646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100259 — propose_close_stale
 
@@ -4110,7 +4110,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100317 — propose_close_stale
 
@@ -4126,7 +4126,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100319 — human_review
 
@@ -4134,7 +4134,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100320 — human_review
 
@@ -4142,7 +4142,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100321 — human_review
 
@@ -4150,7 +4150,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100322 — human_review
 
@@ -4158,7 +4158,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100323 — propose_close_stale
 
@@ -4174,7 +4174,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100325 — propose_close_stale
 
@@ -4190,7 +4190,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100327 — human_review
 
@@ -4198,7 +4198,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100328 — propose_close_stale
 
@@ -4214,7 +4214,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100330 — human_review
 
@@ -4222,7 +4222,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100331 — human_review
 
@@ -4230,7 +4230,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100332 — human_review
 
@@ -4238,7 +4238,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100333 — propose_close_stale
 
@@ -4254,7 +4254,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100335 — propose_close_stale
 
@@ -4270,7 +4270,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100337 — human_review
 
@@ -4278,7 +4278,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100338 — human_review
 
@@ -4286,7 +4286,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100339 — human_review
 
@@ -4294,7 +4294,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100340 — propose_close_stale
 
@@ -4310,7 +4310,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100342 — human_review
 
@@ -4318,7 +4318,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100343 — propose_close_stale
 
@@ -4342,7 +4342,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100346 — human_review
 
@@ -4350,7 +4350,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100347 — human_review
 
@@ -4358,7 +4358,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100348 — human_review
 
@@ -4366,7 +4366,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100349 — propose_close_stale
 
@@ -4382,7 +4382,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100351 — human_review
 
@@ -4390,7 +4390,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100352 — human_review
 
@@ -4398,7 +4398,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100353 — human_review
 
@@ -4406,7 +4406,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100354 — propose_close_stale
 
@@ -4422,7 +4422,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100356 — propose_close_stale
 
@@ -4438,7 +4438,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100358 — propose_close_stale
 
@@ -4454,7 +4454,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100360 — human_review
 
@@ -4462,7 +4462,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100361 — propose_close_stale
 
@@ -4478,7 +4478,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100363 — human_review
 
@@ -4486,7 +4486,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100364 — propose_close_stale
 
@@ -4502,7 +4502,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100366 — propose_close_stale
 
@@ -4526,7 +4526,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100369 — human_review
 
@@ -4534,7 +4534,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100370 — human_review
 
@@ -4542,7 +4542,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100371 — human_review
 
@@ -4550,7 +4550,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100372 — human_review
 
@@ -4558,7 +4558,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100373 — propose_close_stale
 
@@ -4590,7 +4590,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100377 — human_review
 
@@ -4598,7 +4598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100378 — propose_close_stale
 
@@ -4614,7 +4614,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100380 — human_review
 
@@ -4622,7 +4622,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100381 — propose_close_stale
 
@@ -4638,7 +4638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100383 — human_review
 
@@ -4646,7 +4646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100384 — human_review
 
@@ -4654,7 +4654,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100385 — human_review
 
@@ -4662,7 +4662,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100386 — human_review
 
@@ -4670,7 +4670,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100387 — propose_close_stale
 
@@ -4686,7 +4686,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100389 — propose_close_stale
 
@@ -4702,7 +4702,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100419 — propose_close_stale
 
@@ -4718,7 +4718,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100423 — propose_close_stale
 
@@ -4734,7 +4734,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100431 — propose_close_stale
 
@@ -4750,7 +4750,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100435 — propose_close_stale
 
@@ -4766,7 +4766,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100439 — propose_close_stale
 
@@ -4790,7 +4790,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100451 — propose_close_stale
 
@@ -4806,7 +4806,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100453 — propose_close_stale
 
@@ -4822,7 +4822,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100467 — propose_close_stale
 
@@ -4838,7 +4838,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100471 — propose_close_stale
 
@@ -4854,7 +4854,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100481 — propose_close_stale
 
@@ -4870,7 +4870,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100485 — propose_close_stale
 
