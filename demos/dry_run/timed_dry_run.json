@@ -9,7 +9,7 @@
     "actions": 511,
     "clusters": 38,
     "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_20261210005019_20261210T005049Z",
-    "router_backend": "distilbert"
+    "router_backend": "router"
   },
   "agent2": {
     "ticket_id": "INC-SLACK-CD1CD210",
