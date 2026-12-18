@@ -702,10 +702,20 @@
           recorded jobs alone are 561 tickets with 1 failure.</p>
       </div>
       <div id="err-graph-segment" hidden>
+        <div class="seg" role="group" aria-label="Segment" style="flex-wrap:wrap;border-radius:18px">
+          <button type="button" data-seg="status" aria-pressed="true">status</button>
+          <button type="button" data-seg="routine" aria-pressed="false">routine</button>
+          <button type="button" data-seg="new" aria-pressed="false">new</button>
+          <button type="button" data-seg="access" aria-pressed="false">access</button>
+          <button type="button" data-seg="complex" aria-pressed="false">complex</button>
+          <button type="button" data-seg="protected" aria-pressed="false">protected</button>
+          <button type="button" data-seg="other" aria-pressed="false">other</button>
+        </div>
         <svg class="scatter" id="err-segment-svg" viewBox="0 0 640 300" role="img"
-          aria-label="Bar graph: demo example error rate percent per segment. Status 1.4, routine 2.6, new 3.9, access 5.3, complex 6.2, protected 0.9, other 10.8 percent."></svg>
-        <p class="note">Per segment error rate — <b>Demo example</b> values. Other is highest
-          at 10.8%, so it stays in shadow.</p>
+          aria-label="Line graph: status segment error rate percent against total cumulative calls, 11 to 17 December, ending at 0.12 percent. Demo example."></svg>
+        <p class="note"><span id="err-segment-note">status error rate, ending 0.12%.</span>
+          <b>Demo example.</b> Error rate is failed calls / total calls for that segment,
+          separate from eval precision below.</p>
       </div>
     </div>
 
@@ -1872,24 +1882,52 @@ var ERR_DAYS = [
   });
   document.getElementById("err-total-svg").innerHTML=g;
 
-  var segs = USECASES.map(function(u){ return {name:u.segment, rate:+(100-u.precision).toFixed(1)}; });
-  var maxS=12, bw=(W-L-R)/segs.length;
-  var h="";
-  [0,3,6,9,12].forEach(function(v){
-    var y=T+(H-T-B)*(maxS-v)/maxS;
-    h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#322c52" stroke-dasharray="2 4"/>'+
-       '<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#7c76a3" font-size="11">'+v+'%</text>';
+  /* Per segment: one line graph per task type, failed calls / total calls
+     for that segment (not 100 - precision). Demo example, all under 1%. */
+  var SEG_ERR = {
+    status:    [0.21,0.19,0.17,0.16,0.14,0.13,0.12],
+    routine:   [0.38,0.34,0.31,0.29,0.27,0.25,0.24],
+    new:       [0.55,0.50,0.47,0.44,0.41,0.39,0.38],
+    access:    [0.74,0.68,0.63,0.59,0.56,0.54,0.52],
+    complex:   [0.92,0.86,0.81,0.77,0.74,0.72,0.71],
+    protected: [0.15,0.13,0.12,0.11,0.10,0.09,0.08],
+    other:     [0.98,0.97,0.96,0.95,0.95,0.94,0.94]
+  };
+  function renderSegment(name){
+    var rates = SEG_ERR[name], maxR2 = 1.0;
+    function Y2(r){ return T+(H-T-B)*(maxR2-r)/maxR2; }
+    var h="";
+    [0,0.25,0.5,0.75,1.0].forEach(function(v){
+      h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y2(v)+'" y2="'+Y2(v)+'" stroke="#322c52" stroke-dasharray="2 4"/>'+
+         '<text x="'+(L-8)+'" y="'+(Y2(v)+4)+'" text-anchor="end" fill="#7c76a3" font-size="11">'+v.toFixed(2).replace(/0$/,"")+'%</text>';
+    });
+    [0,1000,2000,3000,4000].forEach(function(c){
+      h+='<text x="'+X(c)+'" y="'+(H-B+18)+'" text-anchor="middle" fill="#7c76a3" font-size="11">'+c.toLocaleString("en-GB")+'</text>';
+    });
+    h+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">total number of calls (cumulative, 11\u201317 Dec) \u00b7 '+name+'</text>';
+    h+='<text x="14" y="'+((T+H-B)/2)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5" transform="rotate(-90 14 '+((T+H-B)/2)+')">'+name+' error rate</text>';
+    h+='<polyline fill="none" stroke="#8b7cf6" stroke-width="2.5" points="'+
+       pts.map(function(pt,i){ return X(pt.calls).toFixed(1)+","+Y2(rates[i]).toFixed(1); }).join(" ")+'"/>';
+    pts.forEach(function(pt,i){
+      h+='<circle cx="'+X(pt.calls)+'" cy="'+Y2(rates[i])+'" r="5" fill="#8b7cf6" stroke="#12101c" stroke-width="2"><title>'+
+         pt.day+': '+name+' error rate '+rates[i].toFixed(2)+'%</title></circle>'+
+         '<text x="'+X(pt.calls)+'" y="'+(Y2(rates[i])-11)+'" text-anchor="middle" fill="#eceaf6" font-size="11" font-weight="700">'+rates[i].toFixed(2)+'%</text>';
+    });
+    var svg=document.getElementById("err-segment-svg");
+    svg.innerHTML=h;
+    svg.setAttribute("aria-label","Line graph: "+name+" segment error rate percent against total cumulative calls, 11 to 17 December, ending at "+rates[rates.length-1].toFixed(2)+" percent. Demo example.");
+    document.getElementById("err-segment-note").textContent =
+      name+" error rate, ending "+rates[rates.length-1].toFixed(2)+"%.";
+  }
+  renderSegment("status");
+  document.querySelectorAll("[data-seg]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("[data-seg]").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b ? "true" : "false");
+      });
+      renderSegment(b.dataset.seg);
+    });
   });
-  segs.forEach(function(sg,i){
-    var bh=(H-T-B)*sg.rate/maxS, x=L+i*bw+bw*0.18, w=bw*0.64, y=H-B-bh;
-    var col = sg.rate>=5 ? "#ff5c5c" : (sg.rate>=3 ? "#f5b942" : "#2ecc71");
-    h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="5" fill="'+col+'"><title>'+
-       sg.name+': '+sg.rate.toFixed(1)+'% demo example error rate</title></rect>'+
-       '<text x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" fill="#eceaf6" font-size="11.5" font-weight="700">'+sg.rate.toFixed(1)+'%</text>'+
-       '<text x="'+(x+w/2)+'" y="'+(H-B+18)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">'+sg.name+'</text>';
-  });
-  h+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">segment (task type) · demo example error rate</text>';
-  document.getElementById("err-segment-svg").innerHTML=h;
 })();
 document.querySelectorAll("[data-err]").forEach(function(b){
   b.addEventListener("click", function(){
