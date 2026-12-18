@@ -386,6 +386,8 @@
   .ba-col dl{display:grid;grid-template-columns:104px 1fr;gap:5px 10px;margin:0;font-size:12.5px}
   .ba-col dt{color:var(--faint)} .ba-col dd{margin:0;overflow-wrap:anywhere}
   .ba-value{margin:0 0 4px;font-size:13.5px}
+  #sheet-ba[hidden]{display:none}
+  .ba-actions{margin-top:4px}
   .original-task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);margin-top:12px}
   .original-task[hidden]{display:none}
   .original-task h3{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
@@ -538,8 +540,11 @@
       <span class="s-id" id="sheet-id"></span>
       <h2 id="sheet-title"></h2>
       <div id="sheet-tags"></div>
-      <div id="sheet-ba"></div>
       <dl id="sheet-fields"></dl>
+      <div class="s-actions ba-actions">
+        <button type="button" id="sheet-ba-btn" aria-expanded="false" aria-controls="sheet-ba">Show before/After</button>
+      </div>
+      <div id="sheet-ba" hidden></div>
       <div class="s-actions">
         <button type="button" id="sheet-json-btn">View as JSON</button>
         <button type="button" id="sheet-link-btn">Copy deep link</button>
@@ -2273,6 +2278,10 @@ function openTicket(id, pushHash){
   var tr = document.getElementById("sheet-trace");
   tr.href = traceURL(t); tr.style.display = "";
   currentTicket = t;
+  var baBtn = document.getElementById("sheet-ba-btn");
+  baBtn.textContent = "Show before/After";
+  baBtn.setAttribute("aria-expanded", "false");
+  document.getElementById("sheet-ba").hidden = true;
   var origBtn = document.getElementById("sheet-original-btn");
   origBtn.textContent = "Show original task";
   origBtn.setAttribute("aria-expanded", "false");
@@ -2301,6 +2310,13 @@ document.getElementById("sheet-json-btn").addEventListener("click", function(){
   var pre = document.getElementById("sheet-json");
   pre.hidden = !pre.hidden;
   this.textContent = pre.hidden ? "View as JSON" : "Hide JSON";
+});
+document.getElementById("sheet-ba-btn").addEventListener("click", function(){
+  var panel = document.getElementById("sheet-ba");
+  var opening = panel.hidden;
+  panel.hidden = !opening;
+  this.textContent = opening ? "Hide before/After" : "Show before/After";
+  this.setAttribute("aria-expanded", opening ? "true" : "false");
 });
 document.getElementById("sheet-original-btn").addEventListener("click", function(){
   var panel = document.getElementById("sheet-original");
