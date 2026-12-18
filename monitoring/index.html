@@ -48,8 +48,6 @@
   .panel h2{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:600;
     text-transform:uppercase;letter-spacing:.06em}
   .note{color:var(--faint);font-size:12.5px;margin:10px 0 0}
-  .sim-banner{background:var(--amber-dim);border:1px solid var(--amber);border-radius:12px;padding:12px 15px;font-size:13.5px;margin-bottom:14px;color:var(--ink)}
-  .sim-banner b{color:var(--amber)}
   .sim-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--amber-dim);color:var(--amber);white-space:nowrap}
   .chart-head{display:flex;justify-content:space-between;align-items:flex-start;
     gap:12px;flex-wrap:wrap;margin-bottom:6px}
@@ -441,7 +439,7 @@
   <h1>Harbor Wireless — job monitor</h1>
   <p class="sub">Call history from the completed-tasks repository
     <a href="https://github.com/assaj2/harbor-wireless">assaj2/harbor-wireless</a> ·
-    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only · includes simulated 11–17 Dec data, see banner below</p>
+    snapshot taken 17 Dec 2026, 09:18 GMT — ask to refresh it after new runs · synthetic data only · includes simulated 11–17 Dec data</p>
 
   <div class="tabs" role="tablist" aria-label="Monitor views">
     <button role="tab" id="tabbtn-monitor" aria-selected="true" aria-controls="tab-monitor">1 · Executive summary<small>stats, ROI, tickets, cost</small></button>
@@ -449,7 +447,6 @@
   </div>
 
   <section class="tab-panel" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor">
-  <div class="sim-banner"><b>Simulated data 11–17 Dec — hypothetical nightly batches and single calls, for demo only, not real runs.</b> 7 simulated nightly batches (500 tickets each) + 17 simulated single-ticket calls = 3,517 simulated tickets, plotted on the graph below. The genuinely recorded jobs (561 tickets, 16–17 Dec) are unchanged and marked Recorded; simulated jobs are marked <b>SIMULATED</b> everywhere and have no GitHub approval_queue file — do not click through expecting one. Simulated tickets are not listed individually in Ticket view.</div>
   <div class="stats">
     <div class="stat"><div class="n" id="s-spend">—</div><div class="l">Estimated spend so far</div>
       <div class="s">estimate, see Cost per job</div></div>
