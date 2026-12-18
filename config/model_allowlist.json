@@ -15,7 +15,7 @@
     "router_layer_2": {
       "model": "grok-4.3",
       "kind": "grok_structured_router",
-      "note": "Alex-approved 16 Dec 2026: Grok 4.3 structured JSON router (one category from fixed taxonomy). Exact backend/model string returned by src.classifier.router.GrokRouter. DistilBERT is RETIRED — distilbert or tfidf_fallback is a mismatch."
+      "note": "Alex-approved 16 Dec 2026: Grok 4.3 structured JSON router (one category from fixed taxonomy). Exact backend/model string returned by src.classifier.router.GrokRouter. Any other backend string is a mismatch."
     },
     "triage_layer_3": {
       "model": "synthetic_grok_v1",
