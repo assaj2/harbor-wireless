@@ -13,7 +13,7 @@ from typing import Any
 
 import pandas as pd
 
-from src.classifier.router import DistilBERTRouter
+from src.classifier.router import GrokRouter
 from src.common.approval_queue import enqueue_actions
 from src.common.config import DATA_DIR, MODEL_DIR, REPORTS_DIR
 from src.common.ingestion import ingest_dataframe, structured_from_slack
@@ -36,8 +36,8 @@ def _audit(event: str, **payload: Any) -> None:
         f.write(json.dumps(rec) + "\n")
 
 
-def _load_router() -> DistilBERTRouter:
-    router = DistilBERTRouter()
+def _load_router() -> GrokRouter:
+    router = GrokRouter()
     if (MODEL_DIR / "meta.json").exists():
         try:
             return router.load()
