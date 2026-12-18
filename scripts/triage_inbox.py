@@ -19,15 +19,22 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.triage_engine import new_batch_id, triage_frame  # noqa: E402
 from src.common.ingestion import structured_from_slack  # noqa: E402
+from src.pii.scrubber import scrub_text  # noqa: E402
 
 
 def payload_to_frame(payload: dict) -> pd.DataFrame:
     structured = structured_from_slack(payload)
     ticket_id = str(payload.get("ticket_id") or f"INC-SLACK-{uuid.uuid4().hex[:8].upper()}")
+    # Requester is not sent to the router, but it is stored on the row.
+    # Scrub it here so an address never sits in the frame or the results CSV.
+    requester = scrub_text(
+        str(structured.get("requester") or ""),
+        ticket_id=ticket_id,
+    ).scrubbed
     row = {
         "ticket_id": ticket_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "requester": structured.get("requester", ""),
+        "requester": requester,
         "channel": structured.get("channel", "slack"),
         "system": structured.get("system", ""),
         "error_code": structured.get("error_code", ""),
