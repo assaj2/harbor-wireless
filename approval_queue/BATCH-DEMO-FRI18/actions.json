@@ -24,7 +24,7 @@
     "requires_approval": true,
     "proposed_text": "Route to protected (confidence=0.86).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "batch_id=BATCH-DEMO-FRI18"
     ],
     "auto_close_eligible": false,
