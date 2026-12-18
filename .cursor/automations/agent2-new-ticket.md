@@ -20,7 +20,7 @@ Execution trace — one per task, findable without asking Cursor. Every complete
 Model pinning — pinned per step in code/config, not in prompt text alone. One exact model per step, logged in every per-task trace:
 - PII scrub Layer 1: deterministic regex, no model.
 - PII catch-net Layer 1b: Grok 4.1 Fast Reasoning only, flagging only, can only tighten, never release.
-- Router Layer 2: Grok 4.3 only (structured JSON, one category from fixed taxonomy). DistilBERT is retired — do not call DistilBERT for routing.
+- Router Layer 2: Grok 4.3 only (structured JSON, one category from fixed taxonomy).
 - Triage Layer 3: Grok, eligible tickets only, on scrubbed fields only.
 - Automation runner itself: Grok 4.7 High Fast, as set in the Cursor Automation UI, executor only — it runs the fixed script, it does not choose the model for any step.
 The script must call the pinned model by exact name for that step, and fail that ticket, with a trace entry saying model mismatch, if the configured model is different, missing, or the call returns a different model. Fail closed to human_review, do not fall back to another model silently. A small model allow-list config in the repo lists step to exact model, and the script checks it at the start of each run. If the allow-list is missing or a step has no pinned model, fail the run with a clear error, do not run with an unpinned model. Log the model used in every per-task trace.
