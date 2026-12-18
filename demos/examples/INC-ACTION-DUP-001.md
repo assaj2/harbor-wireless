@@ -14,7 +14,7 @@
 
 Classification: none yet — unclassified. Proposed action: none yet.
 
-**In-process parent task:** INC-PARENT-OUTLOOK (demo example), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
+**In-process parent task:** INC100214, "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
 
 ## After — triaged, action plan proposed
 
@@ -37,12 +37,12 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
 ### Step 1 — merge_duplicate
 
 - **Action type:** `merge_duplicate`
-- **Target:** INC-ACTION-DUP-001 merges into parent task INC-PARENT-OUTLOOK (in process)
+- **Target:** INC-ACTION-DUP-001 merges into parent task INC100214 (in process)
 - **Tool:** none, this is a task operation, not a tool call
-- **Arguments:** `source_ticket_id: INC-ACTION-DUP-001`, `parent_ticket_id: INC-PARENT-OUTLOOK`, `merge_reason: same Outlook send error, same morning, colleagues affected`
+- **Arguments:** `source_ticket_id: INC-ACTION-DUP-001`, `parent_ticket_id: INC100214`, `merge_reason: same Outlook send error, same morning, colleagues affected`
 - **Preconditions:** parent task open and in process; duplicate match confidence above threshold; no protected data in either task; Layer 1 security scrub passed on both tasks
 - **Human approval gate:** required, suggest-only in V1 until the duplicate use case passes its own gate (95% precision, under 2% overturn). No auto-merge before that.
-- **Expected result:** INC-ACTION-DUP-001 linked into INC-PARENT-OUTLOOK, requester follows the parent task, one investigation, one fix, one status thread
+- **Expected result:** INC-ACTION-DUP-001 linked into INC100214, requester follows the parent task, one investigation, one fix, one status thread
 - **Rollback / undo:** unmerge restores INC-ACTION-DUP-001 as a standalone open task with its original fields; link and unmerge both logged
 - **Failure handling:** exception queue, human decides, no retry loop beyond 1 attempt
 - **Idempotency key:** `INC-ACTION-DUP-001:step1:merge_duplicate:4e45b04edbeb0ac9`
@@ -52,7 +52,7 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
 - **Action type:** `tool_call`
 - **Target:** requester of INC-ACTION-DUP-001 (placeholder, scrubbed)
 - **Tool name:** `send_status_update` (allowlisted; this is the only tool in the duplicate path, no other tools are proposed)
-- **Arguments (scrubbed, no PII, no passwords):** `ticket_id: INC-PARENT-OUTLOOK`, `status: in_process`, `eta: from parent task status update`, `message_template: parent_status_update_v1`, `recipient: requester_placeholder`
+- **Arguments (scrubbed, no PII, no passwords):** `ticket_id: INC100214`, `status: in_process`, `eta: from parent task status update`, `message_template: parent_status_update_v1`, `recipient: requester_placeholder`
 - **Preconditions:** step 1 approved and completed, or approved in the same plan in order; parent status and ETA current; message contains no PII, IDs, passwords or tokens
 - **Human approval gate:** required, suggest-only in V1 until the use case passes its own gate. The human sees the exact message before it is sent.
 - **Expected result:** requester receives the parent status and ETA and follows the parent task instead of chasing a duplicate
@@ -70,16 +70,16 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
   "demo_example": true,
   "headline": "\"Email is down again??\" — duplicate of the in-process Outlook outage, merge into parent",
   "proposed_action": "action_flow_merge_then_tool_call",
-  "parent_ticket_id": "INC-PARENT-OUTLOOK",
+  "parent_ticket_id": "INC100214",
   "action_plan": [
     {
       "step": 1,
       "action_type": "merge_duplicate",
-      "target": "INC-PARENT-OUTLOOK",
+      "target": "INC100214",
       "tool": null,
       "arguments": {
         "source_ticket_id": "INC-ACTION-DUP-001",
-        "parent_ticket_id": "INC-PARENT-OUTLOOK",
+        "parent_ticket_id": "INC100214",
         "merge_reason": "same Outlook send error, same morning, colleagues affected"
       },
       "preconditions": [
@@ -89,7 +89,7 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
         "Layer 1 security scrub passed on both tasks"
       ],
       "human_approval_gate": "required, suggest-only in V1 until the use case passes its own gate (95% precision, under 2% overturn)",
-      "expected_result": "INC-ACTION-DUP-001 linked into INC-PARENT-OUTLOOK, requester follows the parent task, one investigation, one fix",
+      "expected_result": "INC-ACTION-DUP-001 linked into INC100214, requester follows the parent task, one investigation, one fix",
       "rollback": "unmerge restores INC-ACTION-DUP-001 as a standalone open task with its original fields; link and unmerge both logged",
       "failure_handling": "exception queue, human decides, no retry loop beyond 1 attempt",
       "idempotency_key": "INC-ACTION-DUP-001:step1:merge_duplicate:4e45b04edbeb0ac9"
@@ -100,7 +100,7 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
       "target": "requester_placeholder",
       "tool": "send_status_update",
       "arguments": {
-        "ticket_id": "INC-PARENT-OUTLOOK",
+        "ticket_id": "INC100214",
         "status": "in_process",
         "eta": "from parent task status update",
         "message_template": "parent_status_update_v1",
@@ -124,7 +124,7 @@ Duplicate check first, hard-coded order. Nothing executes before human approval 
   "next_owner": "human approver",
   "evidence": [
     "Same Outlook send error as colleagues",
-    "Matches parent INC-PARENT-OUTLOOK in process"
+    "Matches parent INC100214 in process"
   ]
 }
 ```

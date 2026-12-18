@@ -22,7 +22,7 @@ Yes, this is one automation, not two. The flow is hard-coded and sequential, the
 
 Classification: none yet — unclassified. Proposed action: none yet.
 
-**In-process parent task:** INC-PARENT-OUTLOOK (demo example), "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
+**In-process parent task:** INC100214, "Outlook send failures, whole team", status in process, fix being worked, ETA in the parent status update.
 
 ## After — triaged
 
@@ -45,28 +45,28 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
 ### Step 1 — merge_duplicate
 
 - **Action type:** `merge_duplicate`
-- **Target:** INC-ACTION-001 merges into parent task INC-PARENT-OUTLOOK (in process)
+- **Target:** INC-ACTION-001 merges into parent task INC100214 (in process)
 - **Tool:** none, this is a task operation, not a tool call
-- **Arguments:** `source_ticket_id: INC-ACTION-001`, `parent_ticket_id: INC-PARENT-OUTLOOK`, `merge_reason: same Outlook send error, same morning, colleagues affected`
+- **Arguments:** `source_ticket_id: INC-ACTION-001`, `parent_ticket_id: INC100214`, `merge_reason: same Outlook send error, same morning, colleagues affected`
 - **Preconditions:** parent task is open and in process; duplicate match confidence above threshold; no protected data in either task; Layer 1 security scrub passed on both tasks
 - **Human approval gate:** required. Suggest-only in V1 until the duplicate use case passes its own gate (95% precision, under 2% overturn). No auto-merge before that.
-- **Expected result:** INC-ACTION-001 is linked into INC-PARENT-OUTLOOK, requester added as a follower of the parent, one investigation, one fix, one status thread
+- **Expected result:** INC-ACTION-001 is linked into INC100214, requester added as a follower of the parent, one investigation, one fix, one status thread
 - **Rollback / undo:** unmerge restores INC-ACTION-001 as a standalone open task with its original fields; the link and the unmerge are both logged
 - **Failure handling:** if the merge fails, the step goes to the exception queue, a human decides, no retry loop beyond 1 attempt
-- **Idempotency key:** `INC-ACTION-001:merge_duplicate:INC-PARENT-OUTLOOK`
+- **Idempotency key:** `INC-ACTION-001:merge_duplicate:INC100214`
 
 ### Step 2 — tool_call: send_status_update
 
 - **Action type:** `tool_call`
 - **Target:** requester of INC-ACTION-001 (placeholder, scrubbed)
 - **Tool name:** `send_status_update` (allowlisted tool, one tool is enough here; a tool set is allowed only when one tool cannot complete the action, each tool in the set gets its own step, gate and idempotency key)
-- **Arguments (scrubbed, no PII, no passwords):** `ticket_id: INC-PARENT-OUTLOOK`, `status: in_process`, `eta: from parent task status update`, `message_template: parent_status_update_v1`, `recipient: requester_placeholder`
+- **Arguments (scrubbed, no PII, no passwords):** `ticket_id: INC100214`, `status: in_process`, `eta: from parent task status update`, `message_template: parent_status_update_v1`, `recipient: requester_placeholder`
 - **Preconditions:** step 1 approved and completed, or approved to run in the same plan in order; parent status and ETA are current; message contains no PII, IDs, passwords or tokens
 - **Human approval gate:** required. Suggest-only in V1 until the use case passes its own gate. The human sees the exact message before it is sent.
 - **Expected result:** requester receives the parent status and ETA and follows the parent task instead of chasing a duplicate
 - **Rollback / undo:** a sent message cannot be unsent; undo is a follow-up correction message, proposed as a new step for human approval, never sent automatically
 - **Failure handling:** if the tool call fails, the step goes to the exception queue, a human decides, no retry loop beyond 1 attempt, and the merge from step 1 stays in place unless a human unmerges
-- **Idempotency key:** `INC-ACTION-001:tool_call:send_status_update:INC-PARENT-OUTLOOK`
+- **Idempotency key:** `INC-ACTION-001:tool_call:send_status_update:INC100214`
 
 ## Guardrails
 
@@ -88,16 +88,16 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
   "demo_example": true,
   "headline": "\"Email is down again??\" — duplicate of the in-process Outlook outage, merge and send parent status",
   "proposed_action": "action_flow_merge_then_tool_call",
-  "parent_ticket_id": "INC-PARENT-OUTLOOK",
+  "parent_ticket_id": "INC100214",
   "action_plan": [
     {
       "step": 1,
       "action_type": "merge_duplicate",
-      "target": "INC-PARENT-OUTLOOK",
+      "target": "INC100214",
       "tool": null,
       "arguments": {
         "source_ticket_id": "INC-ACTION-001",
-        "parent_ticket_id": "INC-PARENT-OUTLOOK",
+        "parent_ticket_id": "INC100214",
         "merge_reason": "same Outlook send error, same morning, colleagues affected"
       },
       "preconditions": [
@@ -107,10 +107,10 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
         "Layer 1 security scrub passed on both tasks"
       ],
       "human_approval_gate": "required, suggest-only in V1 until duplicate use case passes its gate",
-      "expected_result": "INC-ACTION-001 linked into INC-PARENT-OUTLOOK, requester follows the parent task",
+      "expected_result": "INC-ACTION-001 linked into INC100214, requester follows the parent task",
       "rollback": "unmerge restores INC-ACTION-001 as a standalone open task",
       "failure_handling": "exception queue, human decides, no retry loop beyond 1 attempt",
-      "idempotency_key": "INC-ACTION-001:merge_duplicate:INC-PARENT-OUTLOOK"
+      "idempotency_key": "INC-ACTION-001:merge_duplicate:INC100214"
     },
     {
       "step": 2,
@@ -118,7 +118,7 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
       "target": "requester_placeholder",
       "tool": "send_status_update",
       "arguments": {
-        "ticket_id": "INC-PARENT-OUTLOOK",
+        "ticket_id": "INC100214",
         "status": "in_process",
         "eta": "from parent task status update",
         "message_template": "parent_status_update_v1",
@@ -133,7 +133,7 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
       "expected_result": "requester receives parent status and ETA",
       "rollback": "sent message cannot be unsent; correction message proposed as a new approved step",
       "failure_handling": "exception queue, human decides, no retry loop beyond 1 attempt",
-      "idempotency_key": "INC-ACTION-001:tool_call:send_status_update:INC-PARENT-OUTLOOK"
+      "idempotency_key": "INC-ACTION-001:tool_call:send_status_update:INC100214"
     }
   ],
   "confidence": 0.97,
@@ -142,7 +142,7 @@ Ordered steps. Nothing executes before human approval in V1. Each step has an id
   "evidence": [
     "Same Outlook send error as colleagues",
     "Second report of the same problem this morning",
-    "Matches parent task INC-PARENT-OUTLOOK already in process",
+    "Matches parent task INC100214 already in process",
     "No PII found, no protected data involved"
   ]
 }
