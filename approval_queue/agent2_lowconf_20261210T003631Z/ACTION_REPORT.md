@@ -19,7 +19,7 @@ Ambiguous/low-confidence — queue human. LLM drafting allowed only for extracti
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ## Gate reminder
 

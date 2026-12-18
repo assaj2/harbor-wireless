@@ -8,7 +8,7 @@
     "proposed_text": "Ambiguous/low-confidence \u2014 queue human. LLM drafting allowed only for extraction notes on scrubbed text.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
