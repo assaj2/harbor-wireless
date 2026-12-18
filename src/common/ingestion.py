@@ -62,16 +62,20 @@ def ingest_dataframe(
 def structured_from_slack(payload: dict[str, Any]) -> dict[str, Any]:
     """Agent 2: Slack-style message → structured ticket fields (pre-scrub)."""
     text = str(payload.get("text") or "")
-    user = str(payload.get("user") or "unknown")
+    # Plain ticket payloads (subject/body/requester) are accepted as-is;
+    # Slack-style payloads carry the ticket in "text".
+    subject = str(payload.get("subject") or "")
+    body = str(payload.get("body") or "")
+    user = str(payload.get("user") or payload.get("requester") or "unknown")
     channel = str(payload.get("channel") or "slack")
-    ts = str(payload.get("ts") or "")
+    ts = str(payload.get("ts") or payload.get("created_at") or "")
     return {
-        "source": "slack_webhook",
+        "source": "slack_webhook" if text else "ticket_payload",
         "requester": user,
         "channel": channel,
         "slack_ts": ts,
-        "subject": text[:80] or "Slack intake",
-        "body": text,
+        "subject": subject or text[:80] or "Slack intake",
+        "body": body or text,
         "system": str(payload.get("system") or ""),
         "error_code": str(payload.get("error_code") or ""),
         "related_ticket": str(payload.get("related_ticket") or ""),
