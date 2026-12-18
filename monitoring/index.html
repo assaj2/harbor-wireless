@@ -763,10 +763,10 @@
         <div class="s">nothing promoted yet</div></div>
       <div class="stat"><div class="n">0</div><div class="l">In gate review</div>
         <div class="s">no use case in gate review yet</div></div>
-      <div class="stat"><div class="n">4</div><div class="l">At suggest-only</div>
-        <div class="s">status, routine, new, protected (policy)</div></div>
-      <div class="stat"><div class="n" style="color:var(--cyan)">3</div><div class="l">In shadow</div>
-        <div class="s">access, complex, Other</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">At suggest-only</div>
+        <div class="s">status, routine, new</div></div>
+      <div class="stat"><div class="n" style="color:var(--cyan)">4</div><div class="l">In shadowing</div>
+        <div class="s">access, complex, Other, protected (policy)</div></div>
     </div>
 
     <nav class="jumpnav" aria-label="Models and evals sections">
@@ -856,7 +856,7 @@
             <li>Promote precision above 95% <b>and</b> lead overturn below 2% on that use case's own eval set</li>
             <li>Minimum 200 evaluated tickets, two consecutive eval runs passing</li>
             <li>Human sign-off recorded in the approval packet</li>
-            <li>Protected use cases never promote past suggest-only, whatever the score</li>
+            <li>Protected use cases start in shadowing and are held there by policy, whatever the score</li>
           </ul>
         </div>
         <div class="rule">
@@ -913,7 +913,7 @@ var JOBS = [
   detail:[
    ["Router","Grok 4.3, structured JSON (commit 38ff3bf)"],
    ["Eval gate","PASS on synthetic golden set: promote precision 100% (gate &gt;95%), overturn 0% — 0 of 35 (gate &lt;2%)"],
-   ["Segments","Promote allowed: status, routine, new, complex. Suggest-only: access, other, protected"],
+   ["Segments","Promote allowed: status, routine, new, complex. Shadowing: access, other, protected (policy)"],
    ["Cost","Routing ≈ $0.00083/ticket (Grok 4.3: $1.25 / 1M input, $2.50 / 1M output, $0.20 cached)"]
   ],
   note:"Perfect scores are synthetic, templated data — not a production claim."},
@@ -1707,10 +1707,10 @@ var USECASES = [
   model:"Grok 4.3 router + triage", precision:93.8, overturn:2.6, evalN:231, readiness:68,
   trend:"-0.4 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
   next:"<b>Next:</b> shadowing for now. Overturn is over the 2% limit; splitting multi-step tickets into sub-steps before re-evaluating."},
- {id:"protected", name:"Protected / sensitive", segment:"protected", step:2, state:"held",
+ {id:"protected", name:"Protected / sensitive", segment:"protected", step:1, state:"held",
   model:"Grok 4.3 router + human", precision:99.1, overturn:0.2, evalN:188, readiness:100,
   trend:"flat, at ceiling", lastEval:"16 Dec", nextEval:"23 Dec",
-  next:"<b>Held by policy:</b> gate is met, but protected tickets never promote past suggest-only. A human always decides."},
+  next:"<b>Held in shadowing by policy:</b> gate is met, but protected tickets start in shadowing and stay there. A human always decides."},
  {id:"other", name:"Other / unclassified", segment:"other", step:1, state:"shadow",
   model:"Grok 4.3 router (shadowing)", precision:89.2, overturn:4.8, evalN:340, readiness:41,
   trend:"-3.6 pts, back to shadowing 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
@@ -1761,8 +1761,8 @@ function ucCard(u){
 var ucFilter = "all", ucSort = "readiness";
 function renderUseCases(){
   var list = USECASES.filter(function(u){
-    if (ucFilter==="suggest") return u.state==="suggest" || u.state==="held";
-    if (ucFilter==="shadow") return u.state==="shadow" || u.state==="demoted";
+    if (ucFilter==="suggest") return u.state==="suggest";
+    if (ucFilter==="shadow") return u.state==="shadow" || u.state==="demoted" || u.state==="held";
     return true;
   }).slice();
   list.sort(function(a,b){
@@ -2056,7 +2056,7 @@ var MATRIX = [
  {uc:"complex",   router:94.9, catchnet:98.7, triage:93.8, candidate:92.6,
   status:"● Step 1/4 · shadow. Overturn 2.6% over the 2% limit — not promotable yet."},
  {uc:"protected", router:99.3, catchnet:99.6, triage:99.1, candidate:null,
-  status:"■ Step 2/4 · held by policy. Gate met, never promotes past suggest-only."},
+  status:"■ Step 1/4 · shadowing, held by policy. Gate met, stays in shadowing."},
  {uc:"other",     router:91.4, catchnet:97.9, triage:89.2, candidate:88.5,
   status:"▼ Step 1/4 · shadow since 14 Dec. Overturn spiked to 4.8%; two passing evals to return."}
 ];
