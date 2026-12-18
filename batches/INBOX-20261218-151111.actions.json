@@ -1,0 +1,26 @@
+[
+  {
+    "ticket_id": "INC-DEMO-001",
+    "action": "propose_routine_plan",
+    "segment": "routine",
+    "confidence": 0.96,
+    "requires_approval": true,
+    "headline": "VPN drops after password change \u2014 known fix proposed",
+    "description": "GlobalProtect VPN connects, then drops after about a minute with \"authentication failed\", ever since the user changed their password. It worked fine before the password change.",
+    "recommendation": "This is the known stale cached credential issue. Clear the saved VPN credentials, sign in again with the new password, reconnect and test. A human approves the plan before it is sent.",
+    "proposed_text": "This is the known stale cached credential issue. Clear the saved VPN credentials, sign in again with the new password, reconnect and test. A human approves the plan before it is sent.",
+    "evidence": [
+      "Started right after a password change",
+      "Error is 'authentication failed' about a minute after connecting",
+      "Worked fine before the password change \u2014 matches the stale cached credential playbook",
+      "No PII found, no protected data involved"
+    ],
+    "confidence_reason": "Password change, then authentication failures on VPN \u2014 this is the textbook stale cached credential pattern.",
+    "next_owner": "Human approver",
+    "human_approval_status": "OPEN_AWAITING_HUMAN",
+    "status": "OPEN_AWAITING_HUMAN",
+    "auto_close_eligible": false,
+    "batch_id": "INBOX-20261218-151111",
+    "pattern": "vpn_stale_cached_credential_after_password_change"
+  }
+]

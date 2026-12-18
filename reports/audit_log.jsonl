@@ -83,3 +83,5 @@
 {"ts": "2026-12-16T15:03:10.558155+00:00", "event": "batch_finished", "batch_id": "INBOX-PIN-LOWCONF", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent2_INBOX-PIN-LOWCONF_20261216T150310Z"}
 {"ts": "2026-12-16T15:12:50.560306+00:00", "event": "batch_start", "batch_id": "BATCH-GROK25", "agent": "agent1", "n": 25}
 {"ts": "2026-12-16T15:12:50.701812+00:00", "event": "batch_finished", "batch_id": "BATCH-GROK25", "actions": 25, "succeeded": 25, "failed": 0, "approval_dir": "/agent/repos/tmp-eb43bff448da2f0e/approval_queue/agent1_BATCH-GROK25_20261216T151250Z"}
+{"ts": "2026-12-18T15:11:11.052329+00:00", "event": "batch_start", "batch_id": "INBOX-20261218-151111", "agent": "agent2", "n": 1}
+{"ts": "2026-12-18T15:11:11.161709+00:00", "event": "batch_finished", "batch_id": "INBOX-20261218-151111", "actions": 1, "succeeded": 1, "failed": 0, "approval_dir": "/agent/repos/harbor-wireless/approval_queue/agent2_INBOX-20261218-151111_20261218T151111Z"}
