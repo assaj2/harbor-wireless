@@ -28,7 +28,7 @@ Evidence:
 Route to protected (confidence=0.86).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - batch_id=BATCH-DEMO-FRI18
 
 ### INC-LOWCONF-DEMO — human_review
