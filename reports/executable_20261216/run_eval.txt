@@ -1,25 +1,10 @@
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 22/100 [00:00<00:00, 199.87it/s]Loading weights:  54%|█████▍    | 54/100 [00:00<00:00, 190.49it/s]Loading weights:  82%|████████▏ | 82/100 [00:00<00:00, 188.10it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 227.50it/s]
-[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-uncased
-Key                     | Status     | 
-------------------------+------------+-
-vocab_layer_norm.bias   | UNEXPECTED | 
-vocab_projector.bias    | UNEXPECTED | 
-vocab_transform.bias    | UNEXPECTED | 
-vocab_layer_norm.weight | UNEXPECTED | 
-vocab_transform.weight  | UNEXPECTED | 
-pre_classifier.weight   | MISSING    | 
-pre_classifier.bias     | MISSING    | 
-classifier.bias         | MISSING    | 
-classifier.weight       | MISSING    | 
 
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.72it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.73it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.72it/s]
 /home/ubuntu/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:2148: FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
   warnings.warn(
 === Harbor Triage Eval ===
-Backend: distilbert | Golden n=104
+Backend: router | Golden n=104
 segment         prec     rec  supp  promote
 status         0.640   1.000    16       NO
 routine        1.000   0.900    20      YES

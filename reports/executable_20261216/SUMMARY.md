@@ -6,7 +6,7 @@ Synthetic only. No write-back. No auto-merge.
 
 | Script | Result |
 |--------|--------|
-| `scripts/run_eval.py --quick` | OK — golden n=104, backend=distilbert |
+| `scripts/run_eval.py --quick` | OK — golden n=104, backend=router |
 | `scripts/triage_backlog.py --limit 500 --batch-id BATCH-EXEC-500` | OK — 500 tickets, 511 actions |
 | `scripts/triage_backlog.py --limit 25 --batch-id BATCH-DRYRUN-A1-EXEC` | OK — Agent 1 dry run |
 | `scripts/triage_inbox.py` (INC-NEW-EXEC-001) | OK — `reply_with_status` → Resolved |
