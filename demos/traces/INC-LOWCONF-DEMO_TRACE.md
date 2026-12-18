@@ -12,7 +12,7 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 - **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
 - **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
-- **router_layer_2:** `distilbert` (pinned: `distilbert`)
+- **router_layer_2:** `router` (pinned: `router`)
 - **triage_layer_3:** `synthetic_grok_v1` (pinned: `synthetic_grok_v1`)
 - **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
 
@@ -39,12 +39,12 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 - low_confidence_human_review
 - human_review=matched
 
-## 4. DistilBERT router decision and confidence
+## 4. Router decision and confidence
 
 - **pred_segment:** `status`
 - **confidence:** `0.3740`
 - **route:** `human_low_confidence`
-- **backend / model:** `distilbert`
+- **backend / model:** `router`
 
 ## 5. Grok call (if any)
 

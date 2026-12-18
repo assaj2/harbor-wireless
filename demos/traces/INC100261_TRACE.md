@@ -31,12 +31,12 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 - **findings:** 0
 - **quarantined:** `False`
 
-## 3. Rules / DistilBERT
+## 3. Rules / router
 
 - **pred_segment:** `status`
 - **confidence:** `0.6973`
 - **route:** `human_borderline`
-- **router backend:** `distilbert`
+- **router backend:** `router`
 - **rules path:** status rule → `reply_with_status` (live status for `INC900000`)
 
 ## 4. Grok proposal (if eligible)

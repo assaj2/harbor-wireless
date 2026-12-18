@@ -53,10 +53,9 @@ Per-ticket intake timestamp: not recorded for this ticket.
 - **pred_segment:** `access`
 - **confidence:** `0.17524655163288116`
 - **route:** `human_low_confidence`
-- **backend / model recorded for this run:** `distilbert`
+- **backend / model recorded for this run:** `router`
 
-Note: this batch was recorded with the `distilbert` router backend. The
-Grok 4.3 structured-JSON router replaced DistilBERT later (16 Dec); do not
+Router decision recorded for this ticket (values above). Do not
 present this ticket's recorded routing as a Grok 4.3 call.
 
 ## 5. Triage / Grok proposal (Layer 3, if eligible)

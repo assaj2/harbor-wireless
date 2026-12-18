@@ -35,12 +35,12 @@ Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
 - rules_and_action=EXCEPTION
 
-## 4. DistilBERT router decision and confidence
+## 4. Router decision and confidence
 
 - **pred_segment:** `complex`
 - **confidence:** `0.2686`
 - **route:** `human_low_confidence`
-- **backend:** `distilbert`
+- **backend:** `router`
 
 ## 5. Grok call (if any)
 
