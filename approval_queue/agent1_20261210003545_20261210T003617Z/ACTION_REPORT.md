@@ -1589,7 +1589,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100002 — other_sensor_weekly_review
@@ -1597,7 +1597,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100003 — other_sensor_weekly_review
@@ -1605,7 +1605,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100004 — other_sensor_weekly_review
@@ -1613,7 +1613,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100005 — propose_close_stale
@@ -1629,7 +1629,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100007 — propose_close_stale
@@ -1653,7 +1653,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100010 — propose_close_stale
@@ -1669,7 +1669,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100012 — other_sensor_weekly_review
@@ -1677,7 +1677,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100013 — propose_close_stale
@@ -1701,7 +1701,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100016 — other_sensor_weekly_review
@@ -1709,7 +1709,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100017 — other_sensor_weekly_review
@@ -1717,7 +1717,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100018 — other_sensor_weekly_review
@@ -1725,7 +1725,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100019 — other_sensor_weekly_review
@@ -1733,7 +1733,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100020 — propose_close_stale
@@ -1781,7 +1781,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100026 — propose_close_stale
@@ -1797,7 +1797,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100028 — propose_close_stale
@@ -1813,7 +1813,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100030 — warn_stale
@@ -1829,7 +1829,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100032 — propose_close_stale
@@ -1853,7 +1853,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100035 — other_sensor_weekly_review
@@ -1861,7 +1861,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100036 — warn_stale
@@ -1885,7 +1885,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100039 — propose_close_stale
@@ -1901,7 +1901,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100041 — propose_close_stale
@@ -1941,7 +1941,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100046 — other_sensor_weekly_review
@@ -1949,7 +1949,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100047 — propose_close_stale
@@ -1965,7 +1965,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100049 — other_sensor_weekly_review
@@ -1973,7 +1973,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100050 — other_sensor_weekly_review
@@ -1981,7 +1981,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100051 — other_sensor_weekly_review
@@ -1989,7 +1989,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100052 — other_sensor_weekly_review
@@ -1997,7 +1997,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100053 — propose_close_stale
@@ -2013,7 +2013,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100055 — other_sensor_weekly_review
@@ -2021,7 +2021,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100056 — propose_close_stale
@@ -2037,7 +2037,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100058 — other_sensor_weekly_review
@@ -2045,7 +2045,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100059 — propose_close_stale
@@ -2061,7 +2061,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100061 — propose_close_stale
@@ -2085,7 +2085,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100064 — propose_close_stale
@@ -2109,7 +2109,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100067 — propose_close_stale
@@ -2141,7 +2141,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100071 — other_sensor_weekly_review
@@ -2149,7 +2149,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100072 — propose_close_stale
@@ -2189,7 +2189,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100077 — other_sensor_weekly_review
@@ -2197,7 +2197,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100078 — other_sensor_weekly_review
@@ -2205,7 +2205,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100079 — other_sensor_weekly_review
@@ -2213,7 +2213,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100080 — propose_close_stale
@@ -2237,7 +2237,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100083 — other_sensor_weekly_review
@@ -2245,7 +2245,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100084 — other_sensor_weekly_review
@@ -2253,7 +2253,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100085 — other_sensor_weekly_review
@@ -2261,7 +2261,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100086 — other_sensor_weekly_review
@@ -2269,7 +2269,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100087 — propose_close_stale
@@ -2293,7 +2293,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100090 — propose_close_stale
@@ -2309,7 +2309,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100092 — other_sensor_weekly_review
@@ -2317,7 +2317,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100093 — other_sensor_weekly_review
@@ -2325,7 +2325,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100094 — propose_close_stale
@@ -2341,7 +2341,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100096 — propose_close_stale
@@ -2357,7 +2357,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100098 — other_sensor_weekly_review
@@ -2365,7 +2365,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100099 — other_sensor_weekly_review
@@ -2373,7 +2373,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100100 — propose_close_stale
@@ -2397,7 +2397,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100103 — other_sensor_weekly_review
@@ -2405,7 +2405,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100104 — propose_close_stale
@@ -2421,7 +2421,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100106 — propose_close_stale
@@ -2445,7 +2445,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100109 — other_sensor_weekly_review
@@ -2453,7 +2453,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100110 — propose_close_stale
@@ -2485,7 +2485,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100114 — other_sensor_weekly_review
@@ -2493,7 +2493,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100115 — other_sensor_weekly_review
@@ -2501,7 +2501,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100116 — other_sensor_weekly_review
@@ -2509,7 +2509,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100117 — other_sensor_weekly_review
@@ -2517,7 +2517,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100118 — other_sensor_weekly_review
@@ -2525,7 +2525,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100119 — propose_close_stale
@@ -2557,7 +2557,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100123 — propose_close_stale
@@ -2581,7 +2581,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100126 — propose_close_stale
@@ -2597,7 +2597,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100128 — other_sensor_weekly_review
@@ -2605,7 +2605,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100129 — other_sensor_weekly_review
@@ -2613,7 +2613,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100130 — other_sensor_weekly_review
@@ -2621,7 +2621,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100131 — propose_close_stale
@@ -2637,7 +2637,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100133 — other_sensor_weekly_review
@@ -2645,7 +2645,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100134 — other_sensor_weekly_review
@@ -2653,7 +2653,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100135 — other_sensor_weekly_review
@@ -2661,7 +2661,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100136 — other_sensor_weekly_review
@@ -2669,7 +2669,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100137 — propose_close_stale
@@ -2701,7 +2701,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100141 — warn_stale
@@ -2733,7 +2733,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100145 — other_sensor_weekly_review
@@ -2741,7 +2741,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100146 — propose_close_stale
@@ -2765,7 +2765,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100149 — propose_close_stale
@@ -2789,7 +2789,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100152 — propose_close_stale
@@ -2805,7 +2805,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100154 — propose_close_stale
@@ -2837,7 +2837,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100158 — propose_close_stale
@@ -2853,7 +2853,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100160 — other_sensor_weekly_review
@@ -2861,7 +2861,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100161 — warn_stale
@@ -2877,7 +2877,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100163 — propose_close_stale
@@ -2893,7 +2893,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100165 — other_sensor_weekly_review
@@ -2901,7 +2901,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100166 — other_sensor_weekly_review
@@ -2909,7 +2909,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100167 — other_sensor_weekly_review
@@ -2917,7 +2917,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100168 — other_sensor_weekly_review
@@ -2925,7 +2925,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100169 — propose_close_stale
@@ -2949,7 +2949,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100172 — other_sensor_weekly_review
@@ -2957,7 +2957,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100173 — other_sensor_weekly_review
@@ -2965,7 +2965,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100174 — other_sensor_weekly_review
@@ -2973,7 +2973,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100175 — propose_close_stale
@@ -3005,7 +3005,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100179 — other_sensor_weekly_review
@@ -3013,7 +3013,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100180 — propose_close_stale
@@ -3037,7 +3037,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100183 — other_sensor_weekly_review
@@ -3045,7 +3045,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100184 — propose_close_stale
@@ -3077,7 +3077,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100188 — propose_close_stale
@@ -3101,7 +3101,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100191 — other_sensor_weekly_review
@@ -3109,7 +3109,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100192 — propose_close_stale
@@ -3133,7 +3133,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100195 — other_sensor_weekly_review
@@ -3141,7 +3141,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100196 — propose_close_stale
@@ -3157,7 +3157,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100198 — propose_close_stale
@@ -3173,7 +3173,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100200 — other_sensor_weekly_review
@@ -3181,7 +3181,7 @@ Evidence:
 Route to other queue (confidence=0.95).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100201 — human_review
@@ -3190,7 +3190,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100202 — human_review
 
@@ -3198,7 +3198,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100203 — human_review
 
@@ -3206,7 +3206,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100204 — human_review
 
@@ -3214,7 +3214,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100205 — human_review
 
@@ -3222,7 +3222,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100206 — human_review
 
@@ -3230,7 +3230,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100207 — human_review
 
@@ -3238,7 +3238,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100208 — human_review
 
@@ -3246,7 +3246,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100209 — human_review
 
@@ -3254,7 +3254,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100210 — human_review
 
@@ -3262,7 +3262,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100211 — human_review
 
@@ -3270,7 +3270,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100212 — human_review
 
@@ -3278,7 +3278,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100213 — human_review
 
@@ -3286,7 +3286,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100214 — human_review
 
@@ -3294,7 +3294,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100215 — human_review
 
@@ -3302,7 +3302,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100216 — human_review
 
@@ -3310,7 +3310,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100217 — human_review
 
@@ -3318,7 +3318,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100218 — human_review
 
@@ -3326,7 +3326,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100219 — human_review
 
@@ -3334,7 +3334,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100220 — human_review
 
@@ -3342,7 +3342,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_low_confidence
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100221 — human_review
 
@@ -3350,7 +3350,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100222 — human_review
 
@@ -3358,7 +3358,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100223 — human_review
 
@@ -3366,7 +3366,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100224 — human_review
 
@@ -3374,7 +3374,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100225 — human_review
 
@@ -3382,7 +3382,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100226 — human_review
 
@@ -3390,7 +3390,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100227 — human_review
 
@@ -3398,7 +3398,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100228 — human_review
 
@@ -3406,7 +3406,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100229 — human_review
 
@@ -3414,7 +3414,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100230 — propose_close_stale
 
@@ -3446,7 +3446,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100234 — human_review
 
@@ -3454,7 +3454,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100235 — human_review
 
@@ -3462,7 +3462,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100236 — human_review
 
@@ -3470,7 +3470,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100237 — human_review
 
@@ -3478,7 +3478,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100238 — human_review
 
@@ -3486,7 +3486,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100239 — human_review
 
@@ -3494,7 +3494,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100240 — human_review
 
@@ -3502,7 +3502,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100241 — human_review
 
@@ -3510,7 +3510,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100242 — human_review
 
@@ -3518,7 +3518,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100243 — propose_close_stale
 
@@ -3534,7 +3534,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100245 — human_review
 
@@ -3542,7 +3542,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100246 — human_review
 
@@ -3550,7 +3550,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100247 — human_review
 
@@ -3558,7 +3558,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100248 — human_review
 
@@ -3566,7 +3566,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100249 — human_review
 
@@ -3574,7 +3574,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100250 — human_review
 
@@ -3582,7 +3582,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100251 — propose_close_stale
 
@@ -3598,7 +3598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100253 — human_review
 
@@ -3606,7 +3606,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100254 — propose_close_stale
 
@@ -3622,7 +3622,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100256 — propose_close_stale
 
@@ -3638,7 +3638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100258 — human_review
 
@@ -3646,7 +3646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100259 — propose_close_stale
 
@@ -4109,7 +4109,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100317 — propose_close_stale
@@ -4125,7 +4125,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100319 — suggest_triage
@@ -4133,7 +4133,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100320 — suggest_triage
@@ -4141,7 +4141,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100321 — suggest_triage
@@ -4149,7 +4149,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100322 — suggest_triage
@@ -4157,7 +4157,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100323 — propose_close_stale
@@ -4173,7 +4173,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100325 — propose_close_stale
@@ -4189,7 +4189,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100327 — suggest_triage
@@ -4197,7 +4197,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100328 — propose_close_stale
@@ -4213,7 +4213,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100330 — suggest_triage
@@ -4221,7 +4221,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100331 — suggest_triage
@@ -4229,7 +4229,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100332 — suggest_triage
@@ -4237,7 +4237,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100333 — propose_close_stale
@@ -4253,7 +4253,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100335 — propose_close_stale
@@ -4269,7 +4269,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100337 — suggest_triage
@@ -4277,7 +4277,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100338 — suggest_triage
@@ -4285,7 +4285,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100339 — suggest_triage
@@ -4293,7 +4293,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100340 — propose_close_stale
@@ -4309,7 +4309,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100342 — suggest_triage
@@ -4317,7 +4317,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100343 — propose_close_stale
@@ -4341,7 +4341,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100346 — suggest_triage
@@ -4349,7 +4349,7 @@ Evidence:
 Route to new queue (confidence=0.73).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100347 — suggest_triage
@@ -4357,7 +4357,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100348 — suggest_triage
@@ -4365,7 +4365,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100349 — propose_close_stale
@@ -4381,7 +4381,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100351 — suggest_triage
@@ -4389,7 +4389,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100352 — suggest_triage
@@ -4397,7 +4397,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100353 — suggest_triage
@@ -4405,7 +4405,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100354 — propose_close_stale
@@ -4421,7 +4421,7 @@ Evidence:
 Route to new queue (confidence=0.74).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100356 — propose_close_stale
@@ -4438,7 +4438,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100358 — propose_close_stale
 
@@ -4454,7 +4454,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100360 — human_review
 
@@ -4462,7 +4462,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100361 — propose_close_stale
 
@@ -4478,7 +4478,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100363 — human_review
 
@@ -4486,7 +4486,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100364 — propose_close_stale
 
@@ -4502,7 +4502,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100366 — propose_close_stale
 
@@ -4526,7 +4526,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100369 — human_review
 
@@ -4534,7 +4534,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100370 — human_review
 
@@ -4542,7 +4542,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100371 — human_review
 
@@ -4550,7 +4550,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100372 — human_review
 
@@ -4558,7 +4558,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100373 — propose_close_stale
 
@@ -4590,7 +4590,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100377 — human_review
 
@@ -4598,7 +4598,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100378 — propose_close_stale
 
@@ -4614,7 +4614,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100380 — human_review
 
@@ -4622,7 +4622,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100381 — propose_close_stale
 
@@ -4638,7 +4638,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100383 — human_review
 
@@ -4646,7 +4646,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100384 — human_review
 
@@ -4654,7 +4654,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100385 — human_review
 
@@ -4662,7 +4662,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100386 — human_review
 
@@ -4670,7 +4670,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100387 — propose_close_stale
 
@@ -4686,7 +4686,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100389 — propose_close_stale
 
@@ -4702,7 +4702,7 @@ Low/borderline confidence or PII quarantine — queue for human. LLM may draft e
 
 Evidence:
 - route=human_borderline
-- backend=distilbert
+- backend=recorded_router
 
 ### INC100419 — propose_close_stale
 
@@ -4717,7 +4717,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100423 — propose_close_stale
@@ -4733,7 +4733,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100431 — propose_close_stale
@@ -4749,7 +4749,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100435 — propose_close_stale
@@ -4765,7 +4765,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100439 — propose_close_stale
@@ -4789,7 +4789,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100451 — propose_close_stale
@@ -4805,7 +4805,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100453 — propose_close_stale
@@ -4821,7 +4821,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100467 — propose_close_stale
@@ -4837,7 +4837,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100471 — propose_close_stale
@@ -4853,7 +4853,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100481 — propose_close_stale
@@ -4869,7 +4869,7 @@ Evidence:
 Route to routine queue (confidence=0.89).
 
 Evidence:
-- router=distilbert
+- router=recorded_router
 - route=model
 
 ### INC100485 — propose_close_stale

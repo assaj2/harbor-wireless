@@ -1860,7 +1860,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -1876,7 +1876,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -1892,7 +1892,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -1908,7 +1908,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -1940,7 +1940,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -1988,7 +1988,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2020,7 +2020,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2036,7 +2036,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2084,7 +2084,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2100,7 +2100,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2116,7 +2116,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2132,7 +2132,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2148,7 +2148,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2244,7 +2244,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2276,7 +2276,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2308,7 +2308,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2340,7 +2340,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2388,7 +2388,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2404,7 +2404,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2452,7 +2452,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2484,7 +2484,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2564,7 +2564,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2580,7 +2580,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2612,7 +2612,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2628,7 +2628,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2644,7 +2644,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2660,7 +2660,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2676,7 +2676,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2708,7 +2708,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2724,7 +2724,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2756,7 +2756,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2772,7 +2772,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2804,7 +2804,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2852,7 +2852,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2900,7 +2900,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2964,7 +2964,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -2980,7 +2980,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3060,7 +3060,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3076,7 +3076,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3092,7 +3092,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3108,7 +3108,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3156,7 +3156,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3172,7 +3172,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3188,7 +3188,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3204,7 +3204,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3220,7 +3220,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3268,7 +3268,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3300,7 +3300,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3316,7 +3316,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3332,7 +3332,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3364,7 +3364,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3396,7 +3396,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3412,7 +3412,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3428,7 +3428,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3476,7 +3476,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3492,7 +3492,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3524,7 +3524,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3572,7 +3572,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3588,7 +3588,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3652,7 +3652,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3668,7 +3668,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3684,7 +3684,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3700,7 +3700,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3716,7 +3716,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3732,7 +3732,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3796,7 +3796,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3844,7 +3844,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3876,7 +3876,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3892,7 +3892,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3908,7 +3908,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3924,7 +3924,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3956,7 +3956,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3972,7 +3972,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -3988,7 +3988,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4004,7 +4004,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4020,7 +4020,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4084,7 +4084,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4148,7 +4148,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4164,7 +4164,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4212,7 +4212,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4260,7 +4260,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4292,7 +4292,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4356,7 +4356,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4388,7 +4388,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4404,7 +4404,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4436,7 +4436,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4468,7 +4468,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4484,7 +4484,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4500,7 +4500,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4516,7 +4516,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4532,7 +4532,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4580,7 +4580,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4596,7 +4596,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4612,7 +4612,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4628,7 +4628,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4692,7 +4692,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4708,7 +4708,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4756,7 +4756,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4772,7 +4772,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4836,7 +4836,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4884,7 +4884,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4900,7 +4900,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4948,7 +4948,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4964,7 +4964,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -4996,7 +4996,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -5028,7 +5028,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -5044,7 +5044,7 @@
     "requires_approval": true,
     "proposed_text": "Route to other queue (confidence=0.95).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -5061,7 +5061,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5077,7 +5077,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5093,7 +5093,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5109,7 +5109,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5125,7 +5125,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5141,7 +5141,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5157,7 +5157,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5173,7 +5173,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5189,7 +5189,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5205,7 +5205,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5221,7 +5221,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5237,7 +5237,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5253,7 +5253,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5269,7 +5269,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5285,7 +5285,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5301,7 +5301,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5317,7 +5317,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5333,7 +5333,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5349,7 +5349,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5365,7 +5365,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_low_confidence",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5381,7 +5381,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5397,7 +5397,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5413,7 +5413,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5429,7 +5429,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5445,7 +5445,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5461,7 +5461,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5477,7 +5477,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5493,7 +5493,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5509,7 +5509,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5573,7 +5573,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5589,7 +5589,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5605,7 +5605,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5621,7 +5621,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5637,7 +5637,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5653,7 +5653,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5669,7 +5669,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5685,7 +5685,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5701,7 +5701,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5717,7 +5717,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5749,7 +5749,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5765,7 +5765,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5781,7 +5781,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5797,7 +5797,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5813,7 +5813,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5829,7 +5829,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5845,7 +5845,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5877,7 +5877,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5893,7 +5893,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5925,7 +5925,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5957,7 +5957,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -5973,7 +5973,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "suggest_only_forever",
@@ -6900,7 +6900,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -6932,7 +6932,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -6948,7 +6948,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -6964,7 +6964,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -6980,7 +6980,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -6996,7 +6996,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7028,7 +7028,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7060,7 +7060,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7076,7 +7076,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7108,7 +7108,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7124,7 +7124,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7140,7 +7140,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7156,7 +7156,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7188,7 +7188,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7220,7 +7220,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7236,7 +7236,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7252,7 +7252,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7268,7 +7268,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7300,7 +7300,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7316,7 +7316,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7364,7 +7364,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7380,7 +7380,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.73).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7396,7 +7396,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7412,7 +7412,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7444,7 +7444,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7460,7 +7460,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7476,7 +7476,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7492,7 +7492,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7524,7 +7524,7 @@
     "requires_approval": true,
     "proposed_text": "Route to new queue (confidence=0.74).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -7557,7 +7557,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7589,7 +7589,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7605,7 +7605,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7637,7 +7637,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7653,7 +7653,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7685,7 +7685,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7733,7 +7733,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7749,7 +7749,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7765,7 +7765,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7781,7 +7781,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7797,7 +7797,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7861,7 +7861,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7877,7 +7877,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7909,7 +7909,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7925,7 +7925,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7957,7 +7957,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7973,7 +7973,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -7989,7 +7989,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -8005,7 +8005,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -8021,7 +8021,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -8053,7 +8053,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -8085,7 +8085,7 @@
     "proposed_text": "Low/borderline confidence or PII quarantine \u2014 queue for human. LLM may draft extraction notes only after scrub.",
     "evidence": [
       "route=human_borderline",
-      "backend=distilbert"
+      "backend=recorded_router"
     ],
     "auto_close_eligible": false,
     "autonomy": "batch_review",
@@ -8116,7 +8116,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8148,7 +8148,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8180,7 +8180,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8212,7 +8212,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8260,7 +8260,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8292,7 +8292,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8324,7 +8324,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8356,7 +8356,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8388,7 +8388,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
@@ -8420,7 +8420,7 @@
     "requires_approval": true,
     "proposed_text": "Route to routine queue (confidence=0.89).",
     "evidence": [
-      "router=distilbert",
+      "router=recorded_router",
       "route=model"
     ],
     "auto_close_eligible": false,
