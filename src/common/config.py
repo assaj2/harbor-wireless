@@ -9,8 +9,8 @@ REPORTS_DIR = ROOT / "reports"
 VAULT_DIR = ROOT / "vault"
 APPROVAL_DIR = ROOT / "approval_queue"
 DEMOS_DIR = ROOT / "demos"
-# Legacy DistilBERT artifact dir (RETIRED — Layer 2 is Grok 4.3; do not load for routing)
-MODEL_DIR = ROOT / "models" / "distilbert_router"
+# Router artifact dir (Layer 2 is Grok 4.3; no local model is loaded for routing)
+MODEL_DIR = ROOT / "models" / "router"
 ROUTER_MODEL_ID = "grok-4.3"
 
 SEGMENTS = (
