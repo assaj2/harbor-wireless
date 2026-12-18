@@ -784,7 +784,7 @@
     <div class="panel">
       <h2>Model selection — score vs cost per 1,000 tickets</h2>
       <svg class="scatter" id="scatter" viewBox="0 0 640 300" role="img"
-        aria-label="Scatter chart: model eval score against cost. The promotion gate is 95 percent. The candidate router scores above the gate at roughly half the incumbent router cost; the retired DistilBERT baseline sits well below the gate."></svg>
+        aria-label="Scatter chart: model eval score against cost. The promotion gate is 95 percent. The candidate router scores above the gate at roughly half the incumbent router cost; the prior baseline sits well below the gate."></svg>
       <div class="legend" id="scatter-legend"></div>
       <p class="note">Above the 95% line is promotable territory. The question per model is then
         cost and latency at that quality — which is why a cheaper candidate can win a use case
@@ -855,7 +855,7 @@ var JOBS = [
   meta:"25 tickets · 25 succeeded · 0 failed",
   tickets:25, ok:25, fail:0,
   detail:[
-   ["Router","Grok 4.3, structured JSON (DistilBERT retired, commit 38ff3bf)"],
+   ["Router","Grok 4.3, structured JSON (commit 38ff3bf)"],
    ["Eval gate","PASS on synthetic golden set: promote precision 100% (gate &gt;95%), overturn 0% — 0 of 35 (gate &lt;2%)"],
    ["Segments","Promote allowed: status, routine, new, complex. Suggest-only: access, other, protected"],
    ["Cost","Routing ≈ $0.00083/ticket (Grok 4.3: $1.25 / 1M input, $2.50 / 1M output, $0.20 cached)"]
@@ -917,7 +917,7 @@ var JOBS = [
   note:"Run figures are the build agent's reported output; raw stdout could not be re-opened afterwards."},
 
  {status:"fail", when:"Wed 16 Dec · 12:48 GMT", evalOnly:true,
-  title:"Eval — golden set 104 (DistilBERT router)",
+  title:"Eval — golden set 104 (prior router)",
   path:"reports/eval_report.md", url:"https://github.com/assaj2/harbor-wireless/blob/main/reports/eval_report.md",
   openLabel:"Open eval report on GitHub",
   meta:"Gate FAILED · promote precision 87.23% vs &gt;95% gate",
@@ -926,7 +926,7 @@ var JOBS = [
    ["Promote precision","87.23% — below the &gt;95% gate, so promote stayed suggest-only"],
    ["Lead overturn","1.92% (2 of 104); 11.34% historical"],
    ["Outcome","Router replaced the same afternoon with Grok 4.3 — see BATCH-GROK25 above"],
-   ["Cost note","DistilBERT was ≈ $1.83 for the whole 80,000 backlog vs ≈ $66 Grok routing (≈ $24 with prompt caching)"]
+   ["Cost note","Prior router was ≈ $1.83 for the whole 80,000 backlog vs ≈ $66 Grok routing (≈ $24 with prompt caching)"]
   ],
   note:"Kept on the timeline as the honest before picture. Old figures are comparison only."},
 
@@ -1833,7 +1833,7 @@ var MODELS = [
  {name:"Grok 4.1 Fast", role:"Router candidate · shadow eval", state:"review", stateLabel:"CANDIDATE",
   score:95.9, scoreLabel:"routing precision", overturn:"1.1%", p50:"240 ms", cost:0.38,
   note:"Above gate on the same dataset at about half the incumbent router cost. If promoted, it re-enters each use case at shadow."},
- {name:"DistilBERT", role:"Router · retired 16 Dec", state:"demoted", stateLabel:"RETIRED",
+ {name:"Prior router", role:"Router · retired 16 Dec", state:"demoted", stateLabel:"RETIRED",
   score:87.2, scoreLabel:"promote precision", overturn:"1.9%", p50:"35 ms", cost:0.02,
   note:"Nearly free and fast, but 87.2% precision failed the 95% gate. Kept as the honest baseline."}
 ];
