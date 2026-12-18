@@ -376,6 +376,14 @@
   .sheet .s-id{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
   .sheet dl{display:grid;grid-template-columns:150px 1fr;gap:7px 12px;margin:14px 0;font-size:13.5px}
   .sheet dt{color:var(--faint)} .sheet dd{margin:0}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .ba-col{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2)}
+  .ba-col h3{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .ba-col dl{display:grid;grid-template-columns:104px 1fr;gap:5px 10px;margin:0;font-size:12.5px}
+  .ba-col dt{color:var(--faint)} .ba-col dd{margin:0;overflow-wrap:anywhere}
+  .ba-value{margin:0 0 4px;font-size:13.5px}
+  .ba-value b{color:var(--green)}
+  @media (max-width:640px){ .ba{grid-template-columns:1fr} }
   .sheet .s-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .sheet .s-actions button,.sheet .s-actions a{min-height:38px;padding:8px 16px;border-radius:999px;
     cursor:pointer;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
@@ -442,8 +450,8 @@
       <div class="s" id="s-tickets-sub"></div></div>
     <button type="button" class="stat stat-btn" id="roi-open" aria-haspopup="dialog">
       <span class="n" id="s-roi">—</span>
-      <span class="l">Projected ROI after 6 weeks</span>
-      <span class="s">Weeks 5–6 handover only · tap to see the maths</span>
+      <span class="l">Conservative projected ROI after 6 weeks</span>
+      <span class="s">Weeks 5–6 handover only · conservative case · tap to see the maths</span>
     </button>
   </div>
 
@@ -520,6 +528,7 @@
       <span class="s-id" id="sheet-id"></span>
       <h2 id="sheet-title"></h2>
       <div id="sheet-tags"></div>
+      <div id="sheet-ba"></div>
       <dl id="sheet-fields"></dl>
       <div class="s-actions">
         <button type="button" id="sheet-json-btn">View as JSON</button>
@@ -598,15 +607,15 @@
 
   <div class="sheet-back" id="roi-back">
     <div class="sheet st-ready" id="roi-sheet" role="dialog" aria-modal="true" aria-labelledby="roi-title">
-      <span class="s-id">Projected ROI · 6-week plan · Weeks 5–6 handover</span>
-      <h2 id="roi-title">Projected ROI after 6 weeks — <span id="roi-big">—</span></h2>
+      <span class="s-id">Conservative case · Projected ROI · 6-week plan · Weeks 5–6 handover</span>
+      <h2 id="roi-title">Conservative projected ROI after 6 weeks — <span id="roi-big">—</span></h2>
       <p class="note" style="margin-top:6px">One figure, fully checkable below.
         This is a <b>projection, not money already saved</b>. ROI is <b>$0 during
         Weeks 1–4</b> — engineering and shadowing, no handover yet — and only
         starts to kick in in <b>Weeks 5–6</b>, when tasks are actually handed
         over to employees. Every input is labelled <b>Plan</b>,
         <b>Assumption</b> or <b>Calculated</b> — nothing assumed is presented
-        as measured. The 14-day average close time in the brief is elapsed
+        as measured. This is the <b>conservative case</b>: approval cut to 90%, only net time saved counted, staff cost cut to $25/hr, and model cost taken at the upper bound — each change is explained below. The 14-day average close time in the brief is elapsed
         time, not handling time, so it is <b>not</b> used here; the handling
         time below is derived from agent throughput instead.</p>
       <table class="roi-table">
@@ -617,19 +626,22 @@
           <tr><td>Weeks 5–6 — Handover / ROI starts</td><td>ROI kicks in</td><td class="src">Plan — tasks actually handed over to employees</td></tr>
           <tr><td>Ingestion nightly starts</td><td>Week 2</td><td class="src">Plan — nightly batch ingestion from Week 2</td></tr>
           <tr><td>Tickets processed, Weeks 5–6</td><td id="roi-tickets">—</td><td class="src">Plan (Block 17 timeline) — 24,997 in Week 5 + 24,997 in Week 6</td></tr>
-          <tr><td>Tickets closed, Weeks 5–6</td><td id="roi-save-tickets">—</td><td class="src">Calculated — processed × 63% auto-closeable × 98% approval</td></tr>
+          <tr><td>Auto-closeable share</td><td>63%</td><td class="src">Recorded breakdown — 30% duplicate/stale + 11% status + 22% routine</td></tr>
+          <tr><td>Approval rate</td><td>90%</td><td class="src">Conservative assumption — down from the 98% in the timeline, which is unmeasured</td></tr>
+          <tr><td>Tickets closed, Weeks 5–6</td><td id="roi-save-tickets">—</td><td class="src">Calculated — processed × 63% auto-closeable × 90% approval</td></tr>
           <tr><td>Backlog, Weeks 5–6</td><td id="roi-backlog">—</td><td class="src">Plan (Block 17 timeline) — tasks coming down, not just processed</td></tr>
-          <tr><td>Handling time saved per closed ticket</td><td>10 min</td><td class="src">Assumption, derived — 12 agents, ~48 tickets/agent/day to stand still, 8-hour day → 480 ÷ 48 = 10 min handling per ticket. Not measured.</td></tr>
-          <tr><td>Total time saved, Weeks 5–6</td><td id="roi-hours">—</td><td class="src">Calculated — tickets closed × 10 min</td></tr>
-          <tr><td>Staff cost per hour</td><td>$30/hr</td><td class="src">Assumption — no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
-          <tr><td>Gross staff-time value, Weeks 5–6</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $30/hr</td></tr>
-          <tr><td>Model cost, Weeks 5–6</td><td id="roi-cost">—</td><td class="src">Estimated — 49,994 tickets × $0.0025–$0.0035/ticket; midpoint used</td></tr>
-          <tr class="total"><td>Projected ROI after 6 weeks</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost (Weeks 5–6 only)</td></tr>
+          <tr><td>Net time saved per closed ticket</td><td>5 min</td><td class="src">Conservative assumption — 10 min gross handling, minus 5 min human review / approval / exceptions, so only net saved time counts. Gross derived from 12 agents, ~48 tickets/agent/day, 8-hour day → 480 ÷ 48 = 10 min. Not measured.</td></tr>
+          <tr><td>Total time saved, Weeks 5–6</td><td id="roi-hours">—</td><td class="src">Calculated — tickets closed × 5 min net</td></tr>
+          <tr><td>Staff cost per hour</td><td>$25/hr</td><td class="src">Conservative assumption — down from $30/hr; no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
+          <tr><td>Gross staff-time value, Weeks 5–6</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $25/hr</td></tr>
+          <tr><td>Model cost, Weeks 5–6</td><td id="roi-cost">—</td><td class="src">Estimated — 49,994 tickets × $0.0025–$0.0035/ticket; upper bound $0.0035 used, not the midpoint</td></tr>
+          <tr class="total"><td>Conservative projected ROI after 6 weeks</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost (Weeks 5–6 only)</td></tr>
         </tbody>
       </table>
-      <p class="note">Per closed ticket: 10 min × $30/hr = $5.00 of staff time,
-        minus about $0.003 of model cost = <b>$4.997 net</b>. The closed count
-        already includes the 98% approval assumption — it is not applied twice.</p>
+      <p class="note">Per closed ticket: 5 min net × $25/hr = $2.08 of staff time,
+        minus $0.0035 of model cost = <b>$2.08 net</b>. The closed count
+        already includes the 90% approval assumption — it is not applied twice.</p>
+      <p class="note"><b>Why this is conservative:</b> approval 90% instead of the 98% in the timeline (unmeasured); 5 min net saved instead of 10 min gross (5 min of human review / approval / exceptions deducted); $25/hr instead of $30/hr; model cost at the $0.0035 upper bound instead of the midpoint. Even on these figures, the ROI is still driven by staff time saved versus tiny model cost — the gross staff-time value is hundreds of times the model cost.</p>
       <p class="note"><b>So far / demo data — separate line, not the headline:</b>
         on the recorded + simulated jobs in this dashboard so far (4,078 tickets),
         the same per-ticket maths gives <b id="roi-sofar">—</b>, and on the
@@ -1250,8 +1262,8 @@ document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB
 document.getElementById("s-tickets-sub").textContent =
   recordedTickets.toLocaleString("en-GB")+" recorded · "+simulatedTickets.toLocaleString("en-GB")+" simulated";
 
-/* ---- Projected ROI after 6 weeks ----
-   Headline figure is the Weeks 5–6 handover projection only:
+/* ---- Conservative projected ROI after 6 weeks ----
+   Headline figure is the Weeks 5–6 handover projection, conservative case:
    ROI = (tickets closed in Weeks 5–6 × minutes saved × staff cost per minute)
          − model cost for Weeks 5–6.
    ROI is $0 in Weeks 1–4 (engineering + shadowing, no handover yet).
@@ -1262,24 +1274,27 @@ var ROI_W6_PROCESSED = 24997;    /* Plan (Block 17 timeline) */
 var ROI_W5_BACKLOG_START = 64827;/* Plan (Block 17 timeline) */
 var ROI_W6_BACKLOG_END = 41960;  /* Plan (Block 17 timeline) */
 var ROI_SHARE = 0.63;            /* 30% duplicate/stale + 11% status + 22% routine */
-var ROI_APPROVAL = 0.98;         /* Plan (Block 17 timeline) */
-var ROI_MINUTES = 10;            /* assumption, derived: 48 tickets/agent/day, 8h day */
-var ROI_STAFF_HOUR = 30;         /* assumption: no staff rate in the repo */
-var ROI_MODEL_MID = (PER_TICKET_LOW + PER_TICKET_HIGH) / 2;
+var ROI_APPROVAL = 0.90;         /* Conservative, down from 98% in the timeline (unmeasured) */
+var ROI_MINUTES = 5;             /* Conservative net: 10 min gross handling minus 5 min human review / approval / exceptions; gross derived: 48 tickets/agent/day, 8h day */
+var ROI_STAFF_HOUR = 25;         /* Conservative, down from $30/hr; no staff rate in the repo */
+var ROI_MODEL_HIGH = PER_TICKET_HIGH; /* Conservative: upper bound $0.0035/ticket, not the midpoint */
 function roiMoney(v){ return "$" + Math.round(v).toLocaleString("en-GB"); }
 var roiProcessed = ROI_W5_PROCESSED + ROI_W6_PROCESSED;
 var roiClosed = roiProcessed * ROI_SHARE * ROI_APPROVAL;
 var roiHours = roiClosed * ROI_MINUTES / 60;
 var roiGross = roiHours * ROI_STAFF_HOUR;
-var roiCostMid = roiProcessed * ROI_MODEL_MID;
+var roiCost = roiProcessed * ROI_MODEL_HIGH;
 var roiCostLow = roiProcessed * PER_TICKET_LOW;
 var roiCostHigh = roiProcessed * PER_TICKET_HIGH;
-var roiNet = roiGross - roiCostMid;
-/* So-far line, kept separate from the headline: same per-ticket maths on
-   the recorded + simulated totals in this dashboard, and recorded only.
+var roiNet = roiGross - roiCost;
+/* So-far line, kept separate from the headline and unchanged ($12,833 /
+   $1,765): the previous per-ticket maths (10 min, $30/hr, midpoint cost)
+   on the recorded + simulated totals in this dashboard, and recorded only.
    Approval is NOT applied here, matching how the old so-far figure was built. */
+var ROI_SOFAR_MINUTES = 10;
+var ROI_SOFAR_STAFF_HOUR = 30;
 function roiSoFar(n, costMid){
-  return n * ROI_SHARE * ROI_MINUTES / 60 * ROI_STAFF_HOUR - costMid;
+  return n * ROI_SHARE * ROI_SOFAR_MINUTES / 60 * ROI_SOFAR_STAFF_HOUR - costMid;
 }
 var roiSoFarNet = roiSoFar(tickets, (total[0] + total[1]) / 2);
 var roiRecordedCostMid = (estRange(recordedTickets)[0] + estRange(recordedTickets)[1]) / 2;
@@ -1295,13 +1310,13 @@ document.getElementById("roi-backlog").textContent =
   ROI_W6_BACKLOG_END.toLocaleString("en-GB") + " (−" +
   (ROI_W5_BACKLOG_START - ROI_W6_BACKLOG_END).toLocaleString("en-GB") + ")";
 document.getElementById("roi-hours").textContent =
-  roiHours.toFixed(1) + " hours (" + roiClosed.toFixed(1) + " × 10 min = " +
+  roiHours.toFixed(1) + " hours (" + roiClosed.toFixed(1) + " × " + ROI_MINUTES + " min = " +
   Math.round(roiClosed * ROI_MINUTES).toLocaleString("en-GB") + " min)";
 document.getElementById("roi-gross").textContent = "$" + roiGross.toFixed(2);
 document.getElementById("roi-cost").textContent =
-  money(roiCostLow) + "–" + money(roiCostHigh) + " (midpoint $" + roiCostMid.toFixed(2) + " used)";
+  money(roiCostLow) + "–" + money(roiCostHigh) + " (upper bound $" + roiCost.toFixed(2) + " used)";
 document.getElementById("roi-net").textContent =
-  "$" + roiGross.toFixed(2) + " − $" + roiCostMid.toFixed(2) + " = $" + roiNet.toFixed(2);
+  "$" + roiGross.toFixed(2) + " − $" + roiCost.toFixed(2) + " = $" + roiNet.toFixed(2);
 document.getElementById("roi-sofar").textContent =
   roiMoney(roiSoFarNet) + " (" + tickets.toLocaleString("en-GB") + " tickets)";
 document.getElementById("roi-sofar-recorded").textContent =
@@ -1996,6 +2011,9 @@ var TICKETS = [
   next_owner:"Human — protected channel", illustrative:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"}
 ];
+/* Before / After — recorded intake fields from traces / batch CSVs (demos/traces/, reports/triage_results_BATCH-EXEC-500.csv, approval_queue/).
+   Tickets not listed here are Illustrative V1 examples with no recorded intake. */
+var BEFORE_AFTER = {"INC100261": {"batch": "INBOX-20261217-163254", "approval": "OPEN_AWAITING_HUMAN", "value": "A bare status question became a checked, approved-ready reply: the live status is Resolved, no guessing, no auto-close.", "before": [["Ticket ID", "INC100261"], ["Created", "2026-11-11T03:04:37+00:00"], ["Requester", "user905@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Status check INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000?"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-EXEC-001": {"batch": "INBOX-EXEC-NEW2", "approval": "Human approval required (batch_review)", "value": "A new status question became a checked reply from the live status lookup — same answer as INC100261, via Agent 2.", "before": [["Ticket ID", "INC-NEW-EXEC-001"], ["Created", "2026-12-16T12:47:14+00:00"], ["Requester", "U550"], ["Channel", "C-IT-HELP"], ["Subject", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-MALFORMED-001": {"batch": "BATCH-DRYRUN-FAIL25", "approval": "OPEN_AWAITING_HUMAN", "value": "The bad timestamp was caught, not silently fixed — this one ticket failed and the other 24 in the batch still ran.", "before": [["Ticket ID", "INC-MALFORMED-001"], ["Created", "2026-06-15T99:99:99+00:00 — impossible hour"], ["Subject", "Malformed synthetic ticket for per-ticket failure dry run"], ["Body", "Invalid created_at hour; stale rule must raise; batch must continue."], ["Intake source", "/tmp/harbor_dryrun_fail25.csv"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-LOWCONF-DEMO": {"batch": "INBOX-PIN-LOWCONF", "approval": "OPEN_AWAITING_HUMAN", "value": "A vague request was not guessed at — the system drafted clarifying questions and sent it to a human.", "before": [["Ticket ID", "INC-LOWCONF-DEMO"], ["Intake", "demos/payloads/lowconf.json · 2026-12-16T15:03:07+00:00"], ["Subject", "Need something regarding the thing from before about access or maybe status of t"], ["Body", "Need something regarding the thing from before about access or maybe status of the wifi cafeteria?"], ["PII findings", "0 · not quarantined"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100148": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100148"], ["Created", "2026-10-04T05:35:59+00:00"], ["Requester", "user713@harbor-wireless.example"], ["Channel", "portal · Exchange"], ["Subject", "[Other] Parking Permit"], ["Body", "Need replacement parking permit sticker for lot C."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100114": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100114"], ["Created", "2026-10-04T08:29:04+00:00"], ["Requester", "user564@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "[Other] Executive Travel Kit"], ["Body", "Travel kit (MiFi + spare charger) for VP trip to Austin."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100166": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.16 score.", "before": [["Ticket ID", "INC100166"], ["Created", "2026-10-04T22:38:42+00:00"], ["Requester", "user453@harbor-wireless.example"], ["Channel", "slack · Cisco-ASA"], ["Subject", "[Other] Contractor Laptop Loaner"], ["Body", "Contractor needs loaner laptop for 3-week engagement."], ["Priority", "high"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100201": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100201"], ["Created", "2026-11-27T06:31:29+00:00"], ["Requester", "user540@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: CISO privileged access review for domain admins — protected security channel."], ["Priority", "high"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100219": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100219"], ["Created", "2026-11-01T18:35:03+00:00"], ["Requester", "user882@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel."], ["Priority", "medium"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}};
 var STATUS_LABEL = {ready:"READY", failed:"FAILED", malformed:"MALFORMED", risky:"RISKY",
   protected:"PROTECTED HOLD", approval:"NEEDS APPROVAL", duplicate:"DUPLICATE",
   pending:"PENDING", shadow:"SHADOW"};
@@ -2089,6 +2107,26 @@ function openTicket(id, pushHash){
   document.getElementById("sheet-tags").innerHTML =
     '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span> ' +
     '<span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>';
+  var ba = BEFORE_AFTER[t.id] || null;
+  function escHtml(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function baRows(pairs){ return pairs.map(function(p){ return "<dt>"+escHtml(p[0])+"</dt><dd>"+escHtml(p[1])+"</dd>"; }).join(""); }
+  var beforePairs = ba ? ba.before : [["Ticket as received","No recorded intake — this is an Illustrative V1 example, not a recorded run."],["Subject","As shown in the headline above"],["Classification","None yet — unclassified"],["Proposed action","None yet"]];
+  var afterPairs = [
+    ["Segment / use case", t.use_case],
+    ["Proposed action", t.proposed_action],
+    ["Confidence", (t.confidence*100).toFixed(0)+"% — "+t.confidence_reason],
+    ["Human approval", ba ? ba.approval : "Human approval required"],
+    ["Batch", ba ? ba.batch : "—"],
+    ["Trace", t.github ? "Recorded trace (Open on GitHub below)" : "No recorded trace"]
+  ];
+  var baValue = ba ? ba.value : "Illustrative V1 example — the before / after shown here is a template, not a recorded run.";
+  document.getElementById("sheet-ba").innerHTML =
+    '<div class="ba">' +
+    '<div class="ba-col"><h3>Before — as received</h3><dl>' + baRows(beforePairs) + '</dl></div>' +
+    '<div class="ba-col"><h3>After — triaged</h3><dl>' + baRows(afterPairs) + '</dl></div>' +
+    '</div>' +
+    '<p class="ba-value"><b>What changed / value added:</b> ' + escHtml(baValue) +
+    (t.illustrative ? ' <span class="tq-ill">Illustrative V1 example</span>' : ' <span class="tq-ill">Recorded example</span>') + '</p>';
   document.getElementById("sheet-fields").innerHTML =
     "<dt>Description</dt><dd>"+t.description+"</dd>" +
     "<dt>Recommendation</dt><dd><b>"+t.recommendation+"</b></dd>" +
