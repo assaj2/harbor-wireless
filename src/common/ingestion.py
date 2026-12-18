@@ -60,18 +60,33 @@ def ingest_dataframe(
 
 
 def structured_from_slack(payload: dict[str, Any]) -> dict[str, Any]:
-    """Agent 2: Slack-style message → structured ticket fields (pre-scrub)."""
+    """Agent 2: Slack-style (`text`/`user`) or portal (`subject`/`body`/`requester`) JSON.
+
+    Portal fields win when present so a webhook subject/body is not dropped.
+    Slack `text` still fills subject/body when those fields are absent.
+    """
     text = str(payload.get("text") or "")
-    user = str(payload.get("user") or "unknown")
+    subject = str(payload.get("subject") or "")
+    body = str(payload.get("body") or "")
+    if text and not body:
+        body = text
+    if text and not subject:
+        subject = text[:80]
+    if not subject:
+        subject = (body[:80] if body else "Slack intake")
+    requester = str(payload.get("requester") or payload.get("user") or "unknown")
     channel = str(payload.get("channel") or "slack")
-    ts = str(payload.get("ts") or "")
+    created_at = str(payload.get("created_at") or "")
+    ts = str(payload.get("ts") or created_at)
+    source = "portal_webhook" if (payload.get("subject") or payload.get("body") or payload.get("requester")) else "slack_webhook"
     return {
-        "source": "slack_webhook",
-        "requester": user,
+        "source": source,
+        "requester": requester,
         "channel": channel,
         "slack_ts": ts,
-        "subject": text[:80] or "Slack intake",
-        "body": text,
+        "created_at": created_at,
+        "subject": subject,
+        "body": body,
         "system": str(payload.get("system") or ""),
         "error_code": str(payload.get("error_code") or ""),
         "related_ticket": str(payload.get("related_ticket") or ""),

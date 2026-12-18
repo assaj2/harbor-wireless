@@ -26,6 +26,7 @@ from src.common.config import (
     LOW_CONFIDENCE,
     SEGMENTS,
 )
+from src.rules.routine import KNOWN_FIX_CONFIDENCE, is_vpn_stale_cached_credential
 
 # Exact model string returned by this router (must match allow-list router_layer_2)
 ROUTER_MODEL_ID = "grok-4.3"
@@ -248,7 +249,18 @@ def _call_xai_grok(prompt: str, *, model: str = ROUTER_MODEL_ID) -> str:
 
 def _synthetic_structured_route(text: str) -> dict[str, Any]:
     """Synthetic Grok 4.3 structured JSON route (no external API)."""
-    return _scores_to_structured(_score_segments(_normalize(text)))
+    norm = _normalize(text)
+    # Pinned known-fix. Do not score this pattern as ambiguous/other.
+    if is_vpn_stale_cached_credential(norm):
+        return {
+            "category": "routine",
+            "confidence": KNOWN_FIX_CONFIDENCE,
+            "rationale": (
+                "Known fix: VPN/GlobalProtect drops or disconnects after a password "
+                "change with authentication failed — stale cached credential."
+            ),
+        }
+    return _scores_to_structured(_score_segments(norm))
 
 
 class GrokRouter:

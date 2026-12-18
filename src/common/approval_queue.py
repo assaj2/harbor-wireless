@@ -203,6 +203,12 @@ def _render_markdown(
         lines.append("")
         lines.append(str(a.get("proposed_text") or ""))
         lines.append("")
+        if a.get("description"):
+            lines.append(f"Description: {a.get('description')}")
+            lines.append("")
+        if a.get("status"):
+            lines.append(f"Status: `{a.get('status')}`")
+            lines.append("")
         ev = a.get("evidence") or []
         if ev:
             lines.append("Evidence:")

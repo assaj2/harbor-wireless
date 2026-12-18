@@ -1,0 +1,25 @@
+[
+  {
+    "ticket_id": "INC-DEMO-001",
+    "action": "propose_routine_plan",
+    "segment": "routine",
+    "confidence": 0.96,
+    "requires_approval": true,
+    "status": "OPEN_AWAITING_HUMAN",
+    "description": "GlobalProtect VPN disconnects about a minute after a password change with authentication failed. Email sign-in still works.",
+    "proposed_text": "This is the known stale cached credential issue. 1. Clear the saved VPN credentials. 2. Sign in again with the new password. 3. Reconnect and test that the connection stays up. A human approves this plan before it is sent.",
+    "evidence": [
+      "VPN/GlobalProtect disconnects after about a minute",
+      "error is authentication failed",
+      "started after a password change",
+      "email sign-in still works",
+      "known fix is a stale cached VPN credential",
+      "pattern=vpn_globalprotect_drops_after_password_change_authentication_failed",
+      "cause=stale_cached_credential",
+      "golden=demos/golden/INC-DEMO-001.json",
+      "human_approval=required"
+    ],
+    "auto_close_eligible": false,
+    "batch_id": "INBOX-20261218-144920"
+  }
+]

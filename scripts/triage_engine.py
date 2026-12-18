@@ -32,6 +32,7 @@ from src.common.model_pinning import (
 )
 from src.pii.scrubber import scrub_text
 from src.rules.duplicates import find_duplicate_clusters, propose_duplicate_actions
+from src.rules.routine import propose_routine_vpn_plan
 from src.rules.status import load_live_status_from_truth, propose_status_action
 from src.rules.stale import propose_stale_action
 
@@ -147,6 +148,25 @@ def _propose_action_for_row(
         rules_checked.append("stale_rule=matched")
         return stale, rules_checked, grok, None
 
+    rules_checked.append("routine_known_fix")
+    if seg not in ("protected", "access"):
+        routine = propose_routine_vpn_plan(r)
+        if routine:
+            routine["batch_id"] = batch_id
+            grok = {
+                "eligible": False,
+                "reason": (
+                    "Layer-3 Grok not called: deterministic known-fix rule matched "
+                    "VPN/GlobalProtect drops after password change with authentication "
+                    "failed (stale cached credential). Router category is routine."
+                ),
+                "model": None,
+                "pinned_model": layer3_pin,
+            }
+            rules_checked.append("routine_known_fix=matched_vpn_stale_cached_credential")
+            return routine, rules_checked, grok, None
+    rules_checked.append("routine_known_fix=not_matched")
+
     rules_checked.append("low_confidence_human_review")
     if (
         route in ("human_low_confidence", "human_borderline", "pii_quarantine_block")
@@ -218,6 +238,21 @@ def _propose_action_for_row(
         grok,
         None,
     )
+
+
+def _router_trace(row: dict[str, Any]) -> dict[str, Any]:
+    """Router fields for the per-ticket trace, including structured JSON."""
+    structured = row.get("structured")
+    if not isinstance(structured, dict):
+        structured = {}
+    return {
+        "pred_segment": row.get("pred_segment"),
+        "confidence": row.get("confidence"),
+        "route": row.get("route"),
+        "backend": row.get("backend"),
+        "model": row.get("model") or row.get("backend"),
+        "structured": structured,
+    }
 
 
 def _models_used_dict(
@@ -492,12 +527,7 @@ def triage_frame(
                     intake_timestamp=intake_ts,
                     scrub=scrub_info,
                     rules_checked=["duplicate_rule=matched"],
-                    router={
-                        "pred_segment": row.get("pred_segment"),
-                        "confidence": row.get("confidence"),
-                        "route": row.get("route"),
-                        "backend": row.get("backend"),
-                    },
+                    router=_router_trace(row),
                     grok={
                         "eligible": False,
                         "reason": "rules_or_router_resolved_without_assist",
@@ -545,12 +575,7 @@ def triage_frame(
                 intake_timestamp=intake_ts,
                 scrub=scrub_info,
                 rules_checked=rules_checked,
-                router={
-                    "pred_segment": row.get("pred_segment"),
-                    "confidence": row.get("confidence"),
-                    "route": row.get("route"),
-                    "backend": row.get("backend"),
-                },
+                router=_router_trace(row),
                 grok=grok,
                 action=action,
                 human_approval_status="OPEN_AWAITING_HUMAN",
@@ -620,12 +645,7 @@ def triage_frame(
                 intake_timestamp=intake_ts,
                 scrub=scrub_info,
                 rules_checked=["rules_and_action=EXCEPTION"],
-                router={
-                    "pred_segment": row.get("pred_segment"),
-                    "confidence": row.get("confidence"),
-                    "route": row.get("route"),
-                    "backend": row.get("backend"),
-                },
+                router=_router_trace(row),
                 grok={"eligible": False, "reason": f"not_called_failed_at_{failed_step}"},
                 action=action,
                 human_approval_status="OPEN_AWAITING_HUMAN",
