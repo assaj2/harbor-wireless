@@ -5,7 +5,7 @@ Timing box: **5 / 25 / 20 / 10**
 ## 0–5 min — Frame
 
 - Pain: noisy backlog, 40% "other", duplicate storms, risk of wrong automation
-- Promise: rules-first triage, DistilBERT router, human approval PR queue, **read-only v1**
+- Promise: rules-first triage, Grok 4.3 router, human approval PR queue, **read-only v1**
 - Non-negotiables: synthetic-only today; no ServiceNow write-back; PII scrubbed before models
 
 ## 5–30 min — System (25)
@@ -13,7 +13,7 @@ Timing box: **5 / 25 / 20 / 10**
 1. Decision stack (5 locked decisions)
 2. PII chain + vault + quarantine
 3. Rules: duplicates / status-with-real-status / stale 90d
-4. DistilBERT router + low-confidence → human
+4. Grok 4.3 router + low-confidence → human
 5. Other sensor: cluster → top 8–12 intents, weekly review
 6. Autonomy earned per segment (precision >95%, overturn <2%); access/protected forever suggest-only
 7. Live: Agent 1 scheduled backlog batch (500/night pilot) + Agent 2 synthetic webhook intake (real Slack CUT from v1)
