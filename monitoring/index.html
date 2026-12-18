@@ -806,7 +806,7 @@
         <div class="filters" role="group" aria-label="Filter use cases" style="margin:0">
           <button data-uf="all" aria-pressed="true">All</button>
           <button data-uf="suggest" aria-pressed="false">Suggest-only</button>
-          <button data-uf="shadow" aria-pressed="false">Shadow</button>
+          <button data-uf="shadow" aria-pressed="false">Shadowing</button>
         </div>
         <label>Sort
           <select id="uc-sort" aria-label="Sort use cases">
@@ -1680,17 +1680,17 @@ document.getElementById("cost-note").textContent =
 
 /* ---- Technical monitoring tab (demo example values) ---- */
 var STAGES = [
- {name:"1 · Shadow", desc:"Offline eval only. Model runs, nobody sees its output."},
+ {name:"1 · Shadowing", desc:"Model runs alongside humans. Nobody acts on its output yet."},
  {name:"2 · Suggest-only", desc:"Human approves every proposed action."},
- {name:"3 · Gate review", desc:"Gate met. Waiting on sign-off to promote."},
- {name:"4 · Promoted", desc:"Auto-propose with approval packet. Still no auto-close."}
+ {name:"3 · Next steps suggestion", desc:"System suggests the next steps. A human chooses and executes."},
+ {name:"4 · Automated action", desc:"Approved actions run automatically. Still gated per use case."}
 ];
 /* step: 1-4 current stage. state: promoted|review|suggest|shadow|demoted|held */
 var USECASES = [
  {id:"status", name:"Status questions", segment:"status", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:98.6, overturn:0.4, evalN:412, readiness:100,
   trend:"+1.2 pts over 4 evals", lastEval:"16 Dec", nextEval:"23 Dec",
-  next:"<b>Next:</b> suggest-only for now, human approves every action. Candidate to enter gate review once overturn stays under 0.5% for two more evals."},
+  next:"<b>Next:</b> suggest-only for now, human approves every action. Candidate for next steps suggestion once overturn stays under 0.5% for two more evals."},
  {id:"routine", name:"Routine requests", segment:"routine", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:97.4, overturn:0.9, evalN:386, readiness:100,
   trend:"+0.8 pts over 4 evals", lastEval:"16 Dec", nextEval:"23 Dec",
@@ -1698,26 +1698,26 @@ var USECASES = [
  {id:"new", name:"New ticket intake", segment:"new", step:2, state:"suggest",
   model:"Grok 4.3 router + triage", precision:96.1, overturn:1.4, evalN:298, readiness:92,
   trend:"+2.1 pts over 4 evals", lastEval:"16 Dec", nextEval:"19 Dec",
-  next:"<b>Next:</b> suggest-only for now. One more passing eval (min 200 tickets), then gate review and sign-off in the approval packet."},
+  next:"<b>Next:</b> suggest-only for now. One more passing eval (min 200 tickets), then next steps suggestion with sign-off in the approval packet."},
  {id:"access", name:"Access requests", segment:"access", step:1, state:"shadow",
   model:"Grok 4.3 router + triage", precision:94.7, overturn:1.8, evalN:264, readiness:84,
   trend:"+0.5 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
-  next:"<b>Next:</b> shadow for now. Precision is 0.3 pts short of the gate; adding 60 access-specific eval cases before the next run, then suggest-only."},
+  next:"<b>Next:</b> shadowing for now. Precision is 0.3 pts short of the gate; adding 60 access-specific eval cases before the next run, then suggest-only."},
  {id:"complex", name:"Complex / multi-step", segment:"complex", step:1, state:"shadow",
   model:"Grok 4.3 router + triage", precision:93.8, overturn:2.6, evalN:231, readiness:68,
   trend:"-0.4 pts over 4 evals", lastEval:"15 Dec", nextEval:"20 Dec",
-  next:"<b>Next:</b> shadow for now. Overturn is over the 2% limit; splitting multi-step tickets into sub-steps before re-evaluating."},
+  next:"<b>Next:</b> shadowing for now. Overturn is over the 2% limit; splitting multi-step tickets into sub-steps before re-evaluating."},
  {id:"protected", name:"Protected / sensitive", segment:"protected", step:2, state:"held",
   model:"Grok 4.3 router + human", precision:99.1, overturn:0.2, evalN:188, readiness:100,
   trend:"flat, at ceiling", lastEval:"16 Dec", nextEval:"23 Dec",
   next:"<b>Held by policy:</b> gate is met, but protected tickets never promote past suggest-only. A human always decides."},
  {id:"other", name:"Other / unclassified", segment:"other", step:1, state:"shadow",
-  model:"Grok 4.3 router (shadow)", precision:89.2, overturn:4.8, evalN:340, readiness:41,
-  trend:"-3.6 pts, back to shadow 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
-  next:"<b>Shadow:</b> overturn spiked to 4.8% on 14 Dec. Stays in shadow until two consecutive evals pass; new clusters get split into named use cases first."}
+  model:"Grok 4.3 router (shadowing)", precision:89.2, overturn:4.8, evalN:340, readiness:41,
+  trend:"-3.6 pts, back to shadowing 14 Dec", lastEval:"14 Dec", nextEval:"21 Dec",
+  next:"<b>Shadowing:</b> overturn spiked to 4.8% on 14 Dec. Stays in shadowing until two consecutive evals pass; new clusters get split into named use cases first."}
 ];
 var STATE_LABEL = {promoted:"PROMOTED", review:"GATE REVIEW", suggest:"SUGGEST-ONLY",
-  shadow:"SHADOW", demoted:"DEMOTED", held:"HELD BY POLICY"};
+  shadow:"SHADOWING", demoted:"DEMOTED", held:"HELD BY POLICY"};
 var STATE_COLOR = {promoted:"var(--green)", review:"#b3a6ff", suggest:"var(--amber)",
   shadow:"var(--cyan)", demoted:"var(--red)", held:"var(--amber)"};
 
@@ -1731,7 +1731,7 @@ function gateBar(label, value, gate, pass, scaleMax, cap){
     '<div class="g-cap">'+cap+'</div></div>';
 }
 function stepper(u){
-  var names = ["Shadow","Suggest-only","Gate review","Promoted"];
+  var names = ["Shadowing","Suggest-only","Next steps suggestion","Automated action"];
   return '<div class="stepper" aria-label="Current step: '+names[u.step-1]+' of 4">' +
     names.map(function(n,i){
       var cls = i+1 < u.step ? "done" : (i+1 === u.step ? "now"+(u.state==="demoted"?" bad":"") : "");
@@ -2208,7 +2208,7 @@ var TICKETS = [
 var BEFORE_AFTER = {"INC100261": {"batch": "INBOX-20261217-163254", "approval": "OPEN_AWAITING_HUMAN", "value": "A bare status question became a checked, approved-ready reply: the live status is Resolved, no guessing, no auto-close.", "before": [["Ticket ID", "INC100261"], ["Created", "2026-11-11T03:04:37+00:00"], ["Requester", "user905@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Status check INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000?"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-EXEC-001": {"batch": "INBOX-EXEC-NEW2", "approval": "Human approval required (batch_review)", "value": "A new status question became a checked reply from the live status lookup — same answer as INC100261, via Agent 2.", "before": [["Ticket ID", "INC-NEW-EXEC-001"], ["Created", "2026-12-16T12:47:14+00:00"], ["Requester", "U550"], ["Channel", "C-IT-HELP"], ["Subject", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-MALFORMED-001": {"batch": "BATCH-DRYRUN-FAIL25", "approval": "OPEN_AWAITING_HUMAN", "value": "The bad timestamp was caught, not silently fixed — this one ticket failed and the other 24 in the batch still ran.", "before": [["Ticket ID", "INC-MALFORMED-001"], ["Created", "2026-06-15T99:99:99+00:00 — impossible hour"], ["Subject", "Malformed synthetic ticket for per-ticket failure dry run"], ["Body", "Invalid created_at hour; stale rule must raise; batch must continue."], ["Intake source", "/tmp/harbor_dryrun_fail25.csv"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-LOWCONF-DEMO": {"batch": "INBOX-PIN-LOWCONF", "approval": "OPEN_AWAITING_HUMAN", "value": "A vague request was not guessed at — the system drafted clarifying questions and sent it to a human.", "before": [["Ticket ID", "INC-LOWCONF-DEMO"], ["Intake", "demos/payloads/lowconf.json · 2026-12-16T15:03:07+00:00"], ["Subject", "Need something regarding the thing from before about access or maybe status of t"], ["Body", "Need something regarding the thing from before about access or maybe status of the wifi cafeteria?"], ["PII findings", "0 · not quarantined"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100148": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100148"], ["Created", "2026-10-04T05:35:59+00:00"], ["Requester", "user713@harbor-wireless.example"], ["Channel", "portal · Exchange"], ["Subject", "[Other] Parking Permit"], ["Body", "Need replacement parking permit sticker for lot C."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100114": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100114"], ["Created", "2026-10-04T08:29:04+00:00"], ["Requester", "user564@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "[Other] Executive Travel Kit"], ["Body", "Travel kit (MiFi + spare charger) for VP trip to Austin."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100166": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.16 score.", "before": [["Ticket ID", "INC100166"], ["Created", "2026-10-04T22:38:42+00:00"], ["Requester", "user453@harbor-wireless.example"], ["Channel", "slack · Cisco-ASA"], ["Subject", "[Other] Contractor Laptop Loaner"], ["Body", "Contractor needs loaner laptop for 3-week engagement."], ["Priority", "high"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100201": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100201"], ["Created", "2026-11-27T06:31:29+00:00"], ["Requester", "user540@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: CISO privileged access review for domain admins — protected security channel."], ["Priority", "high"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100219": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100219"], ["Created", "2026-11-01T18:35:03+00:00"], ["Requester", "user882@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel."], ["Priority", "medium"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ROUTINE-001": {"batch": "— demo example, no batch", "approval": "Human approval required", "value": "Demo example: a vague 'VPN keeps dropping' report became a named cause (stale cached credentials after a password change) with a step-by-step fix a human approves before sending.", "before": [["Ticket ID", "INC-ROUTINE-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "VPN keeps dropping after I changed my password"], ["Body", "Hi, I changed my domain password yesterday and since then the GlobalProtect VPN connects and then drops after about a minute with 'authentication failed'. I'm on my Windows laptop at home. It worked fine before I changed the password. Can you help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ACCESS-001": {"batch": "— demo example, no batch", "approval": "Human approval required (access)", "value": "Demo example: 'Access denied' became a specific diagnosis — missing Finance-Readers group membership — with the manager-approval check kept as a human step.", "before": [["Ticket ID", "INC-ACCESS-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Can't open the Finance shared drive"], ["Body", "Hi, I joined the Finance team last week and I get 'Access denied' when I try to open \\\\harbor\\finance\\invoices. My manager has approved it in this thread and everyone else on the team can open it. Please can I have access?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-001": {"batch": "— demo example, no batch", "approval": "Human approval required (provisioning)", "value": "Demo example: a new-starter request became a provisioning checklist — accounts, laptop, standard groups, collection — ready for a human to approve.", "before": [["Ticket ID", "INC-NEW-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example manager"], ["Channel", "portal"], ["Subject", "New starter needs laptop and accounts for Monday"], ["Body", "Hi, we have a new analyst starting Monday at 9am. They need a laptop, email, Teams, and access to the ticketing system. I'm their manager and they'll be sitting in the Finance desk area. Can everything be ready for Monday morning?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-COMPLEX-001": {"batch": "— demo example, no batch", "approval": "Human approval required", "value": "Demo example: 'Wi-Fi keeps dropping' became a diagnosis plan — AP logs and channel congestion at 2-3pm, then escalate to the network team with evidence, instead of guessing a fix.", "before": [["Ticket ID", "INC-COMPLEX-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Office Wi-Fi drops for whole floor every afternoon"], ["Body", "Hi, the Wi-Fi on the 3rd floor drops for everyone around 2-3pm every day — it's been happening for a week. There are about 20 of us up here. Wired connections are fine and restarting our laptops doesn't help. Can someone look at it?"], ["Priority", "high"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-OTHER-001": {"batch": "— demo example, no batch", "approval": "Human review — name the intent", "value": "Demo example: a vague 'thing not working' report was not guessed at — the system asks which input the screen is on and whether another laptop works, and a human names the intent.", "before": [["Ticket ID", "INC-OTHER-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Thing in meeting room not working"], ["Body", "Hi, the screen in meeting room B2 just shows a blue box. I'm not sure if it's the TV, the cable or my laptop. We have a meeting in an hour, can someone help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-DUP-001": {"batch": "— demo example, no batch", "approval": "Human approval required (merge)", "value": "Demo example: a second 'email is down' report was recognised as the same Outlook outage, merged into the parent ticket, and the user gets the parent status update instead of a second investigation.", "before": [["Ticket ID", "INC-DUP-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "email"], ["Subject", "Email is down again??"], ["Body", "Hi, Outlook won't send any of my emails this morning, I keep getting the same error as everyone else in my team. Is email down again?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}};
 var STATUS_LABEL = {ready:"READY", failed:"FAILED", malformed:"MALFORMED", risky:"RISKY",
   protected:"PROTECTED HOLD", approval:"NEEDS APPROVAL", duplicate:"DUPLICATE",
-  pending:"PENDING", shadow:"SHADOW"};
+  pending:"PENDING", shadow:"SHADOWING"};
 function traceURL(t){ return "https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/" + t.id + "_TRACE.md"; }
 function ticketJSON(t){
   return {ticket_id:t.id, use_case:t.use_case, output_tag:t.tag, headline:t.headline,
@@ -2242,12 +2242,18 @@ function byTimeDesc(a, b){
   if (!tb) return -1;
   return ta < tb ? 1 : (ta > tb ? -1 : 0);
 }
+function ticketType(t){
+  if (t.id === "INC-MALFORMED-001" || t.status === "malformed") return "malformed";
+  if (["INC-LOWCONF-DEMO","INC100148","INC100114","INC100166"].indexOf(t.id) !== -1) return "low-confidence";
+  return t.use_case;
+}
 function ticketCard(t){
   var w = ticketTime(t);
   return '<div class="tq-item st-'+t.status+'"><span class="tq-dot" aria-hidden="true"></span>' +
     '<button type="button" class="tq-card st-'+t.status+'" data-ticket="'+t.id+'">' +
     '<span class="tq-id">'+t.id+'</span> ' +
-    '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span>' +
+    '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span> ' +
+    '<span class="tq-tag st-'+t.status+'">'+ticketType(t)+'</span>' +
     '<span class="tq-when" style="float:right">'+w.when+'</span>' +
     '<span class="tq-head" style="display:block">'+t.headline+'</span>' +
     '<p class="tq-desc">'+t.description+'</p>' +
@@ -2347,6 +2353,7 @@ function openTicket(id, pushHash){
   document.getElementById("sheet-title").textContent = t.headline;
   document.getElementById("sheet-tags").innerHTML =
     '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span> ' +
+    '<span class="tq-tag st-'+t.status+'">'+ticketType(t)+'</span> ' +
     '<span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>';
   var ba = BEFORE_AFTER[t.id] || null;
   function escHtml(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
