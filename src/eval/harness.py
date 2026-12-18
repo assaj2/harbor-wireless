@@ -3,7 +3,7 @@
 Gate: precision >95% AND overturn <2% to promote a segment.
 Access and protected stay suggest-only forever regardless of metrics.
 
-Router: Grok 4.3 structured JSON (Alex-approved 16 Dec 2026). DistilBERT retired.
+Router: Grok 4.3 structured JSON (Alex-approved 16 Dec 2026).
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
     tickets = ingest_dataframe(tickets)
     golden = ingest_dataframe(golden)
 
-    # Held-out golden only — no DistilBERT train/leakage path
+    # Held-out golden only — no train/leakage path
     golden_safe = golden[~golden["pii_quarantined"].astype(bool)]
 
     router = GrokRouter()
@@ -166,7 +166,7 @@ def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "router_backend": router.backend,
         "router_model": ROUTER_MODEL_ID,
-        "router_note": "Grok 4.3 structured JSON router (DistilBERT retired 2026-12-16)",
+        "router_note": "Grok 4.3 structured JSON router",
         "golden_n": len(golden_safe),
         "precision_gate": PRECISION_GATE,
         "overturn_gate": OVERTURN_GATE,
@@ -179,11 +179,6 @@ def run_eval(*, quick: bool = False, retrain: bool = True) -> dict[str, Any]:
         "overturn": overturn,
         "promotions": promotions,
         "failed_gates": [s for s, p in promotions.items() if not p["promote"]],
-        "prior_distilbert_reference_DO_NOT_REUSE": {
-            "note": "Historical DistilBERT slide figures — not Grok results",
-            "promote_precision": 0.8723,
-            "overturn": 0.0192,
-        },
     }
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
