@@ -451,10 +451,9 @@
       <div class="s" id="s-rate-sub"></div></div>
     <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
       <div class="s" id="s-tickets-sub"></div></div>
-    <div class="stat stat-btn" id="roi-card" role="button" tabindex="0" aria-expanded="false" aria-label="Conservative projected ROI after 6 weeks, click to reveal or hide the figure">
+    <div class="stat stat-btn" id="roi-card" role="button" tabindex="0" aria-expanded="false" aria-label="ROI, click to reveal or hide the figure">
       <span class="n" id="s-roi">$ •••</span>
-      <span class="l">Conservative projected ROI after 6 weeks</span>
-      <span class="s" id="roi-hint">Weeks 5–6 handover only · conservative case · click card to reveal</span>
+      <span class="l">ROI</span>
       <button type="button" class="roi-details" id="roi-details" aria-haspopup="dialog">Details</button>
     </div>
   </div>
@@ -622,35 +621,30 @@
 
   <div class="sheet-back" id="roi-back">
     <div class="sheet st-ready" id="roi-sheet" role="dialog" aria-modal="true" aria-labelledby="roi-title">
-      <span class="s-id">Conservative case · Projected ROI · 6-week plan · Weeks 5–6 handover</span>
-      <h2 id="roi-title">Conservative projected ROI after 6 weeks — <span id="roi-big">—</span></h2>
-      <p class="note" style="margin-top:6px">One figure, fully checkable below.
-        This is a <b>projection, not money already saved</b>. ROI is <b>$0 during
-        Weeks 1–4</b> — engineering and shadowing, no handover yet — and only
-        starts to kick in in <b>Weeks 5–6</b>, when tasks are actually handed
-        over to employees. Every input is labelled <b>Plan</b>,
-        <b>Assumption</b> or <b>Calculated</b> — nothing assumed is presented
-        as measured. This is the <b>conservative case</b>: approval cut to 90%, only net time saved counted, staff cost cut to $25/hr, and model cost taken at the upper bound — each change is explained below. The 14-day average close time in the brief is elapsed
-        time, not handling time, so it is <b>not</b> used here; the handling
-        time below is derived from agent throughput instead.</p>
+      <span class="s-id">Conservative case · ROI · based on tickets processed</span>
+      <h2 id="roi-title">ROI — <span id="roi-big">—</span></h2>
+      <p class="note" style="margin-top:6px">One figure, fully checkable below,
+        based on the <b>4,078 tickets processed</b> shown in the Executive summary
+        (561 recorded · 3,517 simulated). Every input is labelled
+        <b>Recorded</b>, <b>Assumption</b> or <b>Calculated</b> — nothing assumed
+        is presented as measured. This is the <b>conservative case</b>: approval
+        cut to 90%, only net time saved counted, staff cost cut to $25/hr, and
+        model cost taken at the upper bound. The 14-day average close time in
+        the brief is elapsed time, not handling time, so it is <b>not</b> used
+        here; the handling time below is derived from agent throughput instead.</p>
       <table class="roi-table">
         <thead><tr><th>Figure</th><th>Value</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Weeks 1–2 — Engineering work</td><td>$0 ROI</td><td class="src">Plan — building, no handover yet</td></tr>
-          <tr><td>Weeks 3–4 — Shadowing</td><td>$0 ROI</td><td class="src">Plan — agents shadow the system, no handover yet</td></tr>
-          <tr><td>Weeks 5–6 — Handover / ROI starts</td><td>ROI kicks in</td><td class="src">Plan — tasks actually handed over to employees</td></tr>
-          <tr><td>Ingestion nightly starts</td><td>Week 2</td><td class="src">Plan — nightly batch ingestion from Week 2</td></tr>
-          <tr><td>Tickets processed, Weeks 5–6</td><td id="roi-tickets">—</td><td class="src">Plan (Block 17 timeline) — 24,997 in Week 5 + 24,997 in Week 6</td></tr>
+          <tr><td>Tickets processed</td><td id="roi-tickets">—</td><td class="src">Executive summary total — 561 recorded + 3,517 simulated</td></tr>
           <tr><td>Auto-closeable share</td><td>63%</td><td class="src">Recorded breakdown — 30% duplicate/stale + 11% status + 22% routine</td></tr>
-          <tr><td>Approval rate</td><td>90%</td><td class="src">Conservative assumption — down from the 98% in the timeline, which is unmeasured</td></tr>
-          <tr><td>Tickets closed, Weeks 5–6</td><td id="roi-save-tickets">—</td><td class="src">Calculated — processed × 63% auto-closeable × 90% approval</td></tr>
-          <tr><td>Backlog, Weeks 5–6</td><td id="roi-backlog">—</td><td class="src">Plan (Block 17 timeline) — tasks coming down, not just processed</td></tr>
+          <tr><td>Approval rate</td><td>90%</td><td class="src">Conservative assumption — unmeasured</td></tr>
+          <tr><td>Tickets closed</td><td id="roi-save-tickets">—</td><td class="src">Calculated — processed × 63% auto-closeable × 90% approval</td></tr>
           <tr><td>Net time saved per closed ticket</td><td>5 min</td><td class="src">Conservative assumption — 10 min gross handling, minus 5 min human review / approval / exceptions, so only net saved time counts. Gross derived from 12 agents, ~48 tickets/agent/day, 8-hour day → 480 ÷ 48 = 10 min. Not measured.</td></tr>
-          <tr><td>Total time saved, Weeks 5–6</td><td id="roi-hours">—</td><td class="src">Calculated — tickets closed × 5 min net</td></tr>
+          <tr><td>Total time saved</td><td id="roi-hours">—</td><td class="src">Calculated — tickets closed × 5 min net</td></tr>
           <tr><td>Staff cost per hour</td><td>$25/hr</td><td class="src">Conservative assumption — down from $30/hr; no staff rate is in the repo. Change this number and the ROI changes with it.</td></tr>
-          <tr><td>Gross staff-time value, Weeks 5–6</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $25/hr</td></tr>
-          <tr><td>Model cost, Weeks 5–6</td><td id="roi-cost">—</td><td class="src">Estimated — 49,994 tickets × $0.0025–$0.0035/ticket; upper bound $0.0035 used, not the midpoint</td></tr>
-          <tr class="total"><td>Conservative projected ROI after 6 weeks</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost (Weeks 5–6 only)</td></tr>
+          <tr><td>Gross staff-time value</td><td id="roi-gross">—</td><td class="src">Calculated — hours saved × $25/hr</td></tr>
+          <tr><td>Model cost</td><td id="roi-cost">—</td><td class="src">Estimated — 4,078 tickets × $0.0025–$0.0035/ticket; upper bound $0.0035 used, not the midpoint</td></tr>
+          <tr class="total"><td>ROI</td><td id="roi-net">—</td><td class="src">Calculated — gross value − model cost, on 4,078 tickets processed</td></tr>
         </tbody>
       </table>
       <p class="note">Per closed ticket: 5 min net × $25/hr = $2.08 of staff time,
@@ -664,17 +658,10 @@
           <tr><td>Build duration</td><td>1 month</td><td class="src">Assumption — one month to build</td></tr>
           <tr><td>Cost per engineer-month</td><td>$15,000</td><td class="src">Conservative estimate — fully loaded, not a Harbor-measured cost</td></tr>
           <tr><td>Total cost to build</td><td id="roi-build-cost">$45,000</td><td class="src">Calculated — 3 engineers × 1 month × $15,000 per engineer-month fully loaded = $45,000. Conservative estimate, assumption stated here, not a Harbor-measured cost.</td></tr>
-          <tr class="total"><td>ROI after build cost (popup only)</td><td id="roi-after-build">$13,880</td><td class="src">Calculated — $58,880 − $45,000 = $13,880. Shown in this popup only; the card figure stays $58,880 and does not include build cost.</td></tr>
+          <tr class="total"><td>ROI after build cost (popup only)</td><td id="roi-after-build">—</td><td class="src">Calculated — ROI − $45,000 build cost. Negative on 4,078 tickets processed: build cost is not yet covered. Shown in this popup only; the card figure does not include build cost.</td></tr>
         </tbody>
       </table>
-      <p class="note"><b>Why this is conservative:</b> approval 90% instead of the 98% in the timeline (unmeasured); 5 min net saved instead of 10 min gross (5 min of human review / approval / exceptions deducted); $25/hr instead of $30/hr; model cost at the $0.0035 upper bound instead of the midpoint. Even on these figures, the ROI is still driven by staff time saved versus tiny model cost — the gross staff-time value is hundreds of times the model cost.</p>
-      <p class="note"><b>So far / demo data — separate line, not the headline:</b>
-        on the recorded + simulated jobs in this dashboard so far (4,078 tickets),
-        the same per-ticket maths gives <b id="roi-sofar">—</b>, and on the
-        recorded jobs only (561 tickets) it gives <b id="roi-sofar-recorded">—</b>.
-        That is what has been recorded and simulated so far — not the 6-week
-        projection above. Block 17 also assumes status/routine tickets close after
-        user confirmation within a 10/5 day window; that is unmeasured.</p>
+      <p class="note"><b>Why this is conservative:</b> approval 90% (unmeasured); 5 min net saved instead of 10 min gross (5 min of human review / approval / exceptions deducted); $25/hr instead of $30/hr; model cost at the $0.0035 upper bound instead of the midpoint. Even on these figures, the ROI is still driven by staff time saved versus tiny model cost — the gross staff-time value is hundreds of times the model cost.</p>
       <div class="s-actions">
         <button type="button" class="primary" id="roi-close">Close</button>
       </div>
@@ -1333,24 +1320,21 @@ document.getElementById("s-tickets").textContent = tickets.toLocaleString("en-GB
 document.getElementById("s-tickets-sub").textContent =
   recordedTickets.toLocaleString("en-GB")+" recorded · "+simulatedTickets.toLocaleString("en-GB")+" simulated";
 
-/* ---- Conservative projected ROI after 6 weeks ----
-   Headline figure is the Weeks 5–6 handover projection, conservative case:
-   ROI = (tickets closed in Weeks 5–6 × minutes saved × staff cost per minute)
-         − model cost for Weeks 5–6.
-   ROI is $0 in Weeks 1–4 (engineering + shadowing, no handover yet).
-   Only the plan numbers are fixed; handling time and staff rate are
-   labelled assumptions in the popup, never presented as measured. */
-var ROI_W5_PROCESSED = 24997;    /* Plan (Block 17 timeline) */
-var ROI_W6_PROCESSED = 24997;    /* Plan (Block 17 timeline) */
-var ROI_W5_BACKLOG_START = 64827;/* Plan (Block 17 timeline) */
-var ROI_W6_BACKLOG_END = 41960;  /* Plan (Block 17 timeline) */
+/* ---- ROI on tickets processed ----
+   Headline figure is based on the tickets processed shown in the
+   Executive summary (4,078 = 561 recorded + 3,517 simulated),
+   conservative case:
+   ROI = (tickets closed x minutes saved x staff cost per minute)
+         - model cost.
+   Handling time and staff rate are labelled assumptions in the popup,
+   never presented as measured. */
 var ROI_SHARE = 0.63;            /* 30% duplicate/stale + 11% status + 22% routine */
-var ROI_APPROVAL = 0.90;         /* Conservative, down from 98% in the timeline (unmeasured) */
+var ROI_APPROVAL = 0.90;         /* Conservative assumption, unmeasured */
 var ROI_MINUTES = 5;             /* Conservative net: 10 min gross handling minus 5 min human review / approval / exceptions; gross derived: 48 tickets/agent/day, 8h day */
 var ROI_STAFF_HOUR = 25;         /* Conservative, down from $30/hr; no staff rate in the repo */
 var ROI_MODEL_HIGH = PER_TICKET_HIGH; /* Conservative: upper bound $0.0035/ticket, not the midpoint */
-function roiMoney(v){ return "$" + Math.round(v).toLocaleString("en-GB"); }
-var roiProcessed = ROI_W5_PROCESSED + ROI_W6_PROCESSED;
+function roiMoney(v){ return (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-GB"); }
+var roiProcessed = tickets;      /* Executive summary tickets processed total */
 var roiClosed = roiProcessed * ROI_SHARE * ROI_APPROVAL;
 var roiHours = roiClosed * ROI_MINUTES / 60;
 var roiGross = roiHours * ROI_STAFF_HOUR;
@@ -1358,30 +1342,16 @@ var roiCost = roiProcessed * ROI_MODEL_HIGH;
 var roiCostLow = roiProcessed * PER_TICKET_LOW;
 var roiCostHigh = roiProcessed * PER_TICKET_HIGH;
 var roiNet = roiGross - roiCost;
-/* So-far line, kept separate from the headline and unchanged ($12,833 /
-   $1,765): the previous per-ticket maths (10 min, $30/hr, midpoint cost)
-   on the recorded + simulated totals in this dashboard, and recorded only.
-   Approval is NOT applied here, matching how the old so-far figure was built. */
-var ROI_SOFAR_MINUTES = 10;
-var ROI_SOFAR_STAFF_HOUR = 30;
-function roiSoFar(n, costMid){
-  return n * ROI_SHARE * ROI_SOFAR_MINUTES / 60 * ROI_SOFAR_STAFF_HOUR - costMid;
-}
-var roiSoFarNet = roiSoFar(tickets, (total[0] + total[1]) / 2);
-var roiRecordedCostMid = (estRange(recordedTickets)[0] + estRange(recordedTickets)[1]) / 2;
-var roiSoFarRecordedNet = roiSoFar(recordedTickets, roiRecordedCostMid);
 /* ROI figure hidden by default: clicking the card toggles reveal/hide.
    The small Details button opens the popup instead (see below). */
 var BUILD_ENGINEERS = 3;
 var BUILD_MONTHS = 1;
 var BUILD_PER_ENGINEER_MONTH = 15000; /* Conservative estimate, fully loaded */
-var roiBuildCost = BUILD_ENGINEERS * BUILD_MONTHS * BUILD_PER_ENGINEER_MONTH; /* $45,000 */
-var roiAfterBuild = roiNet - roiBuildCost; /* $13,880, popup only */
+var roiBuildCost = BUILD_ENGINEERS * BUILD_MONTHS * BUILD_PER_ENGINEER_MONTH; /* $45,000, popup only */
+var roiAfterBuild = roiNet - roiBuildCost; /* negative on 4,078 tickets, popup only */
 var roiRevealed = false;
 function renderRoiCard(){
   document.getElementById("s-roi").textContent = roiRevealed ? roiMoney(roiNet) : "$ \u2022\u2022\u2022";
-  document.getElementById("roi-hint").textContent =
-    "Weeks 5\u20136 handover only \u00b7 conservative case \u00b7 click card to " + (roiRevealed ? "hide" : "reveal");
   document.getElementById("roi-card").setAttribute("aria-expanded", roiRevealed ? "true" : "false");
 }
 renderRoiCard();
@@ -1389,25 +1359,18 @@ document.getElementById("roi-build-cost").textContent = roiMoney(roiBuildCost);
 document.getElementById("roi-after-build").textContent = roiMoney(roiAfterBuild);
 document.getElementById("roi-big").textContent = "$" + roiNet.toFixed(2);
 document.getElementById("roi-tickets").textContent =
-  roiProcessed.toLocaleString("en-GB") + " (24,997 + 24,997)";
+  roiProcessed.toLocaleString("en-GB") + " (" + recordedTickets.toLocaleString("en-GB") +
+  " recorded + " + simulatedTickets.toLocaleString("en-GB") + " simulated)";
 document.getElementById("roi-save-tickets").textContent =
-  roiClosed.toFixed(1) + " (≈ " + Math.round(roiClosed).toLocaleString("en-GB") + ")";
-document.getElementById("roi-backlog").textContent =
-  ROI_W5_BACKLOG_START.toLocaleString("en-GB") + " → " +
-  ROI_W6_BACKLOG_END.toLocaleString("en-GB") + " (−" +
-  (ROI_W5_BACKLOG_START - ROI_W6_BACKLOG_END).toLocaleString("en-GB") + ")";
+  roiClosed.toFixed(1) + " (\u2248 " + Math.round(roiClosed).toLocaleString("en-GB") + ")";
 document.getElementById("roi-hours").textContent =
-  roiHours.toFixed(1) + " hours (" + roiClosed.toFixed(1) + " × " + ROI_MINUTES + " min = " +
+  roiHours.toFixed(1) + " hours (" + roiClosed.toFixed(1) + " \u00d7 " + ROI_MINUTES + " min = " +
   Math.round(roiClosed * ROI_MINUTES).toLocaleString("en-GB") + " min)";
 document.getElementById("roi-gross").textContent = "$" + roiGross.toFixed(2);
 document.getElementById("roi-cost").textContent =
-  money(roiCostLow) + "–" + money(roiCostHigh) + " (upper bound $" + roiCost.toFixed(2) + " used)";
+  money(roiCostLow) + "\u2013" + money(roiCostHigh) + " (upper bound $" + roiCost.toFixed(2) + " used)";
 document.getElementById("roi-net").textContent =
-  "$" + roiGross.toFixed(2) + " − $" + roiCost.toFixed(2) + " = $" + roiNet.toFixed(2);
-document.getElementById("roi-sofar").textContent =
-  roiMoney(roiSoFarNet) + " (" + tickets.toLocaleString("en-GB") + " tickets)";
-document.getElementById("roi-sofar-recorded").textContent =
-  roiMoney(roiSoFarRecordedNet) + " (" + recordedTickets.toLocaleString("en-GB") + " tickets)";
+  "$" + roiGross.toFixed(2) + " \u2212 $" + roiCost.toFixed(2) + " = $" + roiNet.toFixed(2);
 function openRoi(){
   document.getElementById("roi-back").classList.add("open");
 }
