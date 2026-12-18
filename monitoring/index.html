@@ -519,11 +519,8 @@
         and <a href="https://github.com/assaj2/harbor-wireless/blob/main/exceptions/exceptions.json">exceptions.json</a>.</p>
       <div class="tl" id="exc-grid"></div>
     </div>
-    <p class="ticket-note">Recorded examples are shown as-is: INC100261, INC-NEW-EXEC-001 and
-      INC-MALFORMED-001. Every other ticket below is labelled
-      <b>Illustrative V1 example</b> — a design mock for the walkthrough, not live project data.
-      Tickets are ordered newest first, top to bottom; illustrative examples have no recorded
-      time, so they sit at the end of the timeline.
+    <p class="ticket-note">Tickets tagged <b>Recorded</b> or <b>Demo example</b>.
+      Ordered newest first, top to bottom; demo examples sit at the end.
       Deep link for any ticket: this page + <code>#ticket/&lt;ticket-id-lowercase&gt;</code>,
       e.g. <code>#ticket/inc-malformed-001</code> — opening that link shows that ticket straight away.</p>
   </div>
@@ -706,10 +703,9 @@
       </div>
       <div id="err-graph-segment" hidden>
         <svg class="scatter" id="err-segment-svg" viewBox="0 0 640 300" role="img"
-          aria-label="Bar graph: illustrative error rate percent per segment. Status 1.4, routine 2.6, new 3.9, access 5.3, complex 6.2, protected 0.9, other 10.8 percent."></svg>
-        <p class="note">Per segment error rate, illustrative values (100 minus illustrative
-          precision per use case). Each segment is a task type. Other is the highest at
-          10.8%, which is why it stays in shadow.</p>
+          aria-label="Bar graph: demo example error rate percent per segment. Status 1.4, routine 2.6, new 3.9, access 5.3, complex 6.2, protected 0.9, other 10.8 percent."></svg>
+        <p class="note">Per segment error rate — <b>Demo example</b> values. Other is highest
+          at 10.8%, so it stays in shadow.</p>
       </div>
     </div>
 
@@ -727,11 +723,11 @@
       <h3 style="font-size:12px;margin:2px 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Per use case — own gate, own verdict</h3>
       <div style="overflow-x:auto">
       <table class="q-table" aria-label="Per use case quality against the promotion gate">
-        <thead><tr><th>Use case</th><th>Precision <span style="font-weight:400">(illustrative)</span></th><th>Overturn <span style="font-weight:400">(illustrative)</span></th><th>Gate &gt;95% / &lt;2%</th><th>Status</th><th>Eval set</th></tr></thead>
+        <thead><tr><th>Use case</th><th>Precision <span style="font-weight:400">(demo)</span></th><th>Overturn <span style="font-weight:400">(demo)</span></th><th>Gate &gt;95% / &lt;2%</th><th>Status</th><th>Eval set</th></tr></thead>
         <tbody id="quality-table"></tbody>
       </table>
       </div>
-      <p class="note"><b style="color:var(--ink)">How to read this:</b> quality is high enough only when precision is at least 95% <b>and</b> overturn is under 2% <b>and</b> that use case's own gate passes <b>and</b> low-confidence and exception tickets are cleared by a human. A single 100% on the synthetic golden set is not enough on its own — it is templated data, and the per-use-case evals below still fail the gate for access, complex and Other. Recorded checks (golden 104, BATCH-EXEC-500, BATCH-GROK25, BATCH-DRYRUN-FAIL25) are labelled Recorded; per-use-case precision and overturn below are the tab's Illustrative V1 values, not measured production scores.</p>
+      <p class="note"><b style="color:var(--ink)">How to read this:</b> quality is high enough only when precision is at least 95% <b>and</b> overturn is under 2% <b>and</b> that use case's own gate passes <b>and</b> low-confidence and exception tickets are cleared by a human. A single 100% on the synthetic golden set is not enough on its own — it is templated data, and the per-use-case evals below still fail the gate for access, complex and Other. Recorded checks (golden 104, BATCH-EXEC-500, BATCH-GROK25, BATCH-DRYRUN-FAIL25) are labelled Recorded; per-use-case precision and overturn below are Demo example values.</p>
     </div>
 
     <div class="panel" id="original-task-opens">
@@ -982,315 +978,315 @@ var JOBS = [
 
  {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261211 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261212 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261213 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261214 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261215 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261216 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · 02:00 GMT (simulated)",
   title:"SIM-NIGHTLY-20261217 — simulated nightly batch",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (illustrative 99.8%)",
+  meta:"SIMULATED · 500 tickets · 499 succeeded · 1 failed (demo 99.8%)",
   tickets:500, ok:499, fail:1,
   detail:[
-   ["Source","SIMULATED — hypothetical nightly batch, for demo only. No run in the repo."],
-   ["Template","Same per-ticket cost and 99.8% illustrative success as BATCH-EXEC-500"],
+   ["Source","Demo example"],
+   ["Template","Same per-ticket cost and 99.8% demo success as BATCH-EXEC-500"],
    ["Cost","$1.25–$1.75 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · simulated",
   title:"SIM-SINGLE-20261211-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-11", when:"Fri 11 Dec · simulated",
   title:"SIM-SINGLE-20261211-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
   title:"SIM-SINGLE-20261212-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
   title:"SIM-SINGLE-20261212-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-12", when:"Sat 12 Dec · simulated",
   title:"SIM-SINGLE-20261212-03 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · simulated",
   title:"SIM-SINGLE-20261213-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-13", when:"Sun 13 Dec · simulated",
   title:"SIM-SINGLE-20261213-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
   title:"SIM-SINGLE-20261214-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
   title:"SIM-SINGLE-20261214-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-14", when:"Mon 14 Dec · simulated",
   title:"SIM-SINGLE-20261214-03 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · simulated",
   title:"SIM-SINGLE-20261215-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-15", when:"Tue 15 Dec · simulated",
   title:"SIM-SINGLE-20261215-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
   title:"SIM-SINGLE-20261216-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
   title:"SIM-SINGLE-20261216-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-16", when:"Wed 16 Dec · simulated",
   title:"SIM-SINGLE-20261216-03 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · simulated",
   title:"SIM-SINGLE-20261217-01 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 
  {status:"ok", simulated:true, date:"2026-12-17", when:"Thu 17 Dec · simulated",
   title:"SIM-SINGLE-20261217-02 — simulated single ticket",
-  path:"Simulated — no approval_queue file", url:null,
+  path:"Demo example", url:null,
   openLabel:null,
-  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (illustrative)",
+  meta:"SIMULATED · 1 ticket · Resolved · reply_with_status · confidence 0.93 (demo)",
   tickets:1, ok:1, fail:0,
   detail:[
-   ["Source","SIMULATED — hypothetical single-ticket call, for demo only. No run in the repo."],
+   ["Source","Demo example"],
    ["Template","Same result as the recorded INC100261 example: reply_with_status, Resolved, confidence 0.93"],
    ["Cost","<$0.01 estimated ($0.0025–$0.0035/ticket)"]
   ],
-  note:"Simulated. Do not present as a real run."},
+  note:"Demo example"},
 ];
 
 /* Recorded jobs: explicit dates. Agent 1 first nightly run is 17 Dec; the rest are 16 Dec.
@@ -1672,7 +1668,7 @@ document.getElementById("cost-note").textContent =
   "totals now separate across 11–17 Dec. The golden-set eval is on the " +
   "job data but excluded from cost, as it processed no live tickets.";
 
-/* ---- Technical monitoring tab (illustrative values) ---- */
+/* ---- Technical monitoring tab (demo example values) ---- */
 var STAGES = [
  {name:"1 · Shadow", desc:"Offline eval only. Model runs, nobody sees its output."},
  {name:"2 · Suggest-only", desc:"Human approves every proposed action."},
@@ -1784,7 +1780,7 @@ document.getElementById("uc-sort").addEventListener("change", function(){
 /* Recorded values only: golden 104 (reports/eval_metrics.json, Grok 4.3),
    BATCH-EXEC-500 (511 actions, 0 FAILED), BATCH-GROK25 (25/25),
    BATCH-DRYRUN-FAIL25 (1 deliberate failure), exceptions/exceptions.json.
-   Per-use-case precision/overturn are the tab's Illustrative V1 values. */
+   Per-use-case precision/overturn are Demo example values. */
 var QUALITY_CHECKS = [
  {name:"Golden-set precision", value:"100%", bar:"Gate: above 95% · n = 104, all 7 segments 1.0",
   verdict:"pass", verdictLabel:"PASS",
@@ -1803,7 +1799,7 @@ var QUALITY_CHECKS = [
   src:"<b>Recorded</b> — BATCH-EXEC-500: 20 protected tickets, all suggest_only (e.g. INC100201 0.86, INC100219 0.87). PII quarantine bucket empty in the committed batches."},
  {name:"Confidence — average", value:"No average recorded", bar:"Bar: no average is claimed, because none is recorded",
   verdict:"review", verdictLabel:"NO AVERAGE",
-  src:"<b>Recorded examples only</b> — INC100261 0.93, INC100201 0.86, INC100219 0.87, low-confidence 0.16–0.18. Manifests do not log an average confidence, so this panel does not invent one."}
+  src:"<b>Recordeds only</b> — INC100261 0.93, INC100201 0.86, INC100219 0.87, low-confidence 0.16–0.18. Manifests do not log an average confidence, so this panel does not invent one."}
 ];
 function renderQuality(){
   var passing = USECASES.filter(function(u){ return u.precision>95 && u.overturn<2; });
@@ -1888,11 +1884,11 @@ var ERR_DAYS = [
     var bh=(H-T-B)*sg.rate/maxS, x=L+i*bw+bw*0.18, w=bw*0.64, y=H-B-bh;
     var col = sg.rate>=5 ? "#ff5c5c" : (sg.rate>=3 ? "#f5b942" : "#2ecc71");
     h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="5" fill="'+col+'"><title>'+
-       sg.name+': '+sg.rate.toFixed(1)+'% illustrative error rate</title></rect>'+
+       sg.name+': '+sg.rate.toFixed(1)+'% demo example error rate</title></rect>'+
        '<text x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" fill="#eceaf6" font-size="11.5" font-weight="700">'+sg.rate.toFixed(1)+'%</text>'+
        '<text x="'+(x+w/2)+'" y="'+(H-B+18)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">'+sg.name+'</text>';
   });
-  h+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">segment (task type) · illustrative error rate</text>';
+  h+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" fill="#a49ec4" font-size="11.5">segment (task type) · demo example error rate</text>';
   document.getElementById("err-segment-svg").innerHTML=h;
 })();
 document.querySelectorAll("[data-err]").forEach(function(b){
@@ -2007,7 +2003,7 @@ renderModels("score");
 })();
 
 
-/* ---- model x use case matrix (illustrative V1 values) ----
+/* ---- model x use case matrix (demo example values) ----
    router / triage = precision, catch-net = PII recall, candidate = shadow precision.
    Triage column matches each use case's gate precision in USECASES above. */
 var MATRIX = [
@@ -2049,7 +2045,7 @@ document.getElementById("matrix-rows").innerHTML = MATRIX.map(function(m){
 
 
 /* ---- ticket-format UI (output quality plan) ----
-   Recorded examples as-is; the rest are labelled illustrative V1 examples.
+   Recorded as-is; the rest are tagged Demo example.
    Status colours: ready green, failed red, malformed pink, risky orange,
    protected purple, approval amber, duplicate cyan, pending blue, shadow grey. */
 var TICKETS = [
@@ -2059,7 +2055,7 @@ var TICKETS = [
   recommendation:"Reply with the status. Do not close anything.",
   proposed_action:"reply_with_status", evidence:["live_status=Resolved","source=readonly_cache","PII findings: 0, not quarantined"],
   confidence:0.93, confidence_reason:"Status rule matched and the live status lookup agreed; Grok assist was not needed.",
-  next_owner:"Human approver (batch review)", illustrative:false,
+  next_owner:"Human approver (batch review)", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC100261_TRACE.md"},
  {id:"INC-NEW-EXEC-001", use_case:"status", status:"ready", tag:"STATUS UPDATE",
   headline:"New ticket, status check on INC900000 — Resolved",
@@ -2067,7 +2063,7 @@ var TICKETS = [
   recommendation:"Reply with the status. Do not close anything.",
   proposed_action:"reply_with_status", evidence:["live_status=Resolved","Agent 2 webhook run, 16 Dec 12:48 GMT"],
   confidence:0.93, confidence_reason:"Status rule matched; live status lookup agreed.",
-  next_owner:"Human approver (batch review)", illustrative:false,
+  next_owner:"Human approver (batch review)", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent2_INBOX-EXEC-NEW2_20261216T124716Z/ACTION_REPORT.md"},
  {id:"INC-ROUTINE-001", use_case:"routine", status:"ready", tag:"ACTION PLAN",
   headline:"VPN drops after password change — known fix proposed",
@@ -2075,49 +2071,49 @@ var TICKETS = [
   recommendation:"This is the known stale cached credential issue. Clear the saved VPN credentials, sign in again with the new password, reconnect and test. A human approves the plan before it is sent.",
   proposed_action:"propose_routine_plan", evidence:["Started right after a domain password change","Error is 'authentication failed' about a minute after connecting","Worked fine before the password change — matches the stale cached credential playbook","No PII found, no protected data involved"],
   confidence:0.96, confidence_reason:"Password change yesterday, then authentication failures on VPN — this is the textbook stale cached credential pattern.",
-  next_owner:"Human approver", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-ROUTINE-001.md"},
+  next_owner:"Human approver", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-ROUTINE-001.md"},
  {id:"INC-ACCESS-001", use_case:"access", status:"approval", tag:"RECOMMENDATION",
   headline:"Can't open the Finance shared drive — missing group membership",
   description:"The user joined the Finance team last week and gets \"Access denied\" opening \\\\harbor\\finance\\invoices. Their manager approved the access in the thread, and colleagues on the same team can open it.",
   recommendation:"The user is missing from the Finance-Readers group. Add them to that group after checking the manager approval, then ask them to sign out, sign back in, and test the drive. A human approver is required — access is never granted automatically.",
   proposed_action:"suggest_only", evidence:["Joined Finance team last week","'Access denied' on \\\\harbor\\finance\\invoices, colleagues on the same team can open it","Manager approval is in the ticket thread — to be checked by the approver"],
   confidence:0.94, confidence_reason:"New team member, access denied, colleagues unaffected — this is a missing group membership, but the grant itself is a human decision by policy.",
-  next_owner:"Human approver (access)", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-ACCESS-001.md"},
+  next_owner:"Human approver (access)", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-ACCESS-001.md"},
  {id:"INC-NEW-001", use_case:"new", status:"approval", tag:"ACTION PLAN",
   headline:"New starter Monday 9am — laptop and accounts checklist proposed",
   description:"A new analyst starts Monday at 9am and needs a laptop, email, Teams, and access to the ticketing system. Their manager is named in the request and a desk location is given.",
   recommendation:"Provisioning plan: create the email and Teams accounts, image a laptop, add the new starter to the standard analyst groups, grant ticketing-system access, and book laptop collection from their desk area for Monday morning. A human approves the checklist before anything is created.",
   proposed_action:"propose_action_plan", evidence:["Start date and time given: Monday 9am","Manager named, desk location given","Standard analyst kit: laptop, email, Teams, ticketing system"],
   confidence:0.88, confidence_reason:"The request is complete and specific, so the checklist is clear — a human still approves account creation.",
-  next_owner:"Human approver (provisioning)", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-NEW-001.md"},
+  next_owner:"Human approver (provisioning)", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-NEW-001.md"},
  {id:"INC-COMPLEX-001", use_case:"complex", status:"approval", tag:"ACTION PLAN",
   headline:"Office Wi-Fi drops for the whole 3rd floor every afternoon",
   description:"About 20 people on the 3rd floor lose Wi-Fi around 2-3pm every day, for a week now. Wired connections are fine and restarting laptops does not help.",
   recommendation:"Multi-step diagnosis, in order: check the 3rd-floor access point logs for 2-3pm, check channel congestion at that peak time — this looks like access point overload or interference — then escalate to the network team with that evidence. Do not auto-close; this needs a network engineer, not a script.",
   proposed_action:"propose_action_plan", evidence:["Whole floor affected, about 20 people, same time daily (2-3pm)","Wired connections fine, restarting laptops does not help","Pattern points to the access point, not individual laptops"],
   confidence:0.85, confidence_reason:"The pattern is clear enough to plan the diagnosis, but the root cause needs AP logs — the plan is a proposal, not a fix.",
-  next_owner:"Human triage lead, then network team", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-COMPLEX-001.md"},
+  next_owner:"Human triage lead, then network team", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-COMPLEX-001.md"},
  {id:"INC-OTHER-001", use_case:"other", status:"shadow", tag:"SEND TO HUMAN",
   headline:"Meeting room B2 screen shows a blue box — too vague to classify",
   description:"The user reports the screen in meeting room B2 shows a blue box and is not sure if it is the TV, the cable, or their laptop. They have a meeting in an hour.",
   recommendation:"We cannot classify this confidently, so do not guess. Ask the user two specific questions: which input is the screen set to, and does another laptop work on the same cable? A human names the intent from their answers. Never auto-route or auto-close an 'other' ticket.",
   proposed_action:"human_review", evidence:["Fault could be TV, cable, or laptop — the ticket does not say","Router returned 'other', no playbook matched","Meeting in an hour, so the clarifying questions need to go out now"],
   confidence:0.42, confidence_reason:"No category fits the information given, so confidence is low by design — that is why a human takes it.",
-  next_owner:"Human triage lead", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-OTHER-001.md"},
+  next_owner:"Human triage lead", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-OTHER-001.md"},
  {id:"INC-DUP-001", use_case:"duplicate", status:"duplicate", tag:"DUPLICATE",
   headline:"\"Email is down again??\" — duplicate of this morning's Outlook outage",
   description:"The user reports Outlook will not send, with the same error as their colleagues. This is the second report of the same problem this morning.",
   recommendation:"This matches the parent Outlook outage ticket, so do not open a second investigation. Merge this report into the parent ticket and send the user the parent status update, so they follow one fix instead of two. A human approves the merge.",
   proposed_action:"link_duplicate", evidence:["Same Outlook send error as colleagues","Second report of the same problem this morning","Matches the parent outage ticket already being worked"],
   confidence:0.97, confidence_reason:"Same error, same morning, colleagues affected — this is the same outage reported twice, not a new fault.",
-  next_owner:"Human approver", illustrative:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-DUP-001.md"},
+  next_owner:"Human approver", demo_example:true, github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/examples/INC-DUP-001.md"},
  {id:"INC-MALFORMED-001", use_case:"exception", status:"malformed", tag:"FAILED — MALFORMED",
   headline:"Malformed ticket — created_at is impossible, so it cannot be processed",
   description:"The ticket's created_at is 2026-06-15T99:99:99+00:00. The pipeline failed at rules_and_action with ValueError: hour must be in 0..23. The batch continued; this ticket alone went to human review.",
   recommendation:"Fix or discard the malformed created_at, then re-queue this ticket alone. Do not re-run the whole batch.",
   proposed_action:"human_review", evidence:["created_at='2026-06-15T99:99:99+00:00'","failed_step=rules_and_action","error=ValueError: hour must be in 0..23","batch BATCH-DRYRUN-FAIL25: 24 of 25 ran"],
   confidence:0.0, confidence_reason:"Not scored — the ticket could not be processed at all.",
-  next_owner:"Human — fix the input, then re-queue", illustrative:false,
+  next_owner:"Human — fix the input, then re-queue", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC-MALFORMED-001_TRACE.md"},
  {id:"INC-LOWCONF-DEMO", use_case:"exception", status:"approval", tag:"SEND TO HUMAN",
   headline:"Too vague to act on — ask the requester what they mean",
@@ -2125,7 +2121,7 @@ var TICKETS = [
   recommendation:"Ask the clarifying questions, then re-triage by hand.",
   proposed_action:"human_review", evidence:["Router confidence 0.37","Draft clarifying questions in the trace"],
   confidence:0.37, confidence_reason:"Router confidence is below the threshold, so it goes to a human.",
-  next_owner:"Human — ask the requester", illustrative:false,
+  next_owner:"Human — ask the requester", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/demos/traces/INC-LOWCONF-DEMO_TRACE.md"},
  {id:"INC100148", use_case:"access", status:"approval", tag:"SEND TO HUMAN",
   headline:"Low-confidence access request — confirm what is actually being asked",
@@ -2133,7 +2129,7 @@ var TICKETS = [
   recommendation:"Manual triage — confirm what access is actually being asked for.",
   proposed_action:"human_review", evidence:["Router confidence 0.18","Batch BATCH-EXEC-500"],
   confidence:0.18, confidence_reason:"Confidence is far below the threshold.",
-  next_owner:"Human triage lead", illustrative:false,
+  next_owner:"Human triage lead", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
  {id:"INC100114", use_case:"new", status:"approval", tag:"SEND TO HUMAN",
   headline:"Low-confidence new request — confirm what is being requested",
@@ -2141,7 +2137,7 @@ var TICKETS = [
   recommendation:"Manual triage — confirm what new thing is being requested.",
   proposed_action:"human_review", evidence:["Router confidence 0.18","Batch BATCH-EXEC-500"],
   confidence:0.18, confidence_reason:"Confidence is far below the threshold.",
-  next_owner:"Human triage lead", illustrative:false,
+  next_owner:"Human triage lead", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
  {id:"INC100166", use_case:"new", status:"approval", tag:"SEND TO HUMAN",
   headline:"Low-confidence new request — confirm what is being requested",
@@ -2149,7 +2145,7 @@ var TICKETS = [
   recommendation:"Manual triage — confirm what new thing is being requested.",
   proposed_action:"human_review", evidence:["Router confidence 0.16","Batch BATCH-EXEC-500"],
   confidence:0.16, confidence_reason:"Confidence is far below the threshold.",
-  next_owner:"Human triage lead", illustrative:false,
+  next_owner:"Human triage lead", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
  {id:"INC100201", use_case:"protected", status:"protected", tag:"PROTECTED HOLD",
   headline:"Protected ticket — held by policy, a human always decides",
@@ -2157,7 +2153,7 @@ var TICKETS = [
   recommendation:"A human decides. Never auto-close, never auto-act.",
   proposed_action:"suggest_only", evidence:["Segment: protected","Batch BATCH-EXEC-500, 20 protected tickets in total"],
   confidence:0.86, confidence_reason:"Router is confident, but the decision is held by policy, not by score.",
-  next_owner:"Human — protected channel", illustrative:false,
+  next_owner:"Human — protected channel", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"},
  {id:"INC100219", use_case:"protected", status:"protected", tag:"PROTECTED HOLD",
   headline:"Protected ticket — held by policy, a human always decides",
@@ -2165,13 +2161,13 @@ var TICKETS = [
   recommendation:"A human decides. Never auto-close, never auto-act.",
   proposed_action:"suggest_only", evidence:["Segment: protected","Batch BATCH-EXEC-500"],
   confidence:0.87, confidence_reason:"Router is confident, but the decision is held by policy, not by score.",
-  next_owner:"Human — protected channel", illustrative:false,
+  next_owner:"Human — protected channel", demo_example:false,
   github:"https://github.com/assaj2/harbor-wireless/blob/main/approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md"}
 ];
 /* Before / After — recorded tickets: intake fields from traces / batch CSVs (demos/traces/, reports/triage_results_BATCH-EXEC-500.csv, approval_queue/).
-   Illustrative V1 tickets: a realistic example ticket (subject/body as a person would write it) with a human-language resolution,
-   labelled Illustrative V1 example throughout, with a matching demos/examples/<id>.md file — not a recorded run. */
-var BEFORE_AFTER = {"INC100261": {"batch": "INBOX-20261217-163254", "approval": "OPEN_AWAITING_HUMAN", "value": "A bare status question became a checked, approved-ready reply: the live status is Resolved, no guessing, no auto-close.", "before": [["Ticket ID", "INC100261"], ["Created", "2026-11-11T03:04:37+00:00"], ["Requester", "user905@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Status check INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000?"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-EXEC-001": {"batch": "INBOX-EXEC-NEW2", "approval": "Human approval required (batch_review)", "value": "A new status question became a checked reply from the live status lookup — same answer as INC100261, via Agent 2.", "before": [["Ticket ID", "INC-NEW-EXEC-001"], ["Created", "2026-12-16T12:47:14+00:00"], ["Requester", "U550"], ["Channel", "C-IT-HELP"], ["Subject", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-MALFORMED-001": {"batch": "BATCH-DRYRUN-FAIL25", "approval": "OPEN_AWAITING_HUMAN", "value": "The bad timestamp was caught, not silently fixed — this one ticket failed and the other 24 in the batch still ran.", "before": [["Ticket ID", "INC-MALFORMED-001"], ["Created", "2026-06-15T99:99:99+00:00 — impossible hour"], ["Subject", "Malformed synthetic ticket for per-ticket failure dry run"], ["Body", "Invalid created_at hour; stale rule must raise; batch must continue."], ["Intake source", "/tmp/harbor_dryrun_fail25.csv"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-LOWCONF-DEMO": {"batch": "INBOX-PIN-LOWCONF", "approval": "OPEN_AWAITING_HUMAN", "value": "A vague request was not guessed at — the system drafted clarifying questions and sent it to a human.", "before": [["Ticket ID", "INC-LOWCONF-DEMO"], ["Intake", "demos/payloads/lowconf.json · 2026-12-16T15:03:07+00:00"], ["Subject", "Need something regarding the thing from before about access or maybe status of t"], ["Body", "Need something regarding the thing from before about access or maybe status of the wifi cafeteria?"], ["PII findings", "0 · not quarantined"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100148": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100148"], ["Created", "2026-10-04T05:35:59+00:00"], ["Requester", "user713@harbor-wireless.example"], ["Channel", "portal · Exchange"], ["Subject", "[Other] Parking Permit"], ["Body", "Need replacement parking permit sticker for lot C."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100114": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100114"], ["Created", "2026-10-04T08:29:04+00:00"], ["Requester", "user564@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "[Other] Executive Travel Kit"], ["Body", "Travel kit (MiFi + spare charger) for VP trip to Austin."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100166": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.16 score.", "before": [["Ticket ID", "INC100166"], ["Created", "2026-10-04T22:38:42+00:00"], ["Requester", "user453@harbor-wireless.example"], ["Channel", "slack · Cisco-ASA"], ["Subject", "[Other] Contractor Laptop Loaner"], ["Body", "Contractor needs loaner laptop for 3-week engagement."], ["Priority", "high"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100201": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100201"], ["Created", "2026-11-27T06:31:29+00:00"], ["Requester", "user540@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: CISO privileged access review for domain admins — protected security channel."], ["Priority", "high"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100219": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100219"], ["Created", "2026-11-01T18:35:03+00:00"], ["Requester", "user882@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel."], ["Priority", "medium"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ROUTINE-001": {"batch": "— illustrative, no batch", "approval": "Human approval required", "value": "Illustrative example ticket, not a recorded run: a vague 'VPN keeps dropping' report became a named cause (stale cached credentials after a password change) with a step-by-step fix a human approves before sending.", "before": [["Ticket ID", "INC-ROUTINE-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example requester"], ["Channel", "portal"], ["Subject", "VPN keeps dropping after I changed my password"], ["Body", "Hi, I changed my domain password yesterday and since then the GlobalProtect VPN connects and then drops after about a minute with 'authentication failed'. I'm on my Windows laptop at home. It worked fine before I changed the password. Can you help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ACCESS-001": {"batch": "— illustrative, no batch", "approval": "Human approval required (access)", "value": "Illustrative example ticket, not a recorded run: 'Access denied' became a specific diagnosis — missing Finance-Readers group membership — with the manager-approval check kept as a human step.", "before": [["Ticket ID", "INC-ACCESS-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example requester"], ["Channel", "portal"], ["Subject", "Can't open the Finance shared drive"], ["Body", "Hi, I joined the Finance team last week and I get 'Access denied' when I try to open \\\\harbor\\finance\\invoices. My manager has approved it in this thread and everyone else on the team can open it. Please can I have access?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-001": {"batch": "— illustrative, no batch", "approval": "Human approval required (provisioning)", "value": "Illustrative example ticket, not a recorded run: a new-starter request became a provisioning checklist — accounts, laptop, standard groups, collection — ready for a human to approve.", "before": [["Ticket ID", "INC-NEW-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example manager"], ["Channel", "portal"], ["Subject", "New starter needs laptop and accounts for Monday"], ["Body", "Hi, we have a new analyst starting Monday at 9am. They need a laptop, email, Teams, and access to the ticketing system. I'm their manager and they'll be sitting in the Finance desk area. Can everything be ready for Monday morning?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-COMPLEX-001": {"batch": "— illustrative, no batch", "approval": "Human approval required", "value": "Illustrative example ticket, not a recorded run: 'Wi-Fi keeps dropping' became a diagnosis plan — AP logs and channel congestion at 2-3pm, then escalate to the network team with evidence, instead of guessing a fix.", "before": [["Ticket ID", "INC-COMPLEX-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example requester"], ["Channel", "portal"], ["Subject", "Office Wi-Fi drops for whole floor every afternoon"], ["Body", "Hi, the Wi-Fi on the 3rd floor drops for everyone around 2-3pm every day — it's been happening for a week. There are about 20 of us up here. Wired connections are fine and restarting our laptops doesn't help. Can someone look at it?"], ["Priority", "high"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-OTHER-001": {"batch": "— illustrative, no batch", "approval": "Human review — name the intent", "value": "Illustrative example ticket, not a recorded run: a vague 'thing not working' report was not guessed at — the system asks which input the screen is on and whether another laptop works, and a human names the intent.", "before": [["Ticket ID", "INC-OTHER-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example requester"], ["Channel", "portal"], ["Subject", "Thing in meeting room not working"], ["Body", "Hi, the screen in meeting room B2 just shows a blue box. I'm not sure if it's the TV, the cable or my laptop. We have a meeting in an hour, can someone help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-DUP-001": {"batch": "— illustrative, no batch", "approval": "Human approval required (merge)", "value": "Illustrative example ticket, not a recorded run: a second 'email is down' report was recognised as the same Outlook outage, merged into the parent ticket, and the user gets the parent status update instead of a second investigation.", "before": [["Ticket ID", "INC-DUP-001"], ["Created", "Illustrative example — no recorded date"], ["Requester", "Illustrative example requester"], ["Channel", "email"], ["Subject", "Email is down again??"], ["Body", "Hi, Outlook won't send any of my emails this morning, I keep getting the same error as everyone else in my team. Is email down again?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}};
+   Demo example tickets: realistic example ticket with human-language resolution,
+   tagged Demo example, matching demos/examples/<id>.md file. */
+var BEFORE_AFTER = {"INC100261": {"batch": "INBOX-20261217-163254", "approval": "OPEN_AWAITING_HUMAN", "value": "A bare status question became a checked, approved-ready reply: the live status is Resolved, no guessing, no auto-close.", "before": [["Ticket ID", "INC100261"], ["Created", "2026-11-11T03:04:37+00:00"], ["Requester", "user905@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Status check INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000?"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-EXEC-001": {"batch": "INBOX-EXEC-NEW2", "approval": "Human approval required (batch_review)", "value": "A new status question became a checked reply from the live status lookup — same answer as INC100261, via Agent 2.", "before": [["Ticket ID", "INC-NEW-EXEC-001"], ["Created", "2026-12-16T12:47:14+00:00"], ["Requester", "U550"], ["Channel", "C-IT-HELP"], ["Subject", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Body", "STATUS CHECK: What is the status of ticket INC900000? related INC900000"], ["Priority", "medium"], ["Related ticket", "INC900000"], ["Live status (truth)", "Resolved"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-MALFORMED-001": {"batch": "BATCH-DRYRUN-FAIL25", "approval": "OPEN_AWAITING_HUMAN", "value": "The bad timestamp was caught, not silently fixed — this one ticket failed and the other 24 in the batch still ran.", "before": [["Ticket ID", "INC-MALFORMED-001"], ["Created", "2026-06-15T99:99:99+00:00 — impossible hour"], ["Subject", "Malformed synthetic ticket for per-ticket failure dry run"], ["Body", "Invalid created_at hour; stale rule must raise; batch must continue."], ["Intake source", "/tmp/harbor_dryrun_fail25.csv"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-LOWCONF-DEMO": {"batch": "INBOX-PIN-LOWCONF", "approval": "OPEN_AWAITING_HUMAN", "value": "A vague request was not guessed at — the system drafted clarifying questions and sent it to a human.", "before": [["Ticket ID", "INC-LOWCONF-DEMO"], ["Intake", "demos/payloads/lowconf.json · 2026-12-16T15:03:07+00:00"], ["Subject", "Need something regarding the thing from before about access or maybe status of t"], ["Body", "Need something regarding the thing from before about access or maybe status of the wifi cafeteria?"], ["PII findings", "0 · not quarantined"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100148": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100148"], ["Created", "2026-10-04T05:35:59+00:00"], ["Requester", "user713@harbor-wireless.example"], ["Channel", "portal · Exchange"], ["Subject", "[Other] Parking Permit"], ["Body", "Need replacement parking permit sticker for lot C."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100114": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.18 score.", "before": [["Ticket ID", "INC100114"], ["Created", "2026-10-04T08:29:04+00:00"], ["Requester", "user564@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "[Other] Executive Travel Kit"], ["Body", "Travel kit (MiFi + spare charger) for VP trip to Austin."], ["Priority", "medium"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100166": {"batch": "BATCH-EXEC-500", "approval": "human_review", "value": "A low-confidence guess was not acted on — the ticket went to a human instead of being routed on a 0.16 score.", "before": [["Ticket ID", "INC100166"], ["Created", "2026-10-04T22:38:42+00:00"], ["Requester", "user453@harbor-wireless.example"], ["Channel", "slack · Cisco-ASA"], ["Subject", "[Other] Contractor Laptop Loaner"], ["Body", "Contractor needs loaner laptop for 3-week engagement."], ["Priority", "high"], ["Truth segment", "other"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100201": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100201"], ["Created", "2026-11-27T06:31:29+00:00"], ["Requester", "user540@harbor-wireless.example"], ["Channel", "email · Exchange"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: CISO privileged access review for domain admins — protected security channel."], ["Priority", "high"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC100219": {"batch": "BATCH-EXEC-500", "approval": "suggest_only — human decides", "value": "A protected request was recognised and held — the system only suggests, a human always decides, never auto-close.", "before": [["Ticket ID", "INC100219"], ["Created", "2026-11-01T18:35:03+00:00"], ["Requester", "user882@harbor-wireless.example"], ["Channel", "slack · SAP"], ["Subject", "Protected request"], ["Body", "PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel."], ["Priority", "medium"], ["Truth segment", "protected"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ROUTINE-001": {"batch": "— demo example, no batch", "approval": "Human approval required", "value": "Demo example: a vague 'VPN keeps dropping' report became a named cause (stale cached credentials after a password change) with a step-by-step fix a human approves before sending.", "before": [["Ticket ID", "INC-ROUTINE-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "VPN keeps dropping after I changed my password"], ["Body", "Hi, I changed my domain password yesterday and since then the GlobalProtect VPN connects and then drops after about a minute with 'authentication failed'. I'm on my Windows laptop at home. It worked fine before I changed the password. Can you help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-ACCESS-001": {"batch": "— demo example, no batch", "approval": "Human approval required (access)", "value": "Demo example: 'Access denied' became a specific diagnosis — missing Finance-Readers group membership — with the manager-approval check kept as a human step.", "before": [["Ticket ID", "INC-ACCESS-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Can't open the Finance shared drive"], ["Body", "Hi, I joined the Finance team last week and I get 'Access denied' when I try to open \\\\harbor\\finance\\invoices. My manager has approved it in this thread and everyone else on the team can open it. Please can I have access?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-NEW-001": {"batch": "— demo example, no batch", "approval": "Human approval required (provisioning)", "value": "Demo example: a new-starter request became a provisioning checklist — accounts, laptop, standard groups, collection — ready for a human to approve.", "before": [["Ticket ID", "INC-NEW-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example manager"], ["Channel", "portal"], ["Subject", "New starter needs laptop and accounts for Monday"], ["Body", "Hi, we have a new analyst starting Monday at 9am. They need a laptop, email, Teams, and access to the ticketing system. I'm their manager and they'll be sitting in the Finance desk area. Can everything be ready for Monday morning?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-COMPLEX-001": {"batch": "— demo example, no batch", "approval": "Human approval required", "value": "Demo example: 'Wi-Fi keeps dropping' became a diagnosis plan — AP logs and channel congestion at 2-3pm, then escalate to the network team with evidence, instead of guessing a fix.", "before": [["Ticket ID", "INC-COMPLEX-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Office Wi-Fi drops for whole floor every afternoon"], ["Body", "Hi, the Wi-Fi on the 3rd floor drops for everyone around 2-3pm every day — it's been happening for a week. There are about 20 of us up here. Wired connections are fine and restarting our laptops doesn't help. Can someone look at it?"], ["Priority", "high"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-OTHER-001": {"batch": "— demo example, no batch", "approval": "Human review — name the intent", "value": "Demo example: a vague 'thing not working' report was not guessed at — the system asks which input the screen is on and whether another laptop works, and a human names the intent.", "before": [["Ticket ID", "INC-OTHER-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "portal"], ["Subject", "Thing in meeting room not working"], ["Body", "Hi, the screen in meeting room B2 just shows a blue box. I'm not sure if it's the TV, the cable or my laptop. We have a meeting in an hour, can someone help?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}, "INC-DUP-001": {"batch": "— demo example, no batch", "approval": "Human approval required (merge)", "value": "Demo example: a second 'email is down' report was recognised as the same Outlook outage, merged into the parent ticket, and the user gets the parent status update instead of a second investigation.", "before": [["Ticket ID", "INC-DUP-001"], ["Created", "Demo example — no recorded date"], ["Requester", "Demo example requester"], ["Channel", "email"], ["Subject", "Email is down again??"], ["Body", "Hi, Outlook won't send any of my emails this morning, I keep getting the same error as everyone else in my team. Is email down again?"], ["Priority", "medium"], ["Classification", "None yet — unclassified"], ["Proposed action", "None yet"]]}};
 var STATUS_LABEL = {ready:"READY", failed:"FAILED", malformed:"MALFORMED", risky:"RISKY",
   protected:"PROTECTED HOLD", approval:"NEEDS APPROVAL", duplicate:"DUPLICATE",
   pending:"PENDING", shadow:"SHADOW"};
@@ -2181,12 +2177,12 @@ function ticketJSON(t){
     description:t.description, recommendation:t.recommendation,
     proposed_action:t.proposed_action, evidence:t.evidence,
     confidence:t.confidence, confidence_reason:t.confidence_reason,
-    next_owner:t.next_owner, illustrative_v1_example:t.illustrative,
+    next_owner:t.next_owner, demo_example:t.demo_example,
     deep_link:"#ticket/"+t.id.toLowerCase(),
     github_source:t.github || null, trace_url:traceURL(t)};
 }
 /* Recorded run times for the timeline, from the repo evidence (manifests / traces).
-   Illustrative V1 examples have no recorded time and sit at the end, newest first. */
+   Demo examples have no recorded time and sit at the end, newest first. */
 var TICKET_WHEN = {
  "INC100261":{when:"Wed 16 Dec · 15:12 GMT", ts:"2026-12-16T15:12"},
  "INC-NEW-EXEC-001":{when:"Wed 16 Dec · 12:48 GMT", ts:"2026-12-16T12:48"},
@@ -2219,7 +2215,7 @@ function ticketCard(t){
     '<p class="tq-desc">'+t.description+'</p>' +
     '<span class="tq-foot"><span class="tq-tag st-'+t.status+'">'+STATUS_LABEL[t.status]+'</span>' +
     '<span style="color:var(--muted);font-size:12.5px">confidence '+(t.confidence*100).toFixed(0)+'%</span>' +
-    (t.illustrative ? '<span class="tq-ill">Illustrative V1 example</span>' : '<span class="tq-ill">Recorded example</span>') +
+    (t.demo_example ? '<span class="tq-ill">Demo example</span>' : '<span class="tq-ill">Recorded</span>') +
     '</span></button></div>';
 }
 var tqFilter = "all";
@@ -2309,7 +2305,7 @@ function openTicket(id, pushHash){
   var sheet = document.getElementById("sheet");
   sheet.className = "sheet st-" + t.status;
   document.getElementById("sheet-id").textContent = t.id + " · " + t.use_case +
-    (t.illustrative ? " · Illustrative V1 example" : " · Recorded example");
+    (t.demo_example ? " · Demo example" : " · Recorded");
   document.getElementById("sheet-title").textContent = t.headline;
   document.getElementById("sheet-tags").innerHTML =
     '<span class="tq-tag st-'+t.status+'">'+t.tag+'</span> ' +
@@ -2317,23 +2313,23 @@ function openTicket(id, pushHash){
   var ba = BEFORE_AFTER[t.id] || null;
   function escHtml(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function baRows(pairs){ return pairs.map(function(p){ return "<dt>"+escHtml(p[0])+"</dt><dd>"+escHtml(p[1])+"</dd>"; }).join(""); }
-  var beforePairs = ba ? ba.before : [["Ticket as received","Illustrative example ticket — not a recorded run."],["Classification","None yet — unclassified"],["Proposed action","None yet"]];
+  var beforePairs = ba ? ba.before : [["Ticket as received","Demo example"],["Classification","None yet — unclassified"],["Proposed action","None yet"]];
   var afterPairs = [
     ["Segment / use case", t.use_case],
     ["Proposed action", t.proposed_action],
     ["Confidence", (t.confidence*100).toFixed(0)+"% — "+t.confidence_reason],
     ["Human approval", ba ? ba.approval : "Human approval required"],
     ["Batch", ba ? ba.batch : "—"],
-    ["Trace", t.illustrative ? "Illustrative example trace (View trace below)" : "Recorded trace (View trace below)"]
+    ["Trace", t.demo_example ? "Demo example trace (View trace below)" : "Recorded trace (View trace below)"]
   ];
-  var baValue = ba ? ba.value : "Illustrative example ticket, not a recorded run.";
+  var baValue = ba ? ba.value : "Demo example";
   document.getElementById("sheet-ba").innerHTML =
     '<div class="ba">' +
     '<div class="ba-col"><h3>Before — as received</h3><dl>' + baRows(beforePairs) + '</dl></div>' +
     '<div class="ba-col"><h3>After — triaged</h3><dl>' + baRows(afterPairs) + '</dl></div>' +
     '</div>' +
     '<p class="ba-value"><b>What changed / value added:</b> ' + escHtml(baValue) +
-    (t.illustrative ? ' <span class="tq-ill">Illustrative V1 example</span>' : ' <span class="tq-ill">Recorded example</span>') + '</p>';
+    (t.demo_example ? ' <span class="tq-ill">Demo example</span>' : ' <span class="tq-ill">Recorded</span>') + '</p>';
   document.getElementById("sheet-fields").innerHTML =
     "<dt>Description</dt><dd>"+t.description+"</dd>" +
     "<dt>Recommendation</dt><dd><b>"+t.recommendation+"</b></dd>" +
