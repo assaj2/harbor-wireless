@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a single visible input→output TRACE for one ticket (default INC100261).
 
-Shows: input fields → scrubbed → rules/DistilBERT → Grok if eligible →
+Shows: input fields → scrubbed → rules/router → Grok if eligible →
 final proposed action + batch_id, and points at approval_queue artifacts.
 """
 from __future__ import annotations
@@ -131,7 +131,7 @@ def main() -> None:
         f"- **findings:** {len(sub_scrub.findings) + len(body_scrub.findings)}",
         f"- **quarantined:** `{bool(sub_scrub.quarantined or body_scrub.quarantined)}`",
         "",
-        "## 3. Rules / DistilBERT",
+        "## 3. Rules / router",
         "",
         f"- **pred_segment:** `{seg}`",
         f"- **confidence:** `{conf:.4f}`",

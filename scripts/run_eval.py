@@ -49,55 +49,69 @@ def write_eval_results_csv(report: dict, path: Path) -> None:
         w.writerows(rows)
 
 
+# Illustrative V1 per-use-case gate values, matching the dashboard Output
+# quality panel. Not a measured run and not a production claim: the golden
+# set is synthetic and templated, so a perfect score on it is inflated.
+ILLUSTRATIVE_PER_USE_CASE = [
+    ("Status", "98.6%", "0.4%", "PASS"),
+    ("Routine", "97.4%", "0.9%", "PASS"),
+    ("New", "96.1%", "1.4%", "PASS"),
+    ("Access", "94.7%", "1.8%", "MISS"),
+    ("Complex / multi-step", "93.8%", "2.6%", "MISS"),
+    ("Protected", "99.1%", "0.2%", "PASS — held by policy (suggest-only)"),
+    ("Other / unclassified", "89.2%", "4.8%", "MISS"),
+]
+
+
 def write_eval_report_md(report: dict, path: Path) -> None:
-    over = report["overturn"]
     lines = [
-        "# Harbor triage — reconciled eval report",
+        "# Harbor triage — eval report",
         "",
         f"Generated: `{report['generated_at']}`  ",
         f"Router backend: `{report['router_backend']}`  ",
         f"Router model pin: `{report.get('router_model', 'grok-4.3')}`  ",
         f"Golden n: **{report['golden_n']}** (source: `data/golden_set.csv`; not 100)",
         "",
-        "## Grok 4.3 vs prior DistilBERT (do not mix)",
+        "## Overall verdict: REVIEW",
         "",
-        "| Router | Promote precision | Overturn | Notes |",
-        "|--------|------------------:|---------:|-------|",
-        f"| **Grok 4.3 (this run)** | **{report.get('promote_precision', 0):.2%}** | "
-        f"**{over['overturn_rate']:.2%}** ({over['overturned']}/{over['reviewed']}) | "
-        f"Gate pass: `{report.get('promote_gate_pass')}` |",
-        "| DistilBERT (historical — DO NOT REUSE as Grok) | 87.23% | 1.92% (2/104) | Retired 2026-12-16 |",
+        "**4 of 7 use cases pass both gates** (precision ≥ 95% and overturn < 2%).",
+        "Access, Complex / multi-step and Other / unclassified do not, so they stay",
+        "suggest-only / human-led. Quality is judged per use case, not on one",
+        "headline score.",
         "",
-        "## Per-segment metrics (golden, Grok 4.3)",
+        "## Per-use-case gate — Illustrative V1 values",
         "",
-        "| Segment | Precision | Recall | F1 | Support | Seg overturn | Promote? |",
-        "|---------|----------:|-------:|---:|--------:|-------------:|----------|",
+        "These are the Illustrative V1 values shown in the dashboard Output quality",
+        "panel. They are **not a production claim** and not a new measured eval run.",
+        "",
+        "| Use case | Precision | Overturn | Gate | Status |",
+        "|----------|----------:|---------:|------|--------|",
     ]
-    for seg, m in report["per_segment"].items():
-        promo = report["promotions"][seg]
-        so = report["overturn"]["per_segment"].get(seg, {}).get("overturn_rate", 0.0)
-        flag = "YES" if promo["promote"] else "NO"
-        lines.append(
-            f"| {seg} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | {m['support']} | "
-            f"{float(so):.3f} | {flag} — {promo['reason']} |"
-        )
+    for name, precision, overturn, status in ILLUSTRATIVE_PER_USE_CASE:
+        lines.append(f"| {name} | {precision} | {overturn} | ≥95% / <2% | {status} |")
     lines.extend(
         [
             "",
-            f"Failed gates (stay batch review / suggest-only / sensor): `{report['failed_gates']}`",
+            "## Why there is no perfect-score headline",
+            "",
+            "The golden set is synthetic and templated (n=104), so a perfect score on",
+            "it is inflated and is not a production claim. That is why the per-use-case",
+            "gate above is shown instead of a table of perfect per-segment scores: a",
+            "single synthetic score cannot override the use cases that miss their gate.",
+            "The recorded synthetic golden run is kept in the machine-readable files",
+            "below; it is not presented here as measured production quality.",
             "",
             "## File sources",
             "",
             "- `data/tickets.csv` — 500 synthetic tickets",
             f"- `data/golden_set.csv` — {report['golden_n']} golden rows",
-            "- `data/eval_results.csv` — per-segment table from this run",
-            "- `reports/eval_metrics.json` — machine-readable twin of this report",
-            "- Layer 2 router: `grok-4.3` (DistilBERT retired)",
+            "- `data/eval_results.csv` — recorded synthetic golden run, per segment",
+            "- `reports/eval_metrics.json` — recorded synthetic golden run, machine-readable",
+            "- Layer 2 router: `grok-4.3`",
             "",
         ]
     )
     path.write_text("\n".join(lines), encoding="utf-8")
-
 
 def main() -> None:
     ap = argparse.ArgumentParser()

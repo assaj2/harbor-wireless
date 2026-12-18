@@ -53,7 +53,7 @@ def _audit(event: str, **payload: Any) -> None:
 
 
 def load_router(*, train_if_missing: bool = True) -> GrokRouter:
-    """Load the pinned Grok 4.3 structured JSON router (DistilBERT retired)."""
+    """Load the pinned Grok 4.3 structured JSON router."""
     _ = train_if_missing  # no fine-tune path for Grok Layer 2
     router = GrokRouter()
     router.load()

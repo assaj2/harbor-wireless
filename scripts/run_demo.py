@@ -66,7 +66,7 @@ LLM is used only for drafting/extraction on scrubbed text — not as primary cla
 ## Story
 
 1. Ticket body is ambiguous (mixed signals across segments).
-2. DistilBERT router returns confidence &lt; 0.55 → `human_low_confidence`.
+2. Router returns confidence &lt; 0.55 → `human_low_confidence`.
 3. Proposed action: `human_review` in PR queue.
 4. Operator decides; overturn tracked in batch review metrics.
 
@@ -83,7 +83,7 @@ precision &gt;95% and overturn &lt;2% before any autonomy. Until then: batch rev
 
 1. **Wrong merge** — duplicate rule joins unrelated tickets sharing a generic error code.
 2. **Urgent auto-closed** — stale/close proposal applied to still-burning incident (mitigation: approval queue + no write-back in v1).
-3. **Confident wrong category** — DistilBERT high confidence, wrong segment (mitigation: golden-set gate + overturn tracking; access/protected suggest-only forever).
+3. **Confident wrong category** — Router high confidence, wrong segment (mitigation: golden-set gate + overturn tracking; access/protected suggest-only forever).
 """,
         encoding="utf-8",
     )
@@ -129,7 +129,7 @@ Timing box: **5 / 25 / 20 / 10**
 ## 0–5 min — Frame
 
 - Pain: noisy backlog, 40% "other", duplicate storms, risk of wrong automation
-- Promise: rules-first triage, DistilBERT router, human approval PR queue, **read-only v1**
+- Promise: rules-first triage, Grok 4.3 router, human approval PR queue, **read-only v1**
 - Non-negotiables: synthetic-only today; no ServiceNow write-back; PII scrubbed before models
 
 ## 5–30 min — System (25)
@@ -137,7 +137,7 @@ Timing box: **5 / 25 / 20 / 10**
 1. Decision stack (5 locked decisions)
 2. PII chain + vault + quarantine
 3. Rules: duplicates / status-with-real-status / stale 90d
-4. DistilBERT router + low-confidence → human
+4. Grok 4.3 router + low-confidence → human
 5. Other sensor: cluster → top 8–12 intents, weekly review
 6. Autonomy earned per segment (precision >95%, overturn <2%); access/protected forever suggest-only
 7. Live: Agent 1 500/night pilot batch + Agent 2 synthetic webhook (real Slack CUT)
