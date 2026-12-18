@@ -33,6 +33,10 @@
   .stat-btn span{display:block}
   .stat-btn:hover{border-color:var(--violet)}
   .stat-btn .n{color:var(--green)}
+  .roi-details{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    font:inherit;font-size:12px;cursor:pointer}
+  .roi-details:hover{border-color:var(--violet);color:var(--ink)}
   .roi-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 4px}
   .roi-table th,.roi-table td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
   .roi-table th{color:var(--faint);font-size:11.5px;font-weight:600}
@@ -448,11 +452,12 @@
       <div class="s" id="s-rate-sub"></div></div>
     <div class="stat"><div class="n" id="s-tickets">—</div><div class="l">Tickets processed</div>
       <div class="s" id="s-tickets-sub"></div></div>
-    <button type="button" class="stat stat-btn" id="roi-open" aria-haspopup="dialog">
-      <span class="n" id="s-roi">—</span>
+    <div class="stat stat-btn" id="roi-card" role="button" tabindex="0" aria-expanded="false" aria-label="Conservative projected ROI after 6 weeks, click to reveal or hide the figure">
+      <span class="n" id="s-roi">$ •••</span>
       <span class="l">Conservative projected ROI after 6 weeks</span>
-      <span class="s">Weeks 5–6 handover only · conservative case · tap to see the maths</span>
-    </button>
+      <span class="s" id="roi-hint">Weeks 5–6 handover only · conservative case · click card to reveal</span>
+      <button type="button" class="roi-details" id="roi-details" aria-haspopup="dialog">Details</button>
+    </div>
   </div>
 
   <div class="panel">
@@ -642,6 +647,17 @@
       <p class="note">Per closed ticket: 5 min net × $25/hr = $2.08 of staff time,
         minus $0.0035 of model cost = <b>$2.08 net</b>. The closed count
         already includes the 90% approval assumption — it is not applied twice.</p>
+      <h3 style="font-size:12px;margin:16px 0 4px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Cost to build</h3>
+      <table class="roi-table">
+        <thead><tr><th>Figure</th><th>Value</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Engineers</td><td>3 engineers</td><td class="src">Assumption — build team size</td></tr>
+          <tr><td>Build duration</td><td>1 month</td><td class="src">Assumption — one month to build</td></tr>
+          <tr><td>Cost per engineer-month</td><td>$15,000</td><td class="src">Conservative estimate — fully loaded, not a Harbor-measured cost</td></tr>
+          <tr><td>Total cost to build</td><td id="roi-build-cost">$45,000</td><td class="src">Calculated — 3 engineers × 1 month × $15,000 per engineer-month fully loaded = $45,000. Conservative estimate, assumption stated here, not a Harbor-measured cost.</td></tr>
+          <tr class="total"><td>ROI after build cost (popup only)</td><td id="roi-after-build">$13,880</td><td class="src">Calculated — $58,880 − $45,000 = $13,880. Shown in this popup only; the card figure stays $58,880 and does not include build cost.</td></tr>
+        </tbody>
+      </table>
       <p class="note"><b>Why this is conservative:</b> approval 90% instead of the 98% in the timeline (unmeasured); 5 min net saved instead of 10 min gross (5 min of human review / approval / exceptions deducted); $25/hr instead of $30/hr; model cost at the $0.0035 upper bound instead of the midpoint. Even on these figures, the ROI is still driven by staff time saved versus tiny model cost — the gross staff-time value is hundreds of times the model cost.</p>
       <p class="note"><b>So far / demo data — separate line, not the headline:</b>
         on the recorded + simulated jobs in this dashboard so far (4,078 tickets),
@@ -1300,7 +1316,23 @@ function roiSoFar(n, costMid){
 var roiSoFarNet = roiSoFar(tickets, (total[0] + total[1]) / 2);
 var roiRecordedCostMid = (estRange(recordedTickets)[0] + estRange(recordedTickets)[1]) / 2;
 var roiSoFarRecordedNet = roiSoFar(recordedTickets, roiRecordedCostMid);
-document.getElementById("s-roi").textContent = roiMoney(roiNet);
+/* ROI figure hidden by default: clicking the card toggles reveal/hide.
+   The small Details button opens the popup instead (see below). */
+var BUILD_ENGINEERS = 3;
+var BUILD_MONTHS = 1;
+var BUILD_PER_ENGINEER_MONTH = 15000; /* Conservative estimate, fully loaded */
+var roiBuildCost = BUILD_ENGINEERS * BUILD_MONTHS * BUILD_PER_ENGINEER_MONTH; /* $45,000 */
+var roiAfterBuild = roiNet - roiBuildCost; /* $13,880, popup only */
+var roiRevealed = false;
+function renderRoiCard(){
+  document.getElementById("s-roi").textContent = roiRevealed ? roiMoney(roiNet) : "$ \u2022\u2022\u2022";
+  document.getElementById("roi-hint").textContent =
+    "Weeks 5\u20136 handover only \u00b7 conservative case \u00b7 click card to " + (roiRevealed ? "hide" : "reveal");
+  document.getElementById("roi-card").setAttribute("aria-expanded", roiRevealed ? "true" : "false");
+}
+renderRoiCard();
+document.getElementById("roi-build-cost").textContent = roiMoney(roiBuildCost);
+document.getElementById("roi-after-build").textContent = roiMoney(roiAfterBuild);
 document.getElementById("roi-big").textContent = "$" + roiNet.toFixed(2);
 document.getElementById("roi-tickets").textContent =
   roiProcessed.toLocaleString("en-GB") + " (24,997 + 24,997)";
@@ -1328,7 +1360,21 @@ function openRoi(){
 function closeRoi(){
   document.getElementById("roi-back").classList.remove("open");
 }
-document.getElementById("roi-open").addEventListener("click", openRoi);
+document.getElementById("roi-card").addEventListener("click", function(){
+  roiRevealed = !roiRevealed;
+  renderRoiCard();
+});
+document.getElementById("roi-card").addEventListener("keydown", function(e){
+  if ((e.key === "Enter" || e.key === " ") && e.target === this) {
+    e.preventDefault();
+    roiRevealed = !roiRevealed;
+    renderRoiCard();
+  }
+});
+document.getElementById("roi-details").addEventListener("click", function(e){
+  e.stopPropagation();
+  openRoi();
+});
 document.getElementById("roi-close").addEventListener("click", closeRoi);
 document.getElementById("roi-back").addEventListener("click", function(e){
   if (e.target === this) closeRoi();
