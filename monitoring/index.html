@@ -496,8 +496,10 @@
         <div class="s">target / projection</div></div>
       <div class="stat"><div class="n">$50–$70</div><div class="l">Estimated model cost</div>
         <div class="s">20,000 × $0.0025–$0.0035</div></div>
-      <div class="stat"><div class="n roi-figure">$23,555</div><div class="l">ROI</div>
-        <div class="s">conservative case</div></div>
+      <div class="stat stat-btn" id="target-roi-card" role="button" tabindex="0" aria-expanded="false" aria-label="Target ROI, click to reveal or hide the figure">
+        <span class="n roi-figure" id="s-target-roi">$ •••</span>
+        <span class="l">ROI</span>
+        <span class="s">conservative case</span></div>
       <div class="stat"><div class="n">40</div><div class="l">Jobs required</div>
         <div class="s">batch jobs at 500 tickets/job</div></div>
       <div class="stat"><div class="n">99.8%</div><div class="l">Expected success rate</div>
@@ -1414,6 +1416,26 @@ document.getElementById("roi-card").addEventListener("keydown", function(e){
 document.getElementById("roi-details").addEventListener("click", function(e){
   e.stopPropagation();
   openRoi();
+});
+/* Target-after-6-weeks ROI figure hidden by default: click toggles reveal/hide. */
+var targetRoiRevealed = false;
+function renderTargetRoiCard(){
+  document.getElementById("s-target-roi").textContent =
+    targetRoiRevealed ? "$23,555" : "$ \u2022\u2022\u2022";
+  document.getElementById("target-roi-card").setAttribute(
+    "aria-expanded", targetRoiRevealed ? "true" : "false");
+}
+renderTargetRoiCard();
+document.getElementById("target-roi-card").addEventListener("click", function(){
+  targetRoiRevealed = !targetRoiRevealed;
+  renderTargetRoiCard();
+});
+document.getElementById("target-roi-card").addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    targetRoiRevealed = !targetRoiRevealed;
+    renderTargetRoiCard();
+  }
 });
 document.getElementById("roi-close").addEventListener("click", closeRoi);
 document.getElementById("roi-back").addEventListener("click", function(e){
