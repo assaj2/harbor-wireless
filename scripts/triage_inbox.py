@@ -26,7 +26,7 @@ def payload_to_frame(payload: dict) -> pd.DataFrame:
     ticket_id = str(payload.get("ticket_id") or f"INC-SLACK-{uuid.uuid4().hex[:8].upper()}")
     row = {
         "ticket_id": ticket_id,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": str(payload.get("created_at") or datetime.now(timezone.utc).isoformat()),
         "requester": structured.get("requester", ""),
         "channel": structured.get("channel", "slack"),
         "system": structured.get("system", ""),

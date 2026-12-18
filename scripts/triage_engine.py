@@ -31,6 +31,7 @@ from src.common.model_pinning import (
     verify_model_used,
 )
 from src.pii.scrubber import scrub_text
+from src.rules.known_patterns import match_vpn_password_change
 from src.rules.duplicates import find_duplicate_clusters, propose_duplicate_actions
 from src.rules.status import load_live_status_from_truth, propose_status_action
 from src.rules.stale import propose_stale_action
@@ -146,6 +147,35 @@ def _propose_action_for_row(
         }
         rules_checked.append("stale_rule=matched")
         return stale, rules_checked, grok, None
+
+    rules_checked.append("known_pattern_vpn_password_change")
+    known = match_vpn_password_change(f"{r.get('subject','')} \n {r.get('body','')}")
+    if known and seg == "routine":
+        rules_checked.append("known_pattern=matched")
+        return (
+            {
+                "ticket_id": tid,
+                "action": known["proposed_action"],
+                "segment": known["segment"],
+                "confidence": known["confidence"],
+                "requires_approval": True,
+                "headline": known["headline"],
+                "description": known["description"],
+                "recommendation": known["recommendation"],
+                "proposed_text": known["recommendation"],
+                "evidence": known["evidence"],
+                "confidence_reason": known["confidence_reason"],
+                "next_owner": known["next_owner"],
+                "human_approval_status": "OPEN_AWAITING_HUMAN",
+                "status": "OPEN_AWAITING_HUMAN",
+                "auto_close_eligible": False,
+                "batch_id": batch_id,
+                "pattern": known["pattern"],
+            },
+            rules_checked,
+            {"eligible": False, "reason": "known_pattern_resolved_without_assist", "model": None, "pinned_model": layer3_pin},
+            None,
+        )
 
     rules_checked.append("low_confidence_human_review")
     if (
