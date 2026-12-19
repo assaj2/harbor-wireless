@@ -2,101 +2,84 @@
 
 Synthetic only. Read-only. No ServiceNow write-back. No auto-merge.
 
-> Individual trace created 18 Dec 2026 from recorded repo evidence only, because this
-> ticket previously had no individual trace file — it appeared only inside its batch
-> ACTION_REPORT. Every value below is copied from the sources listed in §7; anything
-> not in those sources is marked "not recorded for this ticket".
-
 **ticket_id:** `INC100219`  
-**batch_id:** `BATCH-EXEC-500`  
-**batch manifest:** [`batches/BATCH-EXEC-500.manifest.json`](../../batches/BATCH-EXEC-500.manifest.json)  
-**approval queue:** [`approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/`](../../approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/)  
-**human approval status:** `OPEN_AWAITING_HUMAN` (approval packet `pr_meta.json`, created `2026-12-16T12:46:01.489326+00:00`)
+**batch_id:** `BATCH-20261219-020324`  
+**batch manifest:** [`batches/BATCH-20261219-020324.manifest.json`](../../batches/BATCH-20261219-020324.manifest.json)  
+**approval queue:** [`approval_queue/BATCH-20261219-020324/`](../../approval_queue/BATCH-20261219-020324/)  
+**human approval status:** `OPEN_AWAITING_HUMAN`
 
-## 1. Intake
+## 0. Model pinning (exact model used per step)
 
-| Field | Value |
-|-------|-------|
-| ticket_id | `INC100219` |
-| created_at | `2026-11-01T18:35:03.573123+00:00` |
-| requester | `user882@harbor-wireless.example` |
-| channel | `slack` |
-| system | `SAP` |
-| error_code | `` |
-| related_ticket | `` |
-| subject | Protected request |
-| body | PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel. |
-| priority | `medium` |
-| truth_segment | `protected` |
-| truth_status_live | `` |
-| is_golden | `False` |
+- **pii_scrub_layer_1:** `deterministic_regex` (pinned: `null`)
+- **pii_catch_net_layer_1b:** `grok-4.1-fast-reasoning` (pinned: `grok-4.1-fast-reasoning`)
+- **router_layer_2:** `grok-4.3` (pinned: `grok-4.3`)
+- **triage_layer_3:** `not_called` (pinned: `synthetic_grok_v1`)
+- **automation_runner:** `UI-only: Grok 4.7 High Fast` (not in config/model_allowlist.json)
 
-Intake timestamp for the run: approval packet created `2026-12-16T12:46:01.489326+00:00`.
-Per-ticket intake timestamp: not recorded for this ticket.
+## 1. Intake source and timestamp
 
-## 2. PII scrub (Layer 1)
+- **intake_source:** `/agent/repos/harbor-wireless/data/tickets.csv`
+- **intake_timestamp:** `2026-12-19T02:03:24.670331+00:00`
+
+## 2. PII scrub result
 
 - **subject scrubbed:** `Protected request`
 - **body scrubbed:** `PROTECTED SENSITIVE: Legal hold mailbox export for HR investigation — protected legal channel.`
 - **vault_id:** `vault_ec48fe784a0f7205`
 - **findings:** 0
 - **quarantined:** `False`
-- Layer 1b catch-net result for this ticket: not recorded for this ticket.
+- **layer_1_model:** `null`
+- **layer_1b_model:** `grok-4.1-fast-reasoning`
 
-## 3. Deterministic rules
+## 3. Deterministic rules checked
 
-- Protected segment; autonomy `suggest_only_forever`; proposed action `suggest_only`. Never auto-close.
-- Individual deterministic-rules checklist: not recorded for this ticket.
+- status_rule
+- stale_rule
+- known_pattern_vpn_password_change
+- low_confidence_human_review
+- suggest_triage_default
 
-## 4. Router decision and confidence (Layer 2)
+## 4. Grok 4.3 router decision and confidence
 
 - **pred_segment:** `protected`
-- **confidence:** `0.8650889992713928`
+- **confidence:** `0.9900`
 - **route:** `model`
-- **backend / model recorded for this run:** `router`
+- **backend / model:** `grok-4.3`
+- **structured:** `{}`
 
-Router decision recorded for this ticket (values above). Do not
-present this ticket's recorded routing as a Grok 4.3 call.
+## 5. Grok triage assist call (Layer 3, if any)
 
-## 5. Triage / Grok proposal (Layer 3, if eligible)
+- **eligible / called:** `False`
+- **model:** `null`
+- **detail:** `{"eligible": false, "reason": "rules_or_router_resolved_without_assist", "model": null, "pinned_model": "synthetic_grok_v1"}`
 
-- **eligible / called:** not recorded for this ticket in actions.json (no `grok` field). No Grok triage draft is recorded for this ticket.
-
-## 6. Proposed action + confidence + batch_id (Layer 4: human approval)
+## 6. Proposed action + confidence + batch_id
 
 ```json
 {
   "ticket_id": "INC100219",
   "action": "suggest_only",
   "segment": "protected",
-  "confidence": 0.8650889992713928,
+  "confidence": 0.99,
   "requires_approval": true,
-  "proposed_text": "Route to protected (confidence=0.87).",
+  "proposed_text": "Route to protected (confidence=0.99).",
   "evidence": [
-    "router=recorded_router",
-    "batch_id=BATCH-EXEC-500"
+    "router=grok-4.3",
+    "batch_id=BATCH-20261219-020324"
   ],
   "auto_close_eligible": false,
-  "batch_id": "BATCH-EXEC-500",
-  "autonomy": "suggest_only_forever",
-  "agent": "agent1",
-  "run_id": "BATCH-EXEC-500"
+  "batch_id": "BATCH-20261219-020324"
 }
 ```
 
 - **action:** `suggest_only`
-- **segment:** `protected`
-- **confidence:** `0.8650889992713928`
-- **requires_approval:** `True`
-- **auto_close_eligible:** `False`
-- **batch_id:** `BATCH-EXEC-500`
+- **confidence:** `0.9900`
+- **batch_id:** `BATCH-20261219-020324`
 - **human_approval_status:** `OPEN_AWAITING_HUMAN`
 
-## 7. Sources and links back to original set of tasks
+## 7. Links back to original set of tasks
 
-- Batch results row: `reports/triage_results_BATCH-EXEC-500.csv` (ticket `INC100219`)
-- Proposed action: `approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/actions.json`
-- Finished-result packet: `approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/ACTION_REPORT.md`
-- Approval packet metadata: `approval_queue/agent1_BATCH-EXEC-500_20261216T124601Z/pr_meta.json`
-- Batch manifest: `batches/BATCH-EXEC-500.manifest.json`
-- Ticket ID: `INC100219` · Batch ID: `BATCH-EXEC-500`
+- Ticket ID: `INC100219`
+- Batch ID: `BATCH-20261219-020324`
+- Manifest: `batches/BATCH-20261219-020324.manifest.json`
+- Approval queue: `approval_queue/BATCH-20261219-020324/` (ACTION_REPORT.md + actions.json)
